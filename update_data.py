@@ -1,13 +1,38 @@
-import datetime, json, os, re, urllib.request
+import datetime
+import json
+import os
+import re
+import urllib.request
 
 api_key = os.environ.get("GEMINI_API_KEY", "").strip()
 if not api_key:
     raise SystemExit("GEMINI_API_KEY secret tanimli degil.")
 
-now_tr = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).strftime("%d.%m.%Y · %H:%M")
+now_utc = datetime.datetime.now(datetime.timezone.utc)
+now_utc_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+cutoff_24h = now_utc - datetime.timedelta(hours=24)
+cutoff_48h = now_utc - datetime.timedelta(hours=48)
+now_tr = (now_utc + datetime.timedelta(hours=3)).strftime("%d.%m.%Y · %H:%M")
+
+ALLOWED_NEWS_CATS = [
+    "Beşiktaş JK",
+    "Spor",
+    "Teknoloji & AI",
+    "Sosyal Medya",
+    "Dijital Medya",
+    "Google SEO & GEO",
+    "Türkiye Gündemi",
+]
+
+ALLOWED_DEAL_CATS = [
+    "PC & Gaming",
+    "Aksiyon & Teknoloji",
+    "Akıllı Ev & LED",
+    "Motosiklet & Outdoor",
+]
 
 prompt = f"""Bugun ({now_tr} Istanbul) icin guncel, dogrulanmis Turkce veri uret.
-SADECE gecerli JSON dondur, baska hicbir metin yazma:
+SADECE gecerli JSON dondur, baska hicbir metin veya markdown blogu yazma:
 {{
   "updatedAt": "{now_tr}",
   "deals": [
@@ -15,41 +40,83 @@ SADECE gecerli JSON dondur, baska hicbir metin yazma:
       "id": "benzersiz-id",
       "title": "Urun adi",
       "category": "PC & Gaming | Aksiyon & Teknoloji | Akıllı Ev & LED | Motosiklet & Outdoor",
-      "store": "Magaza adi",
+      "store": "Magaza adi (orn: MediaMarkt, Amazon.com.tr, Trendyol, Hepsiburada, Teknosa, Vatan Bilgisayar)",
       "price": 1234.50,
       "refPrice": 1600.00,
       "discountPct": 22.8,
       "isNew": true,
-      "note": "Kisa fiyat istikrari ve kaynak notu",
-      "url": "https://...",
-      "checkUrl": "https://www.akakce.com/..."
+      "note": "Kisa 6 aylik fiyat istikrari ve kaynak notu",
+      "imageUrl": "https://... (varsa gercek urun gorseli URL'si, yoksa bos string)",
+      "url": "https://... (Turkiye magazasi dogrudan urun linki)",
+      "checkUrl": "https://www.cimri.com/... veya https://www.epey.com/..."
+    }}
+  ],
+  "outlet": [
+    {{
+      "id": "benzersiz-outlet-id",
+      "title": "Outlet urun adi",
+      "category": "PC & Gaming | Aksiyon & Teknoloji | Akıllı Ev & LED | Motosiklet & Outdoor",
+      "store": "MediaMarkt Outlet | Teknosa Outlet | Vatan Bilgisayar Outlet | GameGaraj Outlet | Itopya Outlet | Incehesap Outlet",
+      "price": 1234.50,
+      "refPrice": 1600.00,
+      "discountPct": 22.8,
+      "isNew": true,
+      "note": "Outlet durumu / garantisi ve fiyat kiyasi",
+      "imageUrl": "https://... (urun fotografi URL'si, yoksa bos string)",
+      "url": "https://... (genel kategori sayfasi DEGIL, dogrudan urun linki)"
+    }}
+  ],
+  "ramAlerts": [
+    {{
+      "id": "benzersiz-ram-id",
+      "title": "Ilan basligi",
+      "store": "Dolap | Sahibinden",
+      "price": 3500.00,
+      "isNew": true,
+      "note": "Kapasite/CL/DDR4/3600 ve durum notu (yazilmamissa belirt)",
+      "imageUrl": "https://... (varsa ilan fotografi, yoksa bos string)",
+      "url": "https://... (dolap.com veya sahibinden.com dogrudan ilan linki)"
     }}
   ],
   "news": [
     {{
       "id": "benzersiz-id",
-      "category": "Beşiktaş JK | Genel Spor | Teknoloji & AI | Sosyal Medya | Google SEO & GEO | Türkiye Gündemi",
+      "category": "Beşiktaş JK | Spor | Teknoloji & AI | Sosyal Medya | Dijital Medya | Google SEO & GEO | Türkiye Gündemi",
       "date": "Tarih",
       "title": "Kisa baslik",
       "summary": "1-2 cumle ozet",
+      "imageUrl": "https://... (haberin gercek kucuk kapak gorseli/og:image URL'si, yoksa bos string)",
       "url": "https://..."
     }}
   ]
 }}
-Kategoriler: Trendyol, Hepsiburada, Amazon.com.tr, N11, Pazarama, PttAVM, MediaMarkt Outlet, GameGaraj, Itopya, Incehesap, Gaming.Gen.TR, Sinerji, Wraith, Vatan.
-Uydurma URL veya fiyat yazma; sadece gercek arama sonuclarini kullan. En az 4 firsat urunu ve her haber kategorisinden 1-2 madde ver."""
+Kurallar:
+- Akakce (akakce.com) KULLANMA ve alma.
+- 6 aylik fiyat gecmisi ve gercek indirim dogrulamasi icin Cimri (cimri.com), Epey (epey.com), Onual (onual.com), FiyatTrend (fiyattrend.com), Fiyat Arsivi (fiyatarsivi.com) ve dogrudan Turkiye magaza sayfalarini capraz kontrol et; sahte/sisirilmis indirimleri ele ve note alanina son 6 aylik fiyat degisimini yaz.
+- Turkiye'deki tum yaygin alisveris uygulamalarindan ve sitelerinden cesitli firsatlar sec (sadece 1-2 yer olmasin): Trendyol, Hepsiburada, Amazon.com.tr, N11, Pazarama, PttAVM, Ciceksepeti, MediaMarkt, MediaMarkt Outlet, Teknosa, Vatan Bilgisayar, GameGaraj, Itopya, Incehesap, Gaming.Gen.TR, Sinerji Bilgisayar, Wraith Esports, A101 Extra, Sok Market, CarrefourSA, Migros Ekstra, BIM, Boyner, Decathlon, Apple TR, Samsung TR.
+- Her urunun store alanina satildigi gercek magaza adini net yaz (orn. MediaMarkt, Amazon.com.tr, Trendyol).
+- Fiyat ust siniri 50.000 TL'dir (50.000 TL'ye kadar olan gercek indirimli urunleri al).
+- SADECE stokta olan, satin alinabilir urunleri al. 'Stokta yok', 'Tukendi', 'Temin edilemiyor' veya sadece hazir sistem icinde gecen urunleri kesinlikle ekleme.
+- Dijital Medya kategorisinde web sitelerini ve dijital yayinciligi dogrudan ilgilendiren ozet haberlere yer ver (ornegin web siteleri icin yeni yapay zeka / YZ kurallari, bot/tarayici/telif kisitlamalari, cerez/gizlilik kurallari, dijital reklam ve yayin yonetmelikleri); genel TV/reyting veya derin sirket analizlerine girme.
+- Haberlerde category alani YALNIZCA su birebir degerlerden biri olmali: Beşiktaş JK, Spor, Teknoloji & AI, Sosyal Medya, Dijital Medya, Google SEO & GEO, Türkiye Gündemi.
+- Transfer soylentilerinin basligina ve ozetine mutlaka (iddia) ekle.
+- Her haberi YALNIZCA tek bir kategoriye koy; ayni haberi veya linki birden fazla kategoride kesinlikle tekrarlama.
+- Her urun ve haber icin arama sonucundan gercek imageUrl (urun fotografi / minik haber fotografi) almaya calis; bulamazsan bos string birak.
+- outlet dizisine MediaMarkt Outlet, Teknosa Outlet, Vatan Bilgisayar Outlet/Teshir, GameGaraj Outlet, Itopya ve Incehesap Outlet kategorilerine yeni dusen, STOKTA OLAN urunleri dogrudan urun linkiyle (kategori sayfasi degil) ekle; yoksa bos dizi [] birak.
+- ramAlerts dizisi icin Dolap (dolap.com) ve Sahibinden (sahibinden.com) sitelerinde G.Skill Trident Z Neo RGB 16GB ve uzeri (16GB, 32GB, 64GB, 2x8, 2x16, 4x8) DDR4-3600 CL16 RAM ilanlarini ara. Saticilar farkli yazabilecegi icin su varyasyonlari da tara: 'gskill', 'g.skill', 'g skill', 'trident z', 'tridentz', 'trident z neo', 'trident z rgb', 'F4-3600', '3600 mhz', CL/GB/DDR4/RGB yazmayan ilanlar dahil. Satildi/yayindan kalkti olanlari alma; aktif ilan yoksa ramAlerts bos dizi [] birak.
+- Uydurma URL, gorsel veya fiyat yazma; sadece gercek arama sonuclarini kullan. En az 6 farkli magazadan firsat urunu ve her haber kategorisinden 1-2 madde ver."""
 
 url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
 payload = {
     "contents": [{"parts": [{"text": prompt}]}],
     "tools": [{"google_search": {}}],
-    "generationConfig": {"temperature": 0.2}
+    "generationConfig": {"temperature": 0.2},
 }
 req = urllib.request.Request(
     url,
     data=json.dumps(payload).encode("utf-8"),
     headers={"Content-Type": "application/json"},
-    method="POST"
+    method="POST",
 )
 with urllib.request.urlopen(req, timeout=90) as resp:
     data = json.loads(resp.read().decode("utf-8"))
@@ -63,6 +130,142 @@ parsed = json.loads(m.group(0))
 if not isinstance(parsed.get("deals"), list) or not isinstance(parsed.get("news"), list):
     raise SystemExit("Gecersiz JSON semasi.")
 
+
+def parse_iso(ts):
+    if not ts or not isinstance(ts, str):
+        return None
+    try:
+        return datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def prepare_deals(new_items, prev_items):
+    merged = []
+    seen = set()
+
+    # Fresh deals (0-24h, active)
+    for item in new_items:
+        if not isinstance(item, dict):
+            continue
+        u_raw = (item.get("url") or "").lower()
+        c_raw = (item.get("checkUrl") or "").lower()
+        if "akakce.com" in u_raw:
+            continue
+        if "akakce.com" in c_raw:
+            item["checkUrl"] = ""
+        url_key = (item.get("url") or "").strip().lower()
+        title_key = (item.get("title") or "").strip().lower()
+        if (url_key and url_key in seen) or (title_key and title_key in seen) or (not url_key and not title_key):
+            continue
+        if url_key: seen.add(url_key)
+        if title_key: seen.add(title_key)
+        if item.get("category") not in ALLOWED_DEAL_CATS:
+            item["category"] = "Aksiyon & Teknoloji"
+        item["addedAt"] = now_utc_iso
+        item["archived"] = False
+        if not isinstance(item.get("imageUrl"), str):
+            item["imageUrl"] = ""
+        merged.append(item)
+
+    # Previous deals: 0-24h active, 24-48h archived (Eskiler), >48h deleted
+    for item in prev_items:
+        if not isinstance(item, dict):
+            continue
+        u_raw = (item.get("url") or "").lower()
+        if "akakce.com" in u_raw:
+            continue
+        key = (item.get("url") or item.get("id") or item.get("title") or "").strip().lower()
+        if not key or key in seen:
+            continue
+        dt = parse_iso(item.get("addedAt"))
+        if not dt or dt < cutoff_48h:
+            continue
+        seen.add(key)
+        item["archived"] = dt < cutoff_24h
+        if item["archived"]:
+            item["isNew"] = False
+        if item.get("category") not in ALLOWED_DEAL_CATS:
+            item["category"] = "Aksiyon & Teknoloji"
+        if not isinstance(item.get("imageUrl"), str):
+            item["imageUrl"] = ""
+        merged.append(item)
+
+    return merged
+
+
+def prepare_news(new_items, prev_items):
+    merged = []
+    seen = set()
+
+    for item in new_items:
+        if not isinstance(item, dict):
+            continue
+        url_key = (item.get("url") or "").strip().lower()
+        title_key = (item.get("title") or "").strip().lower()
+        if (url_key and url_key in seen) or (title_key and title_key in seen) or (not url_key and not title_key):
+            continue
+        if url_key: seen.add(url_key)
+        if title_key: seen.add(title_key)
+        if item.get("category") not in ALLOWED_NEWS_CATS:
+            item["category"] = "Türkiye Gündemi"
+        item["addedAt"] = now_utc_iso
+        if not isinstance(item.get("imageUrl"), str):
+            item["imageUrl"] = ""
+        merged.append(item)
+
+    for item in prev_items:
+        if not isinstance(item, dict):
+            continue
+        dt = parse_iso(item.get("addedAt"))
+        if not dt or dt < cutoff_24h:
+            continue
+        url_key = (item.get("url") or "").strip().lower()
+        title_key = (item.get("title") or "").strip().lower()
+        if (url_key and url_key in seen) or (title_key and title_key in seen) or (not url_key and not title_key):
+            continue
+        if url_key: seen.add(url_key)
+        if title_key: seen.add(title_key)
+        if item.get("category") not in ALLOWED_NEWS_CATS:
+            item["category"] = "Türkiye Gündemi"
+        if not isinstance(item.get("imageUrl"), str):
+            item["imageUrl"] = ""
+        merged.append(item)
+
+    return merged
+
+
+prev_deals = []
+prev_news = []
+prev_outlet = []
+prev_ram = []
+if os.path.exists("data.json"):
+    try:
+        with open("data.json", "r", encoding="utf-8") as f:
+            prev = json.load(f)
+        prev_deals = prev.get("deals", [])
+        prev_news = prev.get("news", [])
+        prev_outlet = prev.get("outlet", [])
+        prev_ram = prev.get("ramAlerts", [])
+    except Exception:
+        prev_deals, prev_news, prev_outlet, prev_ram = [], [], [], []
+
+final_deals = prepare_deals(parsed["deals"], prev_deals)
+final_news = prepare_news(parsed["news"], prev_news)
+final_outlet = prepare_deals(parsed.get("outlet", []) if isinstance(parsed.get("outlet"), list) else [], prev_outlet)
+final_ram = prepare_deals(parsed.get("ramAlerts", []) if isinstance(parsed.get("ramAlerts"), list) else [], prev_ram)
+
+output = {
+    "updatedAt": now_tr,
+    "deals": final_deals,
+    "outlet": final_outlet,
+    "ramAlerts": final_ram,
+    "news": final_news,
+}
+
 with open("data.json", "w", encoding="utf-8") as f:
-    json.dump(parsed, f, ensure_ascii=False, indent=2)
-print("data.json guncellendi:", now_tr)
+    json.dump(output, f, ensure_ascii=False, indent=2)
+
+active_cnt = sum(1 for d in final_deals if not d.get("archived"))
+archived_cnt = sum(1 for d in final_deals if d.get("archived"))
+print(f"data.json guncellendi ({now_tr}) | aktif={active_cnt} eskiler={archived_cnt} outlet={len(final_outlet)} ram={len(final_ram)} news={len(final_news)}")

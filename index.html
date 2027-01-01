@@ -8,10 +8,10 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg-base: #1b1c1f;
-      --bg-card: #25272b;
-      --bg-elevated: #2e3137;
-      --border-soft: #3a3e46;
+      --bg-base: #0d0e11;
+      --bg-card: #14161a;
+      --bg-elevated: #1c1f25;
+      --border-soft: #262a33;
       --neon-orange: #66ff00;
       --neon-yellow: #f6ff00;
       --neon-green: #66ff00;
@@ -43,8 +43,8 @@
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .panel-card:hover {
-      border-color: rgba(102, 255, 0, 0.7);
-      box-shadow: 0 0 20px rgba(102, 255, 0, 0.14);
+      border-color: rgba(102, 255, 0, 0.45);
+      box-shadow: 0 0 12px rgba(102, 255, 0, 0.08);
       transform: translateY(-2px);
     }
     .btn-neon {
@@ -60,7 +60,7 @@
       color: #16171a;
       border-color: #eaff00;
       font-weight: 700;
-      box-shadow: 0 0 12px rgba(102, 255, 0, 0.35);
+      box-shadow: 0 0 8px rgba(102, 255, 0, 0.2);
     }
     .chip-idle {
       background-color: var(--bg-elevated);
@@ -115,7 +115,7 @@
   <div class="neon-bar"></div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-[#3a3e46] bg-[#1b1c1f]/95 backdrop-blur">
+  <header class="sticky top-0 z-30 border-b border-[#262a33] bg-[#0d0e11]/95 backdrop-blur">
     <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6">
       <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div class="flex items-center gap-3">
@@ -137,7 +137,7 @@
             id="searchInput"
             type="text"
             placeholder="Ürün, marka veya haber ara..."
-            class="w-full rounded-xl border border-[#3a3e46] bg-[#25272b] px-4 py-2 pl-9 text-sm text-white placeholder-[#8e94a0] outline-none transition focus:border-[#eaff00]"
+            class="w-full rounded-xl border border-[#262a33] bg-[#14161a] px-4 py-2 pl-9 text-sm text-white placeholder-[#8e94a0] outline-none transition focus:border-[#eaff00]"
           />
           <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#66ff00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
@@ -151,7 +151,13 @@
           ⚡ Gündem &amp; Spor (<span id="countNews">0</span>)
         </button>
         <button id="tabDeals" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
-          🔥 Fırsat &amp; Outlet (<span id="countDeals">0</span>)
+          🔥 Fırsatlar (<span id="countDeals">0</span>)
+        </button>
+        <button id="tabOutlet" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
+          🏷️ Outlet (<span id="countOutlet">0</span>)
+        </button>
+        <button id="tabRam" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
+          💾 RAM Takip (<span id="countRam">0</span>)
         </button>
         <button id="tabSchedule" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
           ⚙️ Program &amp; Kaynaklar
@@ -164,69 +170,32 @@
   </header>
 
   <main class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
-    <!-- Hero Summary Strip -->
-    <section class="panel-card glow-ring mb-6 overflow-hidden p-5">
-      <div class="grid gap-4 md:grid-cols-3">
-        <div class="rounded-xl border border-[#3a3e46] bg-[#2e3137] p-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[#b0b5be]">Doğrulanmış Fırsat</div>
-          <div class="mt-1 flex items-baseline gap-2">
-            <span id="statDealsCount" class="text-3xl font-black text-[#eaff00]">8</span>
-            <span class="text-xs text-[#b0b5be]">ürün · Akakçe + Outlet</span>
+    <!-- Hero Summary Strip (Kompakt) -->
+    <section class="panel-card glow-ring mb-4 overflow-hidden p-3">
+      <div class="grid gap-2.5 sm:grid-cols-3">
+        <div class="flex items-center justify-between gap-2 rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#b0b5be]">Doğrulanmış Fırsat</div>
+            <div id="statTopDeal" class="truncate text-[11px] text-[#66ff00]">Canlı doğrulama aktif</div>
           </div>
-          <div class="mt-2 text-xs text-[#66ff00]">En yüksek avantaj: ~%42,5 (GameGaraj)</div>
+          <span id="statDealsCount" class="shrink-0 text-xl font-black text-[#eaff00]">0</span>
         </div>
-        <div class="rounded-xl border border-[#3a3e46] bg-[#2e3137] p-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[#b0b5be]">Gündem &amp; SEO / Sosyal</div>
-          <div class="mt-1 flex items-baseline gap-2">
-            <span id="statNewsCount" class="text-3xl font-black text-[#66ff00]">12</span>
-            <span class="text-xs text-[#b0b5be]">doğrulanmış başlık</span>
+        <div class="flex items-center justify-between gap-2 rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#b0b5be]">Gündem &amp; SEO / Sosyal</div>
+            <div class="text-[11px] text-[#eaff00]">Okunan: <span id="statReadCount">0</span></div>
           </div>
-          <div class="mt-2 text-xs text-[#eaff00]">Okunan: <span id="statReadCount">0</span> / 12</div>
+          <span id="statNewsCount" class="shrink-0 text-xl font-black text-[#66ff00]">0</span>
         </div>
-        <div class="rounded-xl border border-[#3a3e46] bg-[#2e3137] p-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[#b0b5be]">Favori Takip Listesi</div>
-          <div class="mt-1 flex items-baseline gap-2">
-            <span id="statFavCount" class="text-3xl font-black text-[#66ff00]">0</span>
-            <span class="text-xs text-[#b0b5be]">seçili ürün</span>
+        <div class="flex items-center justify-between gap-2 rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#b0b5be]">Favori Takip</div>
+            <button id="btnShowFavs" type="button" class="text-[11px] font-bold text-[#eaff00] underline decoration-[#66ff00] underline-offset-2 hover:text-white">
+              Favorileri göster
+            </button>
           </div>
-          <button id="btnShowFavs" type="button" class="mt-2 text-xs font-bold text-[#eaff00] underline decoration-[#66ff00] underline-offset-4 hover:text-white">
-            Sadece favorileri göster
-          </button>
+          <span id="statFavCount" class="shrink-0 text-xl font-black text-[#66ff00]">0</span>
         </div>
-      </div>
-
-      <!-- Quick Category Showcase -->
-      <div class="mt-4 grid gap-3 sm:grid-cols-3">
-        <button type="button" data-quick-tab="deals" data-quick-cat="PC & Gaming" class="group flex items-center justify-between rounded-xl border border-[#3a3e46] bg-[#222428] px-4 py-3 text-left transition hover:border-[#66ff00]">
-          <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#66ff00]/20 text-base text-[#66ff00] ring-1 ring-[#66ff00]/50">🖥️</span>
-            <div>
-              <div class="text-xs font-bold text-[#66ff00]">PC, RGB &amp; GAMING</div>
-              <div class="text-sm font-semibold text-white">GameGaraj · Outlet &amp; Donanım</div>
-            </div>
-          </div>
-          <span class="text-lg text-[#eaff00] transition group-hover:translate-x-1">→</span>
-        </button>
-        <button type="button" data-quick-tab="deals" data-quick-cat="Motosiklet & Outdoor" class="group flex items-center justify-between rounded-xl border border-[#3a3e46] bg-[#222428] px-4 py-3 text-left transition hover:border-[#eaff00]">
-          <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#eaff00]/15 text-base text-[#eaff00] ring-1 ring-[#eaff00]/50">🏍️</span>
-            <div>
-              <div class="text-xs font-bold text-[#eaff00]">MOTOR &amp; OUTDOOR</div>
-              <div class="text-sm font-semibold text-white">Eldiven · Termos · EDC</div>
-            </div>
-          </div>
-          <span class="text-lg text-[#66ff00] transition group-hover:translate-x-1">→</span>
-        </button>
-        <button type="button" data-quick-tab="news" data-quick-cat="Google SEO & GEO" class="group flex items-center justify-between rounded-xl border border-[#3a3e46] bg-[#222428] px-4 py-3 text-left transition hover:border-[#66ff00]">
-          <div class="flex items-center gap-3">
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#66ff00]/30 to-[#eaff00]/25 text-base ring-1 ring-[#eaff00]/50">📈</span>
-            <div>
-              <div class="text-xs font-bold text-[#eaff00]">SEO, GEO &amp; SOSYAL</div>
-              <div class="text-sm font-semibold text-white">Search Console · Instagram</div>
-            </div>
-          </div>
-          <span class="text-lg text-[#eaff00] transition group-hover:translate-x-1">→</span>
-        </button>
       </div>
     </section>
 
@@ -237,15 +206,18 @@
         <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div id="dealCategoryChips" class="flex flex-wrap gap-2"></div>
           <div class="flex flex-wrap items-center gap-3">
-            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-[#eaff00]">
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-[#eaff00]">
               <input id="onlyNewToggle" type="checkbox" class="h-4 w-4 accent-[#eaff00]" />
               Sadece [YENİ]
             </label>
-            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-white">
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-white">
               <input id="onlyFavToggle" type="checkbox" class="h-4 w-4 accent-[#66ff00]" />
               Favoriler
             </label>
-            <select id="dealSort" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-white outline-none focus:border-[#eaff00]">
+            <button id="btnShareFavs" type="button" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-[#66ff00] transition hover:border-[#66ff00]">
+              ↗ Favorileri Paylaş
+            </button>
+            <select id="dealSort" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-white outline-none focus:border-[#eaff00]">
               <option value="discount_desc">İndirim % (Yüksek → Düşük)</option>
               <option value="price_asc">Fiyat (Düşük → Yüksek)</option>
               <option value="price_desc">Fiyat (Yüksek → Düşük)</option>
@@ -254,14 +226,25 @@
         </div>
         <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <label for="budgetSlider" class="text-xs font-semibold text-[#b0b5be]">
-            Maksimum Bütçe: <span id="budgetValue" class="font-bold text-[#eaff00]">25.000 TL</span>
+            Maksimum Bütçe: <span id="budgetValue" class="font-bold text-[#eaff00]">50.000 TL</span>
           </label>
-          <input id="budgetSlider" type="range" min="1000" max="25000" step="500" value="25000" class="w-full sm:w-80" />
+          <input id="budgetSlider" type="range" min="1000" max="50000" step="500" value="50000" class="w-full sm:w-80" />
         </div>
       </div>
 
       <!-- Cards -->
       <div id="dealsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <!-- Eskiler (24-48 saat arası fırsatlar; 48 saat sonra tamamen silinir) -->
+      <div id="archivedDealsWrap" class="panel-card overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262a33] bg-[#1c1f25] px-4 py-3">
+          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]">
+            <span>🕒</span>Eskiler <span class="text-xs font-medium text-[#b0b5be]">(24–48 saat önceki fırsatlar · sonra silinir)</span>
+          </h2>
+          <span id="archivedCountBadge" class="rounded-full border border-[#262a33] bg-[#0d0e11] px-2.5 py-0.5 text-[11px] font-bold text-[#eaff00]">0</span>
+        </div>
+        <div id="archivedDealsGrid" class="grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
 
       <!-- Chart -->
       <div class="panel-card p-5">
@@ -279,55 +262,114 @@
 
     </section>
 
+
+    <!-- VIEW 1B: OUTLET (Yeni gelen outlet ürünleri doğrudan ürün kartı olarak) -->
+    <section id="viewOutlet" class="hidden space-y-5">
+      <div class="panel-card p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="flex items-center gap-2 text-base font-extrabold text-[#eaff00]"><span>🏷️</span>Outlet · Yeni Ürün Takibi</h2>
+            <p class="mt-0.5 text-xs text-[#b0b5be]">MediaMarkt, Teknosa, Vatan, GameGaraj, İtopya ve İncehesap Outlet bölümlerine yeni düşen, stoktaki doğrudan ürünler.</p>
+          </div>
+          <span id="outletNewBadge" class="badge-green shrink-0 rounded-full px-3 py-1 text-xs font-bold">● 0 Yeni Outlet</span>
+        </div>
+        <div id="outletStoreChips" class="mt-3 flex flex-wrap gap-2"></div>
+      </div>
+      <div id="outletGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+
+    <!-- VIEW 1C: RAM TAKİP (Dolap + Sahibinden · G.Skill Trident Z Neo RGB DDR4-3600 CL16+ / 16GB+) -->
+    <section id="viewRam" class="hidden space-y-5">
+      <div class="panel-card p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="flex items-center gap-2 text-base font-extrabold text-[#eaff00]"><span>💾</span>RAM Takip · Dolap &amp; Sahibinden</h2>
+            <p class="mt-0.5 text-xs text-[#b0b5be]">Hedef: <strong class="text-white">G.Skill Trident Z Neo RGB 16GB+ DDR4-3600 CL16</strong>. Farklı yazımlar taranır: <span class="text-[#66ff00]">gskill, g skill, trident z, tridentz neo, F4-3600</span> (CL/GB yazılmayan ilanlar dahil).</p>
+          </div>
+          <span id="ramNewBadge" class="badge-green shrink-0 rounded-full px-3 py-1 text-xs font-bold">● 0 İlan</span>
+        </div>
+        <div id="ramPlatformChips" class="mt-3 flex flex-wrap gap-2"></div>
+      </div>
+      <div id="ramGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
     <!-- VIEW 2: NEWS (Fırsatlar sayfasından tamamen ayrı) -->
     <section id="viewNews" class="space-y-5">
       <div class="panel-card p-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div id="newsCategoryChips" class="flex flex-wrap gap-2"></div>
-          <button id="btnClearRead" type="button" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-[#b0b5be] transition hover:border-[#66ff00] hover:text-white">
+          <button id="btnClearRead" type="button" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-[#b0b5be] transition hover:border-[#66ff00] hover:text-white">
             Okundu işaretlerini sıfırla
           </button>
         </div>
       </div>
 
       <!-- ÜSTTE: Gündem + Google SEO & GEO -->
-      <div class="grid gap-4 md:grid-cols-2">
+      <div id="spotTopWrap" class="grid gap-4 md:grid-cols-2">
         <div class="panel-card overflow-hidden">
-          <div class="flex items-center justify-between border-b border-[#3a3e46] bg-[#2e3137] px-4 py-2.5">
+          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
             <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><span>📰</span>Türkiye Gündemi</h2>
             <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">Üstte</span>
           </div>
-          <div id="gundemRows" class="divide-y divide-[#3a3e46]"></div>
+          <div id="gundemRows" class="divide-y divide-[#262a33]"></div>
         </div>
         <div class="panel-card overflow-hidden">
-          <div class="flex items-center justify-between border-b border-[#3a3e46] bg-[#2e3137] px-4 py-2.5">
+          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
             <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><span>🎯</span>Google SEO &amp; GEO</h2>
             <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Üstte</span>
           </div>
-          <div id="seoGeoRows" class="divide-y divide-[#3a3e46]"></div>
+          <div id="seoGeoRows" class="divide-y divide-[#262a33]"></div>
         </div>
       </div>
 
-      <!-- ORTA: Teknoloji/AI & Sosyal Medya (veya aktif kategori filtresi) -->
-      <div id="newsGrid" class="grid gap-4 md:grid-cols-2"></div>
+      <!-- ORTA: Teknoloji & AI / Sosyal Medya ayrı paneller (Tümü görünümünde) -->
+      <div id="spotMidWrap" class="grid gap-4 lg:grid-cols-2">
+        <div class="panel-card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
+            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><span>🤖</span>Teknoloji &amp; AI</h2>
+            <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Ayrı Bölüm</span>
+          </div>
+          <div id="techAiRows" class="divide-y divide-[#262a33]"></div>
+        </div>
+        <div class="panel-card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
+            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><span>📱</span>Sosyal Medya</h2>
+            <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">Ayrı Bölüm</span>
+          </div>
+          <div id="socialMediaRows" class="divide-y divide-[#262a33]"></div>
+        </div>
+      </div>
 
-      <!-- ALTTA: Beşiktaş JK (Satır Satır) & Genel Spor -->
-      <div class="panel-card overflow-hidden">
-        <div class="flex items-center justify-between border-b border-[#3a3e46] bg-[#2e3137] px-4 py-2.5">
+      <!-- Tek kategori seçildiğinde kullanılan filtrelenmiş kart ızgarası -->
+      <div id="newsGrid" class="hidden grid gap-4 md:grid-cols-2"></div>
+
+      <!-- DİJİTAL MEDYA (WEB / YZ / YAYIN KURALLARI) -->
+      <div id="spotDigitalMediaWrap" class="panel-card overflow-hidden">
+        <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
+          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><span>🌐</span>Dijital Medya <span class="text-xs font-medium text-[#b0b5be]">· Web, YZ &amp; Yayın Kuralları</span></h2>
+          <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Ayrı Kanal</span>
+        </div>
+        <div id="digitalMediaRows" class="divide-y divide-[#262a33]"></div>
+      </div>
+
+      <!-- ALTTA: Beşiktaş JK (Satır Satır) & Spor -->
+      <div id="spotBjkWrap" class="panel-card overflow-hidden">
+        <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
           <h2 class="text-sm font-extrabold tracking-wide text-white">
             🦅 Beşiktaş JK <span class="text-[#eaff00]">· Son Gelişmeler</span>
           </h2>
           <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">Satır Satır</span>
         </div>
-        <div id="bjkRows" class="divide-y divide-[#3a3e46]"></div>
+        <div id="bjkRows" class="divide-y divide-[#262a33]"></div>
       </div>
 
-      <div class="panel-card overflow-hidden">
-        <div class="flex items-center justify-between border-b border-[#3a3e46] bg-[#2e3137] px-4 py-2.5">
-          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><span>⚽</span>Genel Spor</h2>
+      <div id="spotSportWrap" class="panel-card overflow-hidden">
+        <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
+          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><span>⚽</span>Spor</h2>
           <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Altta</span>
         </div>
-        <div id="sportRows" class="divide-y divide-[#3a3e46]"></div>
+        <div id="sportRows" class="divide-y divide-[#262a33]"></div>
       </div>
     </section>
 
@@ -340,8 +382,8 @@
           <p class="mt-1 text-sm text-[#b0b5be]">Her gün saat <strong class="text-[#eaff00]">11:00, 16:00 ve 20:00 civarında</strong> çalışır; aynı gün içindeki önceki yenilemelerde çıkan öğeleri tekrar etmez.</p>
           <ul class="mt-4 space-y-2 text-xs text-[#e5e7eb]">
             <li>• <strong class="text-[#66ff00]">[YENİ] etiketi:</strong> Son 2 yenilemede ilk kez yakalanan ürünler işaretlenir.</li>
-            <li>• <strong class="text-[#eaff00]">İçerik:</strong> Beşiktaş JK, Genel Spor, AI/Teknoloji, Sosyal Medya, Google SEO/GEO ve Türkiye Gündemi.</li>
-            <li>• <strong class="text-[#66ff00]">Fiyat doğrulaması:</strong> Akakçe, Cimri, Epey ve genel piyasa fiyatlarıyla sahte indirim elemesi yapılır.</li>
+            <li>• <strong class="text-[#eaff00]">İçerik:</strong> Beşiktaş JK, Spor, AI/Teknoloji, Sosyal Medya, Google SEO/GEO ve Türkiye Gündemi.</li>
+            <li>• <strong class="text-[#66ff00]">Fiyat doğrulaması:</strong> Cimri, Epey ve doğrudan mağaza fiyatlarıyla sahte indirim elemesi yapılır.</li>
           </ul>
         </div>
         <div class="panel-card p-5">
@@ -358,23 +400,36 @@
       <div class="panel-card p-5">
         <h3 class="text-base font-bold text-white">Taranan Mağazalar &amp; Doğrulama Kaynakları</h3>
         <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#eaff00]">MediaMarkt Outlet</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#eaff00]">GameGaraj</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">İtopya</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">İncehesap</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">Gaming.Gen.TR</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">Sinerji Bilgisayar</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">Wraith Esports</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">Vatan Bilgisayar</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">Trendyol</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">Hepsiburada</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">Amazon.com.tr</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">Pazarama</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">PttAVM</span>
-          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">N11</span>
-          <span class="rounded-lg border border-[#66ff00]/60 bg-[#222428] px-3 py-1.5 text-[#66ff00]">Akakçe</span>
-          <span class="rounded-lg border border-[#eaff00]/50 bg-[#222428] px-3 py-1.5 text-[#eaff00]">Cimri</span>
-          <span class="rounded-lg border border-[#eaff00]/50 bg-[#222428] px-3 py-1.5 text-[#eaff00]">Epey</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-[#eaff00]">MediaMarkt Outlet</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-[#eaff00]">GameGaraj</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">İtopya</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">İncehesap</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Gaming.Gen.TR</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Sinerji Bilgisayar</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Wraith Esports</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Vatan Bilgisayar</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-[#66ff00]">Trendyol</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-[#66ff00]">Hepsiburada</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-[#66ff00]">Amazon.com.tr</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-[#66ff00]">Pazarama</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-[#66ff00]">PttAVM</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-[#66ff00]">N11</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Teknosa</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Çiçeksepeti</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">A101 Extra</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Şok Market</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">BİM</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">CarrefourSA</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Migros Ekstra</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Boyner</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Decathlon</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Apple TR</span>
+          <span class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-white">Samsung TR</span>
+          <span class="rounded-lg border border-[#66ff00]/60 bg-[#111317] px-3 py-1.5 text-[#66ff00]">Cimri</span>
+          <span class="rounded-lg border border-[#66ff00]/60 bg-[#111317] px-3 py-1.5 text-[#66ff00]">Epey</span>
+          <span class="rounded-lg border border-[#66ff00]/60 bg-[#111317] px-3 py-1.5 text-[#66ff00]">Onual</span>
+          <span class="rounded-lg border border-[#66ff00]/60 bg-[#111317] px-3 py-1.5 text-[#66ff00]">FiyatTrend</span>
+          <span class="rounded-lg border border-[#66ff00]/60 bg-[#111317] px-3 py-1.5 text-[#66ff00]">Fiyat Arşivi</span>
         </div>
       </div>
 
@@ -394,26 +449,26 @@
     <div class="panel-card w-full max-w-xl p-5 glow-ring">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-base font-extrabold text-[#eaff00]">Sabit Arayüze Yeni Veri Yükle</h2>
-        <button id="btnCloseImport" type="button" class="rounded-lg border border-[#3a3e46] px-2.5 py-1 text-xs font-bold text-[#b0b5be] hover:text-white">Kapat</button>
+        <button id="btnCloseImport" type="button" class="rounded-lg border border-[#262a33] px-2.5 py-1 text-xs font-bold text-[#b0b5be] hover:text-white">Kapat</button>
       </div>
       <p class="mt-2 text-xs text-[#cfd4dc]">
         Yeni saatlerde gelen <code class="text-[#66ff00]">{"updatedAt":"...","deals":[...],"news":[...]}</code> JSON bloğunu aşağıya yapıştır veya dosya yükle. Arayüz sabit kalır, sadece içerik güncellenir.
       </p>
-      <textarea id="jsonInput" rows="7" placeholder='{"updatedAt":"1 Ocak 2027 · 16:00","deals":[...],"news":[...]}' class="mt-3 w-full rounded-xl border border-[#3a3e46] bg-[#18191c] p-3 font-mono text-xs text-[#e5e7eb] outline-none focus:border-[#eaff00]"></textarea>
+      <textarea id="jsonInput" rows="7" placeholder='{"updatedAt":"1 Ocak 2027 · 16:00","deals":[...],"news":[...]}' class="mt-3 w-full rounded-xl border border-[#262a33] bg-[#18191c] p-3 font-mono text-xs text-[#e5e7eb] outline-none focus:border-[#eaff00]"></textarea>
       <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <label class="cursor-pointer rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-white hover:border-[#eaff00]">
+        <label class="cursor-pointer rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-white hover:border-[#eaff00]">
           .json dosyası seç
           <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
         </label>
         <div class="flex gap-2">
-          <button id="btnResetData" type="button" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-[#66ff00] hover:border-[#66ff00]">Varsayılana Dön</button>
+          <button id="btnResetData" type="button" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-[#66ff00] hover:border-[#66ff00]">Varsayılana Dön</button>
           <button id="btnApplyJson" type="button" class="btn-neon rounded-lg px-4 py-1.5 text-xs">Veriyi Uygula</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-[#eaff00]/60 bg-[#25272b] px-4 py-2.5 text-sm font-semibold text-[#eaff00] shadow-xl"></div>
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-[#eaff00]/60 bg-[#14161a] px-4 py-2.5 text-sm font-semibold text-[#eaff00] shadow-xl"></div>
 
   <script>
     const DEALS = [
@@ -542,6 +597,7 @@
       },
       {
         id: "bjk-rrahmani",
+        imageUrl: "https://gundembesiktas.com/panel/uploads/news_v/1920x1080/besiktas-hadj-moussa-transferinde-sona-geldi-f3-kart.jpg",
         category: "Beşiktaş JK",
         date: "1 Ocak 2027",
         title: "Amir Rrahmani ve Hadj Moussa kulisleri (iddia)",
@@ -550,7 +606,8 @@
       },
       {
         id: "spor-transfer",
-        category: "Genel Spor",
+        imageUrl: "https://images.ntvspor.net/images/George-Ilenikhena-851157.jpg?width=930&format=webp&quality=85",
+        category: "Spor",
         date: "1 Ocak 2027",
         title: "Süper Lig ara transfer dönemi bugün açıldı",
         summary: "2026–2027 sezonu ikinci transfer ve tescil dönemi 1 Ocak'ta başladı ve 5 Şubat Cuma günü sona erecek (36 gün).",
@@ -558,7 +615,7 @@
       },
       {
         id: "spor-fikstur",
-        category: "Genel Spor",
+        category: "Spor",
         date: "31 Aralık 2026",
         title: "Süper Lig ikinci yarı başlangıç tarihleri",
         summary: "TFF takvimine göre Süper Lig'de ikinci yarı 15–18 Ocak 2027 tarihlerinde oynanacak 17. hafta maçlarıyla yeniden başlayacak.",
@@ -574,6 +631,7 @@
       },
       {
         id: "ai-104",
+        imageUrl: "https://assets.thehansindia.com/h-upload/2027/01/01/1742333-ai.webp",
         category: "Teknoloji & AI",
         date: "30 Aralık 2026",
         title: "2026'da 104 yeni AI modeli ve 9 Şubat oturumu",
@@ -606,6 +664,7 @@
       },
       {
         id: "tr-7duzenleme",
+        imageUrl: "https://img.piri.net/piri/ys/img/2027/01/01/5ebf5bf0-1-ocak-2027-itibariyla-yururluge-giren-zamlar-ve.webp",
         category: "Türkiye Gündemi",
         date: "1 Ocak 2027",
         title: "1 Ocak 2027'de yürürlüğe giren 7 kritik düzenleme",
@@ -622,9 +681,95 @@
       }
     ];
 
+    const OUTLET = [];
+    const RAM_ALERTS = [];
+    const RAM_PLATFORMS = ["Tümü", "Dolap", "Sahibinden"];
+    const OUTLET_STORES = ["Tümü", "MediaMarkt", "Teknosa", "Vatan", "GameGaraj", "İtopya", "Diğer"];
     const DEAL_CATEGORIES = ["Tümü", "PC & Gaming", "Aksiyon & Teknoloji", "Akıllı Ev & LED", "Motosiklet & Outdoor"];
-    const NEWS_CATEGORIES = ["Tümü", "Beşiktaş JK", "Genel Spor", "Teknoloji & AI", "Sosyal Medya", "Google SEO & GEO", "Türkiye Gündemi"];
+    const NEWS_CATEGORIES = ["Tümü", "Beşiktaş JK", "Spor", "Teknoloji & AI", "Sosyal Medya", "Dijital Medya", "Google SEO & GEO", "Türkiye Gündemi"];
 
+
+    const HOUR_MS = 60 * 60 * 1000;
+    function getItemAgeHours(item) {
+      if (!item || !item.addedAt) return 0;
+      const ts = Date.parse(item.addedAt);
+      if (isNaN(ts)) return 0;
+      return Math.max(0, (Date.now() - ts) / HOUR_MS);
+    }
+
+    function pruneOlderThan24h(list) {
+      return (Array.isArray(list) ? list : []).filter((item) => getItemAgeHours(item) < 24);
+    }
+
+    function loadFavSnapshots() {
+      try {
+        const raw = localStorage.getItem("radar_fav_items_v1");
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === "object") ? obj : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveFavSnapshots(mapObj) {
+      try {
+        localStorage.setItem("radar_fav_items_v1", JSON.stringify(mapObj));
+      } catch (e) {}
+    }
+
+    
+    function newsCatIcon(cat) {
+      if (cat === "Beşiktaş JK") return "🦅";
+      if (cat === "Spor") return "⚽";
+      if (cat === "Teknoloji & AI") return "🤖";
+      if (cat === "Sosyal Medya") return "📱";
+      if (cat === "Dijital Medya") return "🌐";
+      if (cat === "Google SEO & GEO") return "🎯";
+      return "📰";
+    }
+
+    function renderNewsThumb(n, cls) {
+      const icon = newsCatIcon(n.category);
+      if (n.imageUrl && /^https?:\/\//i.test(n.imageUrl)) {
+        return `<div class="${cls} shrink-0 overflow-hidden rounded-md border border-[#262a33] bg-[#0d0e11]">
+          <img src="${n.imageUrl}" alt="" loading="lazy" class="h-full w-full object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden flex h-full w-full items-center justify-center bg-[#111317] text-lg">${icon}</div>
+        </div>`;
+      }
+      return `<div class="${cls} flex shrink-0 items-center justify-center rounded-md border border-[#262a33] bg-[#111317] text-lg">${icon}</div>`;
+    }
+
+    function catVisualIcon(cat) {
+      if (cat === "PC & Gaming") return "🎮";
+      if (cat === "Aksiyon & Teknoloji") return "📷";
+      if (cat === "Akıllı Ev & LED") return "💡";
+      if (cat === "Motosiklet & Outdoor") return "🏍️";
+      return "🏷️";
+    }
+
+    function renderDealMedia(d) {
+      const icon = catVisualIcon(d.category);
+      const storeLabel = (d.store || "Türkiye Mağazası").replace(/"/g, "&quot;");
+      if (d.imageUrl && /^https?:\/\//i.test(d.imageUrl)) {
+        return `
+          <div class="relative mb-3 h-36 w-full overflow-hidden rounded-lg border border-[#262a33] bg-[#0d0e11]">
+            <img src="${d.imageUrl}" alt="${(d.title || "").replace(/"/g, "&quot;")}" loading="lazy" class="h-full w-full object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden flex h-full w-full flex-col items-center justify-center gap-1 bg-gradient-to-br from-[#23262b] to-[#191a1d] text-center">
+              <span class="text-3xl">${icon}</span>
+              <span class="text-[11px] font-bold text-[#66ff00]">${storeLabel}</span>
+            </div>
+            <span class="absolute bottom-2 left-2 rounded-md border border-[#262a33] bg-[#0d0e11]/90 px-2 py-0.5 text-[10px] font-bold text-[#66ff00]">🏪 ${storeLabel}</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="relative mb-3 flex h-32 w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border border-[#262a33] bg-gradient-to-br from-[#23262b] to-[#191a1d]">
+          <span class="text-3xl">${icon}</span>
+          <span class="text-[11px] font-semibold text-[#b0b5be]">${d.category || "Fırsat"}</span>
+          <span class="absolute bottom-2 left-2 rounded-md border border-[#262a33] bg-[#0d0e11]/90 px-2 py-0.5 text-[10px] font-bold text-[#66ff00]">🏪 ${storeLabel}</span>
+        </div>
+      `;
+    }
     const DEFAULT_DEALS = DEALS.slice();
     const DEFAULT_NEWS = NEWS.slice();
     try {
@@ -633,6 +778,8 @@
         const parsed = JSON.parse(savedPayload);
         if (Array.isArray(parsed.deals)) { DEALS.length = 0; DEALS.push(...parsed.deals); }
         if (Array.isArray(parsed.news)) { NEWS.length = 0; NEWS.push(...parsed.news); }
+        if (Array.isArray(parsed.outlet)) { OUTLET.length = 0; OUTLET.push(...parsed.outlet); }
+        if (Array.isArray(parsed.ramAlerts)) { RAM_ALERTS.length = 0; RAM_ALERTS.push(...parsed.ramAlerts); }
         if (parsed.updatedAt) {
           const sub = document.querySelector("header p");
           if (sub) sub.textContent = parsed.updatedAt + " · Yenileme: 11:00 / 16:00 / 20:00 civarı";
@@ -643,13 +790,16 @@
     let state = {
       tab: "news",
       dealCat: "Tümü",
+      outletStore: "Tümü",
+      ramPlatform: "Tümü",
       newsCat: "Tümü",
       search: "",
       onlyNew: false,
       onlyFav: false,
-      maxBudget: 25000,
+      maxBudget: 50000,
       sort: "discount_desc",
       favs: loadSet("radar_favs_v1"),
+      favSnapshots: loadFavSnapshots(),
       reads: loadSet("radar_reads_v1")
     };
 
@@ -682,14 +832,32 @@
       return val.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
     }
 
-    function getFilteredDeals() {
+    function getCombinedDeals() {
+      const byId = new Map();
+      DEALS.concat(OUTLET, RAM_ALERTS).forEach((d) => {
+        if (!d || !d.id) return;
+        const age = getItemAgeHours(d);
+        const isFav = state.favs.has(d.id);
+        if (age >= 48 && !isFav) return;
+        byId.set(d.id, d);
+      });
+      // Favorites always remain visible even after 48h purge from data.json
+      state.favs.forEach((id) => {
+        if (!byId.has(id) && state.favSnapshots[id]) {
+          byId.set(id, state.favSnapshots[id]);
+        }
+      });
+      return Array.from(byId.values());
+    }
+
+    function applyDealFilters(rawList) {
       const q = state.search.trim().toLowerCase();
-      let list = DEALS.filter((d) => {
+      let list = rawList.filter((d) => {
         if (state.dealCat !== "Tümü" && d.category !== state.dealCat) return false;
         if (state.onlyNew && !d.isNew) return false;
         if (state.onlyFav && !state.favs.has(d.id)) return false;
         if (d.price > state.maxBudget) return false;
-        if (q && !(d.title.toLowerCase().includes(q) || d.store.toLowerCase().includes(q) || d.note.toLowerCase().includes(q))) return false;
+        if (q && !(d.title.toLowerCase().includes(q) || (d.store || "").toLowerCase().includes(q) || (d.note || "").toLowerCase().includes(q))) return false;
         return true;
       });
       if (state.sort === "discount_desc") list.sort((a, b) => b.discountPct - a.discountPct);
@@ -698,11 +866,39 @@
       return list;
     }
 
+    function getFilteredDeals() {
+      const active = getCombinedDeals().filter((d) => {
+        if (state.favs.has(d.id)) return true;
+        return !d.archived && getItemAgeHours(d) < 24;
+      });
+      return applyDealFilters(active);
+    }
+
+    function getArchivedDeals() {
+      const arch = getCombinedDeals().filter((d) => {
+        if (state.favs.has(d.id)) return false;
+        const age = getItemAgeHours(d);
+        return Boolean(d.archived) || (age >= 24 && age < 48);
+      });
+      return applyDealFilters(arch);
+    }
+
+    function dedupeNews(list) {
+      const seen = new Set();
+      return (Array.isArray(list) ? list : []).filter((n) => {
+        if (!n) return false;
+        const k = (n.url || n.title || n.id || "").trim().toLowerCase();
+        if (!k || seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    }
+
     function getFilteredNews() {
       const q = state.search.trim().toLowerCase();
-      return NEWS.filter((n) => {
+      return dedupeNews(NEWS).filter((n) => {
         if (state.newsCat === "Tümü") {
-          if (["Türkiye Gündemi", "Google SEO & GEO", "Beşiktaş JK", "Genel Spor"].includes(n.category)) return false;
+          return false;
         } else if (n.category !== state.newsCat) {
           return false;
         }
@@ -735,64 +931,126 @@
       });
     }
 
-    function renderDeals(list) {
-      const grid = document.getElementById("dealsGrid");
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="panel-card col-span-full p-8 text-center text-sm text-[#b0b5be]">Bu filtreye uyan ürün bulunamadı. Bütçeyi artırıp veya filtreleri temizleyip tekrar dene.</div>`;
-        return;
-      }
-      grid.innerHTML = list.map((d) => {
-        const isFav = state.favs.has(d.id);
-        const pctWidth = Math.min(100, Math.max(8, Math.round(d.discountPct * 2)));
-        return `
-          <article class="panel-card flex flex-col justify-between p-4">
-            <div>
-              <div class="mb-2 flex items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  ${d.isNew ? `<span class="badge-new rounded-md px-2 py-0.5 text-[10px]">YENİ</span>` : ""}
-                  <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">${d.category}</span>
-                </div>
-                <button type="button" data-fav-id="${d.id}" aria-label="Favoriye ekle" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-2 py-1 text-xs font-bold transition ${isFav ? "text-[#eaff00] border-[#eaff00]" : "text-[#9ca3af] hover:text-white"}">
-                  ${isFav ? "★ Kayıtlı" : "☆ Takip"}
-                </button>
-              </div>
-              <h3 class="text-sm font-bold leading-snug text-white">${d.title}</h3>
-              <p class="mt-1 text-xs font-medium text-[#66ff00]">${d.store}</p>
-              <div class="mt-3 flex items-baseline gap-2">
-                <span class="text-xl font-black text-[#eaff00]">${formatTL(d.price)}</span>
-                <span class="text-xs text-[#8e94a0] line-through">${formatTL(d.refPrice)}</span>
-              </div>
-              <div class="mt-2 flex items-center justify-between text-[11px] font-semibold">
-                <span class="text-[#b0b5be]">Piyasa avantajı</span>
-                <span class="text-[#66ff00] font-extrabold">-%${d.discountPct.toFixed(1)}</span>
-              </div>
-              <div class="progress-track mt-1">
-                <div class="progress-fill" style="width:${pctWidth}%"></div>
-              </div>
-              <p class="mt-3 text-xs leading-relaxed text-[#cfd4dc]">${d.note}</p>
-            </div>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="btn-neon flex-1 rounded-lg px-3 py-2 text-center text-xs">Detay için tıkla</a>
-              <a href="${d.checkUrl}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-2 text-xs font-semibold text-[#eaff00] transition hover:border-[#eaff00]">Akakçe</a>
-            </div>
-          </article>
-        `;
-      }).join("");
 
-      grid.querySelectorAll("[data-fav-id]").forEach((btn) => {
+    async function shareText(title, text, url, okMsg) {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url: url || undefined });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      const full = url ? `${text}\n${url}` : text;
+      try {
+        await navigator.clipboard.writeText(full);
+        showToast(okMsg || "Link kopyalandı, paylaşmaya hazır");
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = full;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast(okMsg || "Link kopyalandı, paylaşmaya hazır"); }
+        catch (e) { showToast("Kopyalama desteklenmiyor"); }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function buildDealCardHtml(d, isArchivedCard) {
+      const isFav = state.favs.has(d.id);
+      const pctWidth = Math.min(100, Math.max(8, Math.round((d.discountPct || 0) * 2)));
+      return `
+        <article class="panel-card flex flex-col justify-between p-4 ${isArchivedCard ? "opacity-85 border-dashed" : ""}">
+          <div>
+            ${renderDealMedia(d)}
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${isArchivedCard ? `<span class="rounded-md border border-[#eaff00]/60 bg-[#0d0e11] px-2 py-0.5 text-[10px] font-bold text-[#eaff00]">ESKİ (24–48s)</span>` : (d.isNew ? `<span class="badge-new rounded-md px-2 py-0.5 text-[10px]">YENİ</span>` : "")}
+                <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">${d.category}</span>
+              </div>
+              <button type="button" data-fav-id="${d.id}" aria-label="Favoriye ekle" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-xs font-bold transition ${isFav ? "text-[#eaff00] border-[#eaff00]" : "text-[#9ca3af] hover:text-white"}">
+                ${isFav ? "★ Favoride" : "☆ Favori"}
+              </button>
+            </div>
+            <h3 class="text-sm font-bold leading-snug text-white">${d.title}</h3>
+            <p class="mt-1 text-xs font-bold text-[#66ff00]">Mağaza: ${d.store || "Belirtilmedi"}</p>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-xl font-black text-[#eaff00]">${formatTL(d.price)}</span>
+              <span class="text-xs text-[#8e94a0] line-through">${formatTL(d.refPrice)}</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between text-[11px] font-semibold">
+              <span class="text-[#b0b5be]">6 ay / piyasa avantajı</span>
+              <span class="text-[#66ff00] font-extrabold">-%${Number(d.discountPct || 0).toFixed(1)}</span>
+            </div>
+            <div class="progress-track mt-1">
+              <div class="progress-fill" style="width:${pctWidth}%"></div>
+            </div>
+            <p class="mt-3 text-xs leading-relaxed text-[#cfd4dc]">${d.note || ""}</p>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="btn-neon flex-1 rounded-lg px-3 py-2 text-center text-xs">Detay için tıkla</a>
+            ${d.checkUrl ? `<a href="${d.checkUrl}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2 text-xs font-semibold text-[#eaff00] transition hover:border-[#eaff00]">Kıyasla</a>` : ""}
+            <button type="button" data-share-id="${d.id}" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2 text-xs font-semibold text-[#66ff00] transition hover:border-[#66ff00]">↗ Paylaş</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindDealCardEvents(container) {
+      container.querySelectorAll("[data-fav-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-fav-id");
+          const item = getCombinedDeals().find((x) => x.id === id);
           if (state.favs.has(id)) {
             state.favs.delete(id);
+            delete state.favSnapshots[id];
             showToast("Favorilerden çıkarıldı");
           } else {
             state.favs.add(id);
-            showToast("Favori takip listesine eklendi");
+            if (item) state.favSnapshots[id] = { ...item };
+            showToast("Favoriye eklendi (kaldırana kadar silinmez)");
           }
           saveSet("radar_favs_v1", state.favs);
+          saveFavSnapshots(state.favSnapshots);
           renderAll();
         });
       });
+
+      container.querySelectorAll("[data-share-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-share-id");
+          const item = getCombinedDeals().find((x) => x.id === id);
+          if (!item) return;
+          const text = `${item.title} — ${formatTL(item.price)} (${item.store})`;
+          shareText(item.title, text, item.url, "Ürün linki kopyalandı");
+        });
+      });
+    }
+
+    function renderDeals(list) {
+      const grid = document.getElementById("dealsGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="panel-card col-span-full p-8 text-center text-sm text-[#b0b5be]">Bu filtreye uyan aktif ürün bulunamadı. Bütçeyi artırıp veya filtreleri temizleyip tekrar dene.</div>`;
+      } else {
+        grid.innerHTML = list.map((d) => buildDealCardHtml(d, false)).join("");
+        bindDealCardEvents(grid);
+      }
+
+      const archWrap = document.getElementById("archivedDealsWrap");
+      const archGrid = document.getElementById("archivedDealsGrid");
+      const archBadge = document.getElementById("archivedCountBadge");
+      const archList = getArchivedDeals();
+      if (archBadge) archBadge.textContent = archList.length;
+      if (archWrap && archGrid) {
+        if (archList.length === 0) {
+          archGrid.innerHTML = `<div class="col-span-full rounded-lg border border-dashed border-[#262a33] px-4 py-5 text-center text-xs text-[#9ca3af]">Şu an 24–48 saat arası eski fırsat yok. Süresi 24 saati aşan ürünler burada toplanır, 48 saat sonra silinir (favorilerin kalıcı kalır).</div>`;
+        } else {
+          archGrid.innerHTML = archList.map((d) => buildDealCardHtml(d, true)).join("");
+          bindDealCardEvents(archGrid);
+        }
+      }
     }
 
     function renderChart(list) {
@@ -831,7 +1089,7 @@
               labels: { color: "#e5e7eb", font: { size: 11 } }
             },
             tooltip: {
-              backgroundColor: "#1b1c1f",
+              backgroundColor: "#0d0e11",
               borderColor: "#66ff00",
               borderWidth: 1,
               titleColor: "#eaff00",
@@ -867,6 +1125,7 @@
         return `
           <article class="panel-card flex flex-col justify-between p-4 ${isRead ? "opacity-70" : ""}">
             <div>
+              ${n.imageUrl && /^https?:\/\//i.test(n.imageUrl) ? `<img src="${n.imageUrl}" alt="" loading="lazy" class="mb-3 h-28 w-full rounded-lg border border-[#262a33] object-cover" onerror="this.remove()" />` : ""}
               <div class="mb-2 flex items-center justify-between gap-2">
                 <span class="badge-yellow rounded-md px-2 py-0.5 text-[10px] font-bold">${n.category}</span>
                 <span class="text-[11px] text-[#9ca3af]">${n.date}</span>
@@ -876,7 +1135,7 @@
             </div>
             <div class="mt-4 flex items-center justify-between gap-2">
               <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="btn-neon rounded-lg px-3 py-1.5 text-xs">Detay için tıkla</a>
-              <button type="button" data-read-id="${n.id}" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold transition ${isRead ? "text-[#eaff00] border-[#eaff00]" : "text-[#b0b5be] hover:text-white"}">
+              <button type="button" data-read-id="${n.id}" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold transition ${isRead ? "text-[#eaff00] border-[#eaff00]" : "text-[#b0b5be] hover:text-white"}">
                 ${isRead ? "✓ Okundu" : "Okundu işaretle"}
               </button>
             </div>
@@ -898,10 +1157,14 @@
     function switchTab(tabName) {
       state.tab = tabName;
       document.getElementById("viewDeals").classList.toggle("hidden", tabName !== "deals");
+      const vo = document.getElementById("viewOutlet");
+      if (vo) vo.classList.toggle("hidden", tabName !== "outlet");
+      const vr = document.getElementById("viewRam");
+      if (vr) vr.classList.toggle("hidden", tabName !== "ram");
       document.getElementById("viewNews").classList.toggle("hidden", tabName !== "news");
       document.getElementById("viewSchedule").classList.toggle("hidden", tabName !== "schedule");
 
-      const map = { deals: "tabDeals", news: "tabNews", schedule: "tabSchedule" };
+      const map = { deals: "tabDeals", outlet: "tabOutlet", ram: "tabRam", news: "tabNews", schedule: "tabSchedule" };
       Object.entries(map).forEach(([k, id]) => {
         const el = document.getElementById(id);
         el.className = `tab-btn rounded-lg border px-3.5 py-1.5 text-sm transition ${k === tabName ? "chip-active" : "chip-idle"}`;
@@ -912,16 +1175,27 @@
     function renderSpotlightNews() {
       const q = state.search.trim().toLowerCase();
       const filterMatch = (n) => !q || (n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q) || n.category.toLowerCase().includes(q));
+      const showSpotlights = state.newsCat === "Tümü";
+      const gridEl = document.getElementById("newsGrid");
+      if (gridEl) gridEl.classList.toggle("hidden", showSpotlights);
+      ["spotTopWrap", "spotMidWrap", "spotDigitalMediaWrap", "spotBjkWrap", "spotSportWrap"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", !showSpotlights);
+      });
+      if (!showSpotlights) return;
+      const UNIQUE_NEWS = dedupeNews(NEWS);
+
 
       const bjkEl = document.getElementById("bjkRows");
-      const bjkItems = NEWS.filter((n) => n.category === "Beşiktaş JK" && filterMatch(n));
+      const bjkItems = UNIQUE_NEWS.filter((n) => n.category === "Beşiktaş JK" && filterMatch(n));
       if (bjkEl) {
         bjkEl.innerHTML = bjkItems.length
           ? bjkItems.map((n) => `
-              <div class="flex flex-col gap-2 px-4 py-3 transition hover:bg-[#2a2d33] sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex flex-col gap-3 px-4 py-3 transition hover:bg-[#181b20] sm:flex-row sm:items-center sm:justify-between">
+                ${renderNewsThumb(n, "h-14 w-20")}
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="shrink-0 rounded bg-[#1b1c1f] px-2 py-0.5 text-[10px] font-bold text-[#eaff00]">${n.date}</span>
+                    <span class="shrink-0 rounded bg-[#0d0e11] px-2 py-0.5 text-[10px] font-bold text-[#eaff00]">${n.date}</span>
                     <span class="text-sm font-bold text-white">${n.title}</span>
                   </div>
                   <p class="mt-1 text-xs leading-relaxed text-[#cfd4dc]">${n.summary}</p>
@@ -935,17 +1209,20 @@
       const renderCompactRows = (elId, cat, emptyMsg) => {
         const el = document.getElementById(elId);
         if (!el) return;
-        const items = NEWS.filter((n) => n.category === cat && filterMatch(n));
+        const items = UNIQUE_NEWS.filter((n) => n.category === cat && filterMatch(n));
         el.innerHTML = items.length
           ? items.map((n) => `
-              <div class="flex flex-col gap-1.5 px-4 py-3 transition hover:bg-[#2a2d33]">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="text-xs font-bold leading-snug text-white">${n.title}</span>
-                  <span class="shrink-0 text-[10px] text-[#9ca3af]">${n.date}</span>
-                </div>
-                <p class="text-xs leading-relaxed text-[#cfd4dc]">${n.summary}</p>
-                <div class="pt-0.5">
-                  <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#eaff00] underline decoration-[#66ff00] underline-offset-4 hover:text-white">Detay için tıkla →</a>
+              <div class="flex items-start gap-3 px-4 py-3 transition hover:bg-[#181b20]">
+                ${renderNewsThumb(n, "mt-0.5 h-12 w-16")}
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="text-xs font-bold leading-snug text-white">${n.title}</span>
+                    <span class="shrink-0 text-[10px] text-[#9ca3af]">${n.date}</span>
+                  </div>
+                  <p class="text-xs leading-relaxed text-[#cfd4dc]">${n.summary}</p>
+                  <div class="pt-0.5">
+                    <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#eaff00] underline decoration-[#66ff00] underline-offset-4 hover:text-white">Detay için tıkla →</a>
+                  </div>
                 </div>
               </div>
             `).join("")
@@ -954,7 +1231,139 @@
 
       renderCompactRows("seoGeoRows", "Google SEO & GEO", "Eşleşen SEO/GEO haberi yok.");
       renderCompactRows("gundemRows", "Türkiye Gündemi", "Eşleşen gündem haberi yok.");
-      renderCompactRows("sportRows", "Genel Spor", "Eşleşen genel spor haberi yok.");
+      renderCompactRows("sportRows", "Spor", "Eşleşen genel spor haberi yok.");
+      renderCompactRows("techAiRows", "Teknoloji & AI", "Eşleşen teknoloji/AI haberi yok.");
+      renderCompactRows("socialMediaRows", "Sosyal Medya", "Eşleşen sosyal medya haberi yok.");
+      renderCompactRows("digitalMediaRows", "Dijital Medya", "Eşleşen dijital medya / web kuralı haberi yok.");
+    }
+
+
+    function matchOutletStore(itemStore, chip) {
+      if (chip === "Tümü") return true;
+      const s = (itemStore || "").toLowerCase();
+      if (chip === "Diğer") {
+        return !["mediamarkt", "teknosa", "vatan", "gamegaraj", "itopya", "İtopya".toLowerCase()].some((k) => s.includes(k));
+      }
+      return s.includes(chip.toLowerCase());
+    }
+
+    function renderOutlet() {
+      const chipWrap = document.getElementById("outletStoreChips");
+      const grid = document.getElementById("outletGrid");
+      const countEl = document.getElementById("countOutlet");
+      const badgeEl = document.getElementById("outletNewBadge");
+      if (!grid || !chipWrap) return;
+
+      const freshOutlet = OUTLET.filter((item) => getItemAgeHours(item) < 48 || state.favs.has(item.id));
+      const newCount = freshOutlet.filter((item) => item.isNew).length;
+      if (countEl) countEl.textContent = freshOutlet.length;
+      if (badgeEl) badgeEl.textContent = `● ${newCount} Yeni Outlet`;
+
+      chipWrap.innerHTML = OUTLET_STORES.map((s) => `
+        <button type="button" data-outlet-store="${s}" class="rounded-lg border px-3 py-1.5 text-xs transition ${state.outletStore === s ? "chip-active" : "chip-idle"}">${s}</button>
+      `).join("");
+      chipWrap.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.outletStore = b.getAttribute("data-outlet-store");
+          renderOutlet();
+      renderRamAlerts();
+        });
+      });
+
+      const list = freshOutlet.filter((item) => matchOutletStore(item.store, state.outletStore));
+      if (!list.length) {
+        grid.innerHTML = `<div class="panel-card col-span-full p-8 text-center text-sm text-[#b0b5be]">Bu mağazada henüz yeni Outlet ürünü bulunamadı. Bir sonraki otomatik taramada stokta olan doğrudan ürünler burada listelenecek.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((d) => {
+        const isFav = state.favs.has(d.id);
+        return `
+          <article class="panel-card flex flex-col justify-between p-4">
+            <div>
+              ${renderDealMedia(d)}
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="badge-new rounded-md px-2 py-0.5 text-[10px]">${d.isNew ? "YENİ OUTLET" : "OUTLET"}</span>
+                <button type="button" data-fav-id="${d.id}" aria-label="Favoriye ekle" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-xs font-bold transition ${isFav ? "text-[#eaff00] border-[#eaff00]" : "text-[#9ca3af] hover:text-white"}">
+                  ${isFav ? "★ Favoride" : "☆ Favori"}
+                </button>
+              </div>
+              <h3 class="text-sm font-bold leading-snug text-white">${d.title}</h3>
+              <p class="mt-1 text-xs font-bold text-[#66ff00]">Mağaza: ${d.store || "Outlet"}</p>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="text-xl font-black text-[#eaff00]">${formatTL(d.price)}</span>
+                ${d.refPrice ? `<span class="text-xs text-[#8e94a0] line-through">${formatTL(d.refPrice)}</span>` : ""}
+              </div>
+              ${d.note ? `<p class="mt-2 text-xs leading-relaxed text-[#cfd4dc]">${d.note}</p>` : ""}
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="btn-neon flex-1 rounded-lg px-3 py-2 text-center text-xs">Ürüne Git</a>
+              <button type="button" data-share-id="${d.id}" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2 text-xs font-semibold text-[#66ff00] transition hover:border-[#66ff00]">↗ Paylaş</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+      bindDealCardEvents(grid);
+    }
+
+
+    function renderRamAlerts() {
+      const chipWrap = document.getElementById("ramPlatformChips");
+      const grid = document.getElementById("ramGrid");
+      const countEl = document.getElementById("countRam");
+      const badgeEl = document.getElementById("ramNewBadge");
+      if (!grid || !chipWrap) return;
+
+      const freshRam = RAM_ALERTS.filter((item) => getItemAgeHours(item) < 48 || state.favs.has(item.id));
+      if (countEl) countEl.textContent = freshRam.length;
+      if (badgeEl) badgeEl.textContent = `● ${freshRam.length} İlan`;
+
+      chipWrap.innerHTML = RAM_PLATFORMS.map((p) => `
+        <button type="button" data-ram-plat="${p}" class="rounded-lg border px-3 py-1.5 text-xs transition ${state.ramPlatform === p ? "chip-active" : "chip-idle"}">${p}</button>
+      `).join("");
+      chipWrap.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.ramPlatform = b.getAttribute("data-ram-plat");
+          renderRamAlerts();
+        });
+      });
+
+      const list = freshRam.filter((item) => {
+        if (state.ramPlatform === "Tümü") return true;
+        return (item.store || item.platform || "").toLowerCase().includes(state.ramPlatform.toLowerCase());
+      });
+      if (!list.length) {
+        grid.innerHTML = `<div class="panel-card col-span-full p-8 text-center text-sm text-[#b0b5be]">Dolap veya Sahibinden'de henüz eşleşen aktif G.Skill Trident Z Neo (16GB+ DDR4-3600) ilanı bulunamadı. Bir sonraki otomatik taramada yeni ilanlar burada listelenecek.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((d) => {
+        const isFav = state.favs.has(d.id);
+        const plat = d.store || d.platform || "İlan";
+        const cardData = { ...d, store: plat, category: d.category || "PC & Gaming" };
+        return `
+          <article class="panel-card flex flex-col justify-between p-4">
+            <div>
+              ${renderDealMedia(cardData)}
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="badge-new rounded-md px-2 py-0.5 text-[10px]">${plat.toUpperCase()}</span>
+                <button type="button" data-fav-id="${d.id}" aria-label="Favoriye ekle" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-xs font-bold transition ${isFav ? "text-[#eaff00] border-[#eaff00]" : "text-[#9ca3af] hover:text-white"}">
+                  ${isFav ? "★ Favoride" : "☆ Favori"}
+                </button>
+              </div>
+              <h3 class="text-sm font-bold leading-snug text-white">${d.title}</h3>
+              <p class="mt-1 text-xs font-bold text-[#66ff00]">Platform: ${plat}</p>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="text-xl font-black text-[#eaff00]">${d.price ? formatTL(d.price) : "Fiyat belirtilmedi"}</span>
+              </div>
+              ${d.note ? `<p class="mt-2 text-xs leading-relaxed text-[#cfd4dc]">${d.note}</p>` : ""}
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="btn-neon flex-1 rounded-lg px-3 py-2 text-center text-xs">İlana Git</a>
+              <button type="button" data-share-id="${d.id}" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2 text-xs font-semibold text-[#66ff00] transition hover:border-[#66ff00]">↗ Paylaş</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+      bindDealCardEvents(grid);
     }
 
     function renderAll() {
@@ -963,6 +1372,11 @@
       document.getElementById("countDeals").textContent = deals.length;
       document.getElementById("countNews").textContent = NEWS.length;
       document.getElementById("statDealsCount").textContent = deals.length;
+      const topDealEl = document.getElementById("statTopDeal");
+      if (topDealEl) {
+        const best = deals.slice().sort((a, b) => (b.discountPct || 0) - (a.discountPct || 0))[0];
+        topDealEl.textContent = best ? `En yüksek avantaj: ~%${Number(best.discountPct || 0).toFixed(1)} (${best.store || "Mağaza"})` : "Aktif fırsat bekleniyor";
+      }
       document.getElementById("statNewsCount").textContent = NEWS.length;
       document.getElementById("statFavCount").textContent = state.favs.size;
       document.getElementById("statReadCount").textContent = state.reads.size;
@@ -971,10 +1385,15 @@
       renderDeals(deals);
       renderNews(news);
       renderSpotlightNews();
+      renderOutlet();
       if (state.tab === "deals") renderChart(deals);
     }
 
     document.getElementById("tabDeals").addEventListener("click", () => switchTab("deals"));
+    const tabOutletEl = document.getElementById("tabOutlet");
+    if (tabOutletEl) tabOutletEl.addEventListener("click", () => switchTab("outlet"));
+    const tabRamEl = document.getElementById("tabRam");
+    if (tabRamEl) tabRamEl.addEventListener("click", () => switchTab("ram"));
     document.getElementById("tabNews").addEventListener("click", () => switchTab("news"));
     document.getElementById("tabSchedule").addEventListener("click", () => switchTab("schedule"));
 
@@ -1036,6 +1455,8 @@
       }
       if (Array.isArray(obj.deals)) { DEALS.length = 0; DEALS.push(...obj.deals); }
       if (Array.isArray(obj.news)) { NEWS.length = 0; NEWS.push(...obj.news); }
+      if (Array.isArray(obj.outlet)) { OUTLET.length = 0; OUTLET.push(...obj.outlet); }
+      if (Array.isArray(obj.ramAlerts)) { RAM_ALERTS.length = 0; RAM_ALERTS.push(...obj.ramAlerts); }
       if (obj.updatedAt) {
         const sub = document.querySelector("header p");
         if (sub) sub.textContent = obj.updatedAt + " · Yenileme: 11:00 / 16:00 / 20:00 civarı";
@@ -1091,8 +1512,12 @@
       .then((r) => (r.ok ? r.json() : null))
       .then((obj) => {
         if (!obj) return;
-        if (Array.isArray(obj.deals) && obj.deals.length) { DEALS.length = 0; DEALS.push(...obj.deals); }
-        if (Array.isArray(obj.news) && obj.news.length) { NEWS.length = 0; NEWS.push(...obj.news); }
+        const freshDeals = (Array.isArray(obj.deals) ? obj.deals : []).filter((d) => getItemAgeHours(d) < 48 || state.favs.has(d.id));
+        const freshNews = pruneOlderThan24h(obj.news);
+        if (freshDeals.length) { DEALS.length = 0; DEALS.push(...freshDeals); }
+        if (freshNews.length) { NEWS.length = 0; NEWS.push(...freshNews); }
+        if (Array.isArray(obj.outlet)) { OUTLET.length = 0; OUTLET.push(...obj.outlet.filter((d) => getItemAgeHours(d) < 48 || state.favs.has(d.id))); }
+        if (Array.isArray(obj.ramAlerts)) { RAM_ALERTS.length = 0; RAM_ALERTS.push(...obj.ramAlerts.filter((d) => getItemAgeHours(d) < 48 || state.favs.has(d.id))); }
         if (obj.updatedAt) {
           const sub = document.querySelector("header p");
           if (sub) sub.textContent = obj.updatedAt + " · Otomatik yenileme: 11:00 / 16:00 / 20:00";
@@ -1100,6 +1525,19 @@
         renderAll();
       })
       .catch(() => {});
+
+    const btnShareFavsEl = document.getElementById("btnShareFavs");
+    if (btnShareFavsEl) {
+      btnShareFavsEl.addEventListener("click", () => {
+        const favDeals = getCombinedDeals().filter((d) => state.favs.has(d.id));
+        if (!favDeals.length) {
+          showToast("Önce en az bir ürünü favoriye ekle");
+          return;
+        }
+        const lines = favDeals.map((d) => `• ${d.title} — ${formatTL(d.price)} (${d.store})\n${d.url}`);
+        shareText("Favori Ürünlerim", "Favori Ürünlerim:\n\n" + lines.join("\n\n"), "", "Favori listesi kopyalandı");
+      });
+    }
 
     switchTab("news");
     renderAll();
