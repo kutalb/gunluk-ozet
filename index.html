@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Günlük Özet &amp; Fırsat Radarı — 1 Ocak 2027</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #1b1c1f;
+      --bg-card: #25272b;
+      --bg-elevated: #2e3137;
+      --border-soft: #3a3e46;
+      --neon-orange: #66ff00;
+      --neon-yellow: #f6ff00;
+      --neon-green: #66ff00;
+      --text-main: #f3f4f6;
+      --text-muted: #b0b5be;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+    .neon-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #66ff00, #f6ff00, #66ff00, #f6ff00, #66ff00);
+      background-size: 200% 100%;
+      animation: flowNeon 6s linear infinite;
+    }
+    @keyframes flowNeon {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .panel-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .panel-card:hover {
+      border-color: rgba(102, 255, 0, 0.7);
+      box-shadow: 0 0 20px rgba(102, 255, 0, 0.14);
+      transform: translateY(-2px);
+    }
+    .btn-neon {
+      background: linear-gradient(135deg, #66ff00, #eaff00);
+      color: #16171a;
+      font-weight: 700;
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+    .btn-neon:hover { filter: brightness(1.08); }
+    .btn-neon:active { transform: scale(0.98); }
+    .chip-active {
+      background: linear-gradient(135deg, #66ff00, #b8ff00);
+      color: #16171a;
+      border-color: #eaff00;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(102, 255, 0, 0.35);
+    }
+    .chip-idle {
+      background-color: var(--bg-elevated);
+      color: #e5e7eb;
+      border-color: var(--border-soft);
+    }
+    .chip-idle:hover {
+      border-color: #eaff00;
+      color: #eaff00;
+    }
+    .badge-new {
+      background-color: #eaff00;
+      color: #16171a;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .badge-orange {
+      background-color: rgba(102, 255, 0, 0.18);
+      color: #66ff00;
+      border: 1px solid rgba(102, 255, 0, 0.45);
+    }
+    .badge-yellow {
+      background-color: rgba(234, 255, 0, 0.14);
+      color: #eaff00;
+      border: 1px solid rgba(234, 255, 0, 0.4);
+    }
+    .badge-green {
+      background-color: rgba(102, 255, 0, 0.14);
+      color: #66ff00;
+      border: 1px solid rgba(102, 255, 0, 0.45);
+    }
+    input[type="range"] {
+      accent-color: #66ff00;
+    }
+    .glow-ring {
+      box-shadow: 0 0 0 1px rgba(234, 255, 0, 0.28), 0 0 24px rgba(102, 255, 0, 0.12);
+    }
+    .progress-track {
+      background-color: #18191c;
+      border-radius: 9999px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #66ff00, #f6ff00, #66ff00);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-14">
+  <div class="neon-bar"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-[#3a3e46] bg-[#1b1c1f]/95 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#66ff00] to-[#eaff00] text-[#16171a] shadow-lg shadow-[#66ff00]/20">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+              Günlük Özet <span class="text-[#eaff00]">&amp;</span> <span class="text-[#66ff00]">Fırsat Radarı</span>
+            </h1>
+            <p class="text-xs text-[#b0b5be]">1 Ocak 2027 Cuma · Yenileme: 11:00 / 16:00 / 20:00 civarı</p>
+          </div>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Ürün, marka veya haber ara..."
+            class="w-full rounded-xl border border-[#3a3e46] bg-[#25272b] px-4 py-2 pl-9 text-sm text-white placeholder-[#8e94a0] outline-none transition focus:border-[#eaff00]"
+          />
+          <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#66ff00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="mt-3 flex flex-wrap gap-2" aria-label="Ana sekmeler">
+        <button id="tabNews" type="button" class="tab-btn chip-active rounded-lg border px-3.5 py-1.5 text-sm transition">
+          ⚡ Gündem &amp; Spor (<span id="countNews">0</span>)
+        </button>
+        <button id="tabDeals" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
+          🔥 Fırsat &amp; Outlet (<span id="countDeals">0</span>)
+        </button>
+        <button id="tabSchedule" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
+          ⚙️ Program &amp; Kaynaklar
+        </button>
+        <button id="btnOpenImport" type="button" class="btn-neon ml-auto rounded-lg px-3.5 py-1.5 text-sm">
+          + Veri Güncelle (JSON)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+    <!-- Hero Summary Strip -->
+    <section class="panel-card glow-ring mb-6 overflow-hidden p-5">
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-[#3a3e46] bg-[#2e3137] p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#b0b5be]">Doğrulanmış Fırsat</div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="statDealsCount" class="text-3xl font-black text-[#eaff00]">8</span>
+            <span class="text-xs text-[#b0b5be]">ürün · Akakçe + Outlet</span>
+          </div>
+          <div class="mt-2 text-xs text-[#66ff00]">En yüksek avantaj: ~%42,5 (GameGaraj)</div>
+        </div>
+        <div class="rounded-xl border border-[#3a3e46] bg-[#2e3137] p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#b0b5be]">Gündem &amp; SEO / Sosyal</div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="statNewsCount" class="text-3xl font-black text-[#66ff00]">12</span>
+            <span class="text-xs text-[#b0b5be]">doğrulanmış başlık</span>
+          </div>
+          <div class="mt-2 text-xs text-[#eaff00]">Okunan: <span id="statReadCount">0</span> / 12</div>
+        </div>
+        <div class="rounded-xl border border-[#3a3e46] bg-[#2e3137] p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#b0b5be]">Favori Takip Listesi</div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="statFavCount" class="text-3xl font-black text-[#66ff00]">0</span>
+            <span class="text-xs text-[#b0b5be]">seçili ürün</span>
+          </div>
+          <button id="btnShowFavs" type="button" class="mt-2 text-xs font-bold text-[#eaff00] underline decoration-[#66ff00] underline-offset-4 hover:text-white">
+            Sadece favorileri göster
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Category Showcase -->
+      <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        <button type="button" data-quick-tab="deals" data-quick-cat="PC & Gaming" class="group flex items-center justify-between rounded-xl border border-[#3a3e46] bg-[#222428] px-4 py-3 text-left transition hover:border-[#66ff00]">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#66ff00]/20 text-base text-[#66ff00] ring-1 ring-[#66ff00]/50">🖥️</span>
+            <div>
+              <div class="text-xs font-bold text-[#66ff00]">PC, RGB &amp; GAMING</div>
+              <div class="text-sm font-semibold text-white">GameGaraj · Outlet &amp; Donanım</div>
+            </div>
+          </div>
+          <span class="text-lg text-[#eaff00] transition group-hover:translate-x-1">→</span>
+        </button>
+        <button type="button" data-quick-tab="deals" data-quick-cat="Motosiklet & Outdoor" class="group flex items-center justify-between rounded-xl border border-[#3a3e46] bg-[#222428] px-4 py-3 text-left transition hover:border-[#eaff00]">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#eaff00]/15 text-base text-[#eaff00] ring-1 ring-[#eaff00]/50">🏍️</span>
+            <div>
+              <div class="text-xs font-bold text-[#eaff00]">MOTOR &amp; OUTDOOR</div>
+              <div class="text-sm font-semibold text-white">Eldiven · Termos · EDC</div>
+            </div>
+          </div>
+          <span class="text-lg text-[#66ff00] transition group-hover:translate-x-1">→</span>
+        </button>
+        <button type="button" data-quick-tab="news" data-quick-cat="Google SEO & GEO" class="group flex items-center justify-between rounded-xl border border-[#3a3e46] bg-[#222428] px-4 py-3 text-left transition hover:border-[#66ff00]">
+          <div class="flex items-center gap-3">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#66ff00]/30 to-[#eaff00]/25 text-base ring-1 ring-[#eaff00]/50">📈</span>
+            <div>
+              <div class="text-xs font-bold text-[#eaff00]">SEO, GEO &amp; SOSYAL</div>
+              <div class="text-sm font-semibold text-white">Search Console · Instagram</div>
+            </div>
+          </div>
+          <span class="text-lg text-[#eaff00] transition group-hover:translate-x-1">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: DEALS -->
+    <section id="viewDeals" class="hidden space-y-6">
+      <!-- Controls -->
+      <div class="panel-card p-4">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div id="dealCategoryChips" class="flex flex-wrap gap-2"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-[#eaff00]">
+              <input id="onlyNewToggle" type="checkbox" class="h-4 w-4 accent-[#eaff00]" />
+              Sadece [YENİ]
+            </label>
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-white">
+              <input id="onlyFavToggle" type="checkbox" class="h-4 w-4 accent-[#66ff00]" />
+              Favoriler
+            </label>
+            <select id="dealSort" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-white outline-none focus:border-[#eaff00]">
+              <option value="discount_desc">İndirim % (Yüksek → Düşük)</option>
+              <option value="price_asc">Fiyat (Düşük → Yüksek)</option>
+              <option value="price_desc">Fiyat (Yüksek → Düşük)</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <label for="budgetSlider" class="text-xs font-semibold text-[#b0b5be]">
+            Maksimum Bütçe: <span id="budgetValue" class="font-bold text-[#eaff00]">25.000 TL</span>
+          </label>
+          <input id="budgetSlider" type="range" min="1000" max="25000" step="500" value="25000" class="w-full sm:w-80" />
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div id="dealsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <!-- Chart -->
+      <div class="panel-card p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Fiyat &amp; Referans Kıyaslaması (TL)</h2>
+            <p class="text-xs text-[#b0b5be]">Mevcut fırsat fiyatı ile piyasa / 6 ay önceki referans fiyat farkı</p>
+          </div>
+          <span class="badge-green rounded-full px-2.5 py-1 text-[11px] font-bold">● Canlı Filtreli</span>
+        </div>
+        <div class="relative h-72 w-full">
+          <canvas id="dealsChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VIEW 2: NEWS (Fırsatlar sayfasından tamamen ayrı) -->
+    <section id="viewNews" class="space-y-5">
+      <div class="panel-card p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="newsCategoryChips" class="flex flex-wrap gap-2"></div>
+          <button id="btnClearRead" type="button" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-[#b0b5be] transition hover:border-[#66ff00] hover:text-white">
+            Okundu işaretlerini sıfırla
+          </button>
+        </div>
+      </div>
+
+      <!-- ÜSTTE: Gündem + Google SEO & GEO -->
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="panel-card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#3a3e46] bg-[#2e3137] px-4 py-2.5">
+            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><span>📰</span>Türkiye Gündemi</h2>
+            <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">Üstte</span>
+          </div>
+          <div id="gundemRows" class="divide-y divide-[#3a3e46]"></div>
+        </div>
+        <div class="panel-card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#3a3e46] bg-[#2e3137] px-4 py-2.5">
+            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><span>🎯</span>Google SEO &amp; GEO</h2>
+            <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Üstte</span>
+          </div>
+          <div id="seoGeoRows" class="divide-y divide-[#3a3e46]"></div>
+        </div>
+      </div>
+
+      <!-- ORTA: Teknoloji/AI & Sosyal Medya (veya aktif kategori filtresi) -->
+      <div id="newsGrid" class="grid gap-4 md:grid-cols-2"></div>
+
+      <!-- ALTTA: Beşiktaş JK (Satır Satır) & Genel Spor -->
+      <div class="panel-card overflow-hidden">
+        <div class="flex items-center justify-between border-b border-[#3a3e46] bg-[#2e3137] px-4 py-2.5">
+          <h2 class="text-sm font-extrabold tracking-wide text-white">
+            🦅 Beşiktaş JK <span class="text-[#eaff00]">· Son Gelişmeler</span>
+          </h2>
+          <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">Satır Satır</span>
+        </div>
+        <div id="bjkRows" class="divide-y divide-[#3a3e46]"></div>
+      </div>
+
+      <div class="panel-card overflow-hidden">
+        <div class="flex items-center justify-between border-b border-[#3a3e46] bg-[#2e3137] px-4 py-2.5">
+          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><span>⚽</span>Genel Spor</h2>
+          <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Altta</span>
+        </div>
+        <div id="sportRows" class="divide-y divide-[#3a3e46]"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SCHEDULE & SOURCES -->
+    <section id="viewSchedule" class="hidden space-y-5">
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="panel-card p-5">
+          <div class="badge-green mb-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold">● AKTİF · GÜNDE 3 KEZ</div>
+          <h2 class="text-lg font-bold text-white">Günlük Gündem ve Ürün Özeti</h2>
+          <p class="mt-1 text-sm text-[#b0b5be]">Her gün saat <strong class="text-[#eaff00]">11:00, 16:00 ve 20:00 civarında</strong> çalışır; aynı gün içindeki önceki yenilemelerde çıkan öğeleri tekrar etmez.</p>
+          <ul class="mt-4 space-y-2 text-xs text-[#e5e7eb]">
+            <li>• <strong class="text-[#66ff00]">[YENİ] etiketi:</strong> Son 2 yenilemede ilk kez yakalanan ürünler işaretlenir.</li>
+            <li>• <strong class="text-[#eaff00]">İçerik:</strong> Beşiktaş JK, Genel Spor, AI/Teknoloji, Sosyal Medya, Google SEO/GEO ve Türkiye Gündemi.</li>
+            <li>• <strong class="text-[#66ff00]">Fiyat doğrulaması:</strong> Akakçe, Cimri, Epey ve genel piyasa fiyatlarıyla sahte indirim elemesi yapılır.</li>
+          </ul>
+        </div>
+        <div class="panel-card p-5">
+          <div class="badge-orange mb-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold">AKTİF · HAFTALIK</div>
+          <h2 class="text-lg font-bold text-white">Haftalık Abonelik Çıkış Raporu</h2>
+          <p class="mt-1 text-sm text-[#b0b5be]">Her hafta <strong class="text-[#eaff00]">Pazartesi saat 09:00 civarında</strong> Gmail abonelik/bülten e-postalarını tarar.</p>
+          <ul class="mt-4 space-y-2 text-xs text-[#e5e7eb]">
+            <li>• Alışveriş/promosyon, haber bülteni ve uzun süredir açılmayan abonelikleri raporlar.</li>
+            <li>• Hiçbir listeden otomatik çıkış yapmaz veya e-posta silmez; onayını bekler.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel-card p-5">
+        <h3 class="text-base font-bold text-white">Taranan Mağazalar &amp; Doğrulama Kaynakları</h3>
+        <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#eaff00]">MediaMarkt Outlet</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#eaff00]">GameGaraj</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">İtopya</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">İncehesap</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">Gaming.Gen.TR</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">Sinerji Bilgisayar</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">Wraith Esports</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-white">Vatan Bilgisayar</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">Trendyol</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">Hepsiburada</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">Amazon.com.tr</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">Pazarama</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">PttAVM</span>
+          <span class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-[#66ff00]">N11</span>
+          <span class="rounded-lg border border-[#66ff00]/60 bg-[#222428] px-3 py-1.5 text-[#66ff00]">Akakçe</span>
+          <span class="rounded-lg border border-[#eaff00]/50 bg-[#222428] px-3 py-1.5 text-[#eaff00]">Cimri</span>
+          <span class="rounded-lg border border-[#eaff00]/50 bg-[#222428] px-3 py-1.5 text-[#eaff00]">Epey</span>
+        </div>
+      </div>
+
+      <div class="panel-card p-5">
+        <h3 class="text-base font-bold text-white">Chrome Sekmesine Sabitleme (Pin)</h3>
+        <ol class="mt-3 space-y-2 text-sm text-[#d1d5db]">
+          <li><strong class="text-[#66ff00]">1.</strong> Bu paneli indirip bilgisayarında çift tıklayarak Chrome’da aç.</li>
+          <li><strong class="text-[#66ff00]">2.</strong> Chrome sekmesine sağ tıklayıp <strong class="text-[#eaff00]">Sabitle (Pin)</strong> de.</li>
+          <li><strong class="text-[#66ff00]">3.</strong> Adres çubuğundaki yıldız (☆) simgesiyle Yer İmleri Çubuğu’na ekle.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- JSON Import Modal -->
+  <div id="importModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="panel-card w-full max-w-xl p-5 glow-ring">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold text-[#eaff00]">Sabit Arayüze Yeni Veri Yükle</h2>
+        <button id="btnCloseImport" type="button" class="rounded-lg border border-[#3a3e46] px-2.5 py-1 text-xs font-bold text-[#b0b5be] hover:text-white">Kapat</button>
+      </div>
+      <p class="mt-2 text-xs text-[#cfd4dc]">
+        Yeni saatlerde gelen <code class="text-[#66ff00]">{"updatedAt":"...","deals":[...],"news":[...]}</code> JSON bloğunu aşağıya yapıştır veya dosya yükle. Arayüz sabit kalır, sadece içerik güncellenir.
+      </p>
+      <textarea id="jsonInput" rows="7" placeholder='{"updatedAt":"1 Ocak 2027 · 16:00","deals":[...],"news":[...]}' class="mt-3 w-full rounded-xl border border-[#3a3e46] bg-[#18191c] p-3 font-mono text-xs text-[#e5e7eb] outline-none focus:border-[#eaff00]"></textarea>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <label class="cursor-pointer rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-white hover:border-[#eaff00]">
+          .json dosyası seç
+          <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <div class="flex gap-2">
+          <button id="btnResetData" type="button" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold text-[#66ff00] hover:border-[#66ff00]">Varsayılana Dön</button>
+          <button id="btnApplyJson" type="button" class="btn-neon rounded-lg px-4 py-1.5 text-xs">Veriyi Uygula</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-[#eaff00]/60 bg-[#25272b] px-4 py-2.5 text-sm font-semibold text-[#eaff00] shadow-xl"></div>
+
+  <script>
+    const DEALS = [
+      {
+        id: "wraith-prism",
+        title: "AMD Wraith Prism RGB İşlemci Soğutucu (AM5/AM4)",
+        category: "PC & Gaming",
+        store: "GameGaraj Yıl Sonu",
+        price: 698.85,
+        refPrice: 1215.82,
+        discountPct: 42.5,
+        isNew: true,
+        note: "3 Ocak'a kadar kampanyada; Akakçe'deki en düşük piyasa fiyatının (1.215,82 TL) ~%42,5 altında.",
+        url: "https://www.gamegaraj.com/kampanyalar/yil-sonu-firsatlari/?campaignCategoryId=76",
+        checkUrl: "https://www.akakce.com/islemci-sogutucu/en-ucuz-amd-wraith-prism-rgb-712-000075-am4-fiyati,1375772097.html"
+      },
+      {
+        id: "shelly-plug",
+        title: "Shelly Plug M Gen 3 Enerji Ölçümlü Matter 2'li Akıllı Priz",
+        category: "Akıllı Ev & LED",
+        store: "Akakçe En Ucuz",
+        price: 1269.00,
+        refPrice: 1694.00,
+        discountPct: 25.1,
+        isNew: true,
+        note: "Son 6 ayda %25,09, son 1 haftada %9,29 düşüşle 1.694 TL bandından geriledi.",
+        url: "https://www.akakce.com/akilli-priz/en-ucuz-shelly-plug-m-gen-3-2-li-fiyati,1658935332.html",
+        checkUrl: "https://www.akakce.com/akilli-priz/en-ucuz-shelly-plug-m-gen-3-2-li-fiyati,1658935332.html"
+      },
+      {
+        id: "jbl-charge-5",
+        title: "JBL Charge 5 Siyah Bluetooth/Wi-Fi Hoparlör (IP67, 40 W)",
+        category: "Aksiyon & Teknoloji",
+        store: "Amazon Türkiye",
+        price: 7191.00,
+        refPrice: 9499.00,
+        discountPct: 24.3,
+        isNew: true,
+        note: "Son 6 ayda %24,30 düşüş; 500 TL MaxiPuan ve peşin fiyatına 4 taksit.",
+        url: "https://www.akakce.com/bluetooth-hoparlor/en-ucuz-jbl-charge-5-siyah-fiyati,1510589935.html",
+        checkUrl: "https://www.akakce.com/bluetooth-hoparlor/en-ucuz-jbl-charge-5-siyah-fiyati,1510589935.html"
+      },
+      {
+        id: "watch-fit-4",
+        title: "Huawei Watch Fit 4 Akıllı Saat (Siyah)",
+        category: "Aksiyon & Teknoloji",
+        store: "MediaMarkt Outlet",
+        price: 5397.00,
+        refPrice: 6599.00,
+        discountPct: 18.2,
+        isNew: true,
+        note: "Outlet fiyatı; Akakçe siyah renk en ucuz (6.599 TL) seviyesine göre ~%18 avantajlı.",
+        url: "https://www.mediamarkt.com.tr/tr/category/outlet-753011.html",
+        checkUrl: "https://www.akakce.com/akilli-saat/en-ucuz-huawei-watch-fit-4-fiyati,1030783369.html"
+      },
+      {
+        id: "tapo-l930",
+        title: "TP-Link Tapo L930-5 Akıllı Wi-Fi RGBW 5 m Şerit LED",
+        category: "Akıllı Ev & LED",
+        store: "Akakçe En Ucuz",
+        price: 1713.03,
+        refPrice: 1964.00,
+        discountPct: 12.8,
+        isNew: true,
+        note: "13 satıcı içinde en ucuz; son 6 ayda %12,80 gerileyerek 1.964 TL'den indi.",
+        url: "https://www.akakce.com/serit-led/en-ucuz-tp-link-tapo-l930-5-akilli-wi-fi-fiyati,175557197.html",
+        checkUrl: "https://www.akakce.com/serit-led/en-ucuz-tp-link-tapo-l930-5-akilli-wi-fi-fiyati,175557197.html"
+      },
+      {
+        id: "stanley-transit",
+        title: "Stanley The Transit Fliptop 0.47 L Termos Bardak",
+        category: "Motosiklet & Outdoor",
+        store: "Akakçe",
+        price: 1489.28,
+        refPrice: 1692.00,
+        discountPct: 12.0,
+        isNew: true,
+        note: "Bugün %12 düşüş; 0.35 L versiyonunun (1.568,98 TL) bile altında.",
+        url: "https://www.akakce.com/termos.html",
+        checkUrl: "https://www.akakce.com/termos.html"
+      },
+      {
+        id: "insta360-x5",
+        title: "Insta360 X5 8K 360° Aksiyon Kamerası",
+        category: "Aksiyon & Teknoloji",
+        store: "Fotografline / Akakçe",
+        price: 22599.00,
+        refPrice: 24390.00,
+        discountPct: 7.3,
+        isNew: true,
+        note: "84 satıcı arasında en ucuz; Trendyol/Amazon/Hepsiburada 23.154–23.499 TL bandında.",
+        url: "https://www.akakce.com/aksiyon-kamera/en-ucuz-insta360-x5-fiyati,1024553625.html",
+        checkUrl: "https://www.akakce.com/aksiyon-kamera/en-ucuz-insta360-x5-fiyati,1024553625.html"
+      },
+      {
+        id: "ls2-jet-3",
+        title: "LS2 Jet 3 Siyah Kışlık Motosiklet Eldiveni",
+        category: "Motosiklet & Outdoor",
+        store: "n11 / Akakçe",
+        price: 3600.00,
+        refPrice: 3699.00,
+        discountPct: 2.7,
+        isNew: true,
+        note: "Su geçirmez, EN 13594 Level 1; son 6 ayda sezonluk şişme yok, istikrarlı fiyat.",
+        url: "https://www.akakce.com/motosiklet-eldiveni/en-ucuz-ls2-jet-3-siyah-kislik-fiyati,1794707145.html",
+        checkUrl: "https://www.akakce.com/motosiklet-eldiveni/en-ucuz-ls2-jet-3-siyah-kislik-fiyati,1794707145.html"
+      }
+    ];
+
+    const NEWS = [
+      {
+        id: "bjk-2026",
+        category: "Beşiktaş JK",
+        date: "31 Aralık 2026",
+        title: "Beşiktaş'ın 2026 bilançosu ve 2027 Avrupa hedefi",
+        summary: "51 resmi maçta 32G / 8B / 11M (106 gol / 53 yenen). 28 futbolcuyla yollar ayrıldı; Avrupa Ligi'nde Union SG ve Omonia maçları ilk 8 için belirleyici olacak.",
+        url: "https://www.haberturk.com/spor/besiktas-2027-ye-umutlu-giriyor-3939162"
+      },
+      {
+        id: "bjk-fofana",
+        category: "Beşiktaş JK",
+        date: "31 Aralık 2026",
+        title: "Başkan Serdal Adalı'dan yeni yıl mesajı ve stoper arayışı (iddia)",
+        summary: "Agbadou'nun sakatlığı sonrası savunma takviyesi gündemde; Chelsea'den Wesley Fofana'nın listede yer aldığı öne sürüldü.",
+        url: "https://www.fotospor.com.tr/besiktas/besiktas-baskani-serdal-adalidan-yeni-yil-mesaji-720626"
+      },
+      {
+        id: "bjk-rrahmani",
+        category: "Beşiktaş JK",
+        date: "1 Ocak 2027",
+        title: "Amir Rrahmani ve Hadj Moussa kulisleri (iddia)",
+        summary: "Napoli'den Rrahmani için yeni teklif verildiği, Feyenoordlu Hadj Moussa için 5M€ kiralama + 25M€ zorunlu satın alma opsiyonu konuşulduğu iddia edildi.",
+        url: "https://gundembesiktas.com/besiktas-tan-amir-rrahmani-icin-yeni-teklif-2458"
+      },
+      {
+        id: "spor-transfer",
+        category: "Genel Spor",
+        date: "1 Ocak 2027",
+        title: "Süper Lig ara transfer dönemi bugün açıldı",
+        summary: "2026–2027 sezonu ikinci transfer ve tescil dönemi 1 Ocak'ta başladı ve 5 Şubat Cuma günü sona erecek (36 gün).",
+        url: "https://beinsports.com.tr/haber/trendyol-super-ligde-transfer-donemi-acildi-iste-tum-detaylar"
+      },
+      {
+        id: "spor-fikstur",
+        category: "Genel Spor",
+        date: "31 Aralık 2026",
+        title: "Süper Lig ikinci yarı başlangıç tarihleri",
+        summary: "TFF takvimine göre Süper Lig'de ikinci yarı 15–18 Ocak 2027 tarihlerinde oynanacak 17. hafta maçlarıyla yeniden başlayacak.",
+        url: "https://www.cumhuriyet.com.tr/spor/ara-transfer-donemi-basladi-mi-2026-2027-super-lig-ara-transfer-sezonu-ne-zaman-baslayacak-ne-zaman-bitecek-2569514"
+      },
+      {
+        id: "ai-anthropic",
+        category: "Teknoloji & AI",
+        date: "1 Ocak 2027",
+        title: "Anthropic'ten 2027 güvenlik kararı",
+        summary: "CEO Dario Amodei, yeni model geliştirmeyi yavaşlatsa dahi 2027'de en büyük önceliğin güvenlik olacağını açıkladı.",
+        url: "https://www.trthaber.com/haber/dunya/anthropicin-yeni-yil-karari-bilgisayar-korsanlarini-durdurmak-icin-gerekirse-yapay-zeka-yavaslatilacak-968724.html"
+      },
+      {
+        id: "ai-104",
+        category: "Teknoloji & AI",
+        date: "30 Aralık 2026",
+        title: "2026'da 104 yeni AI modeli ve 9 Şubat oturumu",
+        summary: "OpenAI (GPT-6.3 Astra), Google (Gemini 4) ve Anthropic (Claude 5.6) 2026'da 104 model yayımladı; ABD Temsilciler Meclisi oturumu 9 Şubat 2027'de.",
+        url: "https://gadgetsnow.indiatimes.com/featured/over-100-new-ai-models-how-chatgpt-gemini-claude-changed-your-2026/articleshow/137159326.cms"
+      },
+      {
+        id: "sm-instagram",
+        category: "Sosyal Medya",
+        date: "Aralık 2026",
+        title: "Instagram etiketsiz gerçekçi AI içeriklerini önermiyor",
+        summary: "2 Aralık 2026'dan itibaren yapay zeka etiketi taşımayan gerçekçi AI fotoğraf/videoları keşfet ve önerilerden çıkarılıyor; etiketli içeriklerde ceza yok.",
+        url: "https://syncbooster.pl/en/blog/instagram-algorithm-2027"
+      },
+      {
+        id: "seo-gsc",
+        category: "Google SEO & GEO",
+        date: "Aralık 2026",
+        title: "Search Console Generative AI raporları & GA4 bağlantısı",
+        summary: "1 Aralık'ta AI Overviews / AI Mode için tıklama ve CTR metrikleri eklendi; 10 Aralık itibarıyla veriler GA4 ile birlikte izlenebiliyor. YouTube/Instagram/X/TikTok mülk görünümü de geliyor.",
+        url: "https://roirevolution.com/blog/december-2026-seo-geo-news-recap/"
+      },
+      {
+        id: "seo-jan-core",
+        category: "Google SEO & GEO",
+        date: "16–18 Aralık 2026",
+        title: "Google Ocak 2027 Core Update ön duyurusu",
+        summary: "Aralık 2026 çekirdek güncellemesi tamamlandı; Ocak 2027 güncellemesi özellikle uzun ve karmaşık sorularda içerik güncelliğine odaklanacak.",
+        url: "https://www.searchenginejournal.com/google-january-2027-core-update/601905/"
+      },
+      {
+        id: "tr-7duzenleme",
+        category: "Türkiye Gündemi",
+        date: "1 Ocak 2027",
+        title: "1 Ocak 2027'de yürürlüğe giren 7 kritik düzenleme",
+        summary: "Net asgari ücret 36.521 TL'yi aştı, konut elektrik destek sınırı yıllık 3.000 kWh'ye indi; doğum yardımı, araç kiralama ve tüketici hakem heyeti sınırları güncellendi.",
+        url: "https://www.yeniankara.com.tr/ekonomi/1-ocak-2027-itibariyla-hayatimizda-neler-degisecek-yeni-yilin-ilk-gununde-baslayacak-7-kritik-duzenleme-195385"
+      },
+      {
+        id: "tr-ulasim",
+        category: "Türkiye Gündemi",
+        date: "30 Aralık 2026",
+        title: "1 Ocak'ta toplu ulaşım ücretsiz",
+        summary: "Resmî Gazete düzenlemeleri kapsamında yılbaşı gününde Başkentray, Marmaray, İZBAN ve belirli metro hatlarında ücretsiz ulaşım uygulanıyor.",
+        url: "https://www.bha.net.tr/gundem/resmi-gazetede-2027-yilina-iliskin-yeni-duzenlemeler-yayimlandi/472971"
+      }
+    ];
+
+    const DEAL_CATEGORIES = ["Tümü", "PC & Gaming", "Aksiyon & Teknoloji", "Akıllı Ev & LED", "Motosiklet & Outdoor"];
+    const NEWS_CATEGORIES = ["Tümü", "Beşiktaş JK", "Genel Spor", "Teknoloji & AI", "Sosyal Medya", "Google SEO & GEO", "Türkiye Gündemi"];
+
+    const DEFAULT_DEALS = DEALS.slice();
+    const DEFAULT_NEWS = NEWS.slice();
+    try {
+      const savedPayload = localStorage.getItem("radar_data_v1");
+      if (savedPayload) {
+        const parsed = JSON.parse(savedPayload);
+        if (Array.isArray(parsed.deals)) { DEALS.length = 0; DEALS.push(...parsed.deals); }
+        if (Array.isArray(parsed.news)) { NEWS.length = 0; NEWS.push(...parsed.news); }
+        if (parsed.updatedAt) {
+          const sub = document.querySelector("header p");
+          if (sub) sub.textContent = parsed.updatedAt + " · Yenileme: 11:00 / 16:00 / 20:00 civarı";
+        }
+      }
+    } catch (e) {}
+
+    let state = {
+      tab: "news",
+      dealCat: "Tümü",
+      newsCat: "Tümü",
+      search: "",
+      onlyNew: false,
+      onlyFav: false,
+      maxBudget: 25000,
+      sort: "discount_desc",
+      favs: loadSet("radar_favs_v1"),
+      reads: loadSet("radar_reads_v1")
+    };
+
+    let chartInstance = null;
+
+    function loadSet(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveSet(key, setObj) {
+      try {
+        localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    function formatTL(val) {
+      return val.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+    }
+
+    function getFilteredDeals() {
+      const q = state.search.trim().toLowerCase();
+      let list = DEALS.filter((d) => {
+        if (state.dealCat !== "Tümü" && d.category !== state.dealCat) return false;
+        if (state.onlyNew && !d.isNew) return false;
+        if (state.onlyFav && !state.favs.has(d.id)) return false;
+        if (d.price > state.maxBudget) return false;
+        if (q && !(d.title.toLowerCase().includes(q) || d.store.toLowerCase().includes(q) || d.note.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      if (state.sort === "discount_desc") list.sort((a, b) => b.discountPct - a.discountPct);
+      else if (state.sort === "price_asc") list.sort((a, b) => a.price - b.price);
+      else if (state.sort === "price_desc") list.sort((a, b) => b.price - a.price);
+      return list;
+    }
+
+    function getFilteredNews() {
+      const q = state.search.trim().toLowerCase();
+      return NEWS.filter((n) => {
+        if (state.newsCat === "Tümü") {
+          if (["Türkiye Gündemi", "Google SEO & GEO", "Beşiktaş JK", "Genel Spor"].includes(n.category)) return false;
+        } else if (n.category !== state.newsCat) {
+          return false;
+        }
+        if (q && !(n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q) || n.category.toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function renderChips() {
+      const dWrap = document.getElementById("dealCategoryChips");
+      dWrap.innerHTML = DEAL_CATEGORIES.map((c) => `
+        <button type="button" data-deal-cat="${c}" class="rounded-lg border px-3 py-1.5 text-xs transition ${state.dealCat === c ? "chip-active" : "chip-idle"}">${c}</button>
+      `).join("");
+      dWrap.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.dealCat = b.getAttribute("data-deal-cat");
+          renderAll();
+        });
+      });
+
+      const nWrap = document.getElementById("newsCategoryChips");
+      nWrap.innerHTML = NEWS_CATEGORIES.map((c) => `
+        <button type="button" data-news-cat="${c}" class="rounded-lg border px-3 py-1.5 text-xs transition ${state.newsCat === c ? "chip-active" : "chip-idle"}">${c}</button>
+      `).join("");
+      nWrap.querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.newsCat = b.getAttribute("data-news-cat");
+          renderAll();
+        });
+      });
+    }
+
+    function renderDeals(list) {
+      const grid = document.getElementById("dealsGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="panel-card col-span-full p-8 text-center text-sm text-[#b0b5be]">Bu filtreye uyan ürün bulunamadı. Bütçeyi artırıp veya filtreleri temizleyip tekrar dene.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((d) => {
+        const isFav = state.favs.has(d.id);
+        const pctWidth = Math.min(100, Math.max(8, Math.round(d.discountPct * 2)));
+        return `
+          <article class="panel-card flex flex-col justify-between p-4">
+            <div>
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${d.isNew ? `<span class="badge-new rounded-md px-2 py-0.5 text-[10px]">YENİ</span>` : ""}
+                  <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">${d.category}</span>
+                </div>
+                <button type="button" data-fav-id="${d.id}" aria-label="Favoriye ekle" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-2 py-1 text-xs font-bold transition ${isFav ? "text-[#eaff00] border-[#eaff00]" : "text-[#9ca3af] hover:text-white"}">
+                  ${isFav ? "★ Kayıtlı" : "☆ Takip"}
+                </button>
+              </div>
+              <h3 class="text-sm font-bold leading-snug text-white">${d.title}</h3>
+              <p class="mt-1 text-xs font-medium text-[#66ff00]">${d.store}</p>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="text-xl font-black text-[#eaff00]">${formatTL(d.price)}</span>
+                <span class="text-xs text-[#8e94a0] line-through">${formatTL(d.refPrice)}</span>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[11px] font-semibold">
+                <span class="text-[#b0b5be]">Piyasa avantajı</span>
+                <span class="text-[#66ff00] font-extrabold">-%${d.discountPct.toFixed(1)}</span>
+              </div>
+              <div class="progress-track mt-1">
+                <div class="progress-fill" style="width:${pctWidth}%"></div>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-[#cfd4dc]">${d.note}</p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="btn-neon flex-1 rounded-lg px-3 py-2 text-center text-xs">Detay için tıkla</a>
+              <a href="${d.checkUrl}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-2 text-xs font-semibold text-[#eaff00] transition hover:border-[#eaff00]">Akakçe</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-fav-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-fav-id");
+          if (state.favs.has(id)) {
+            state.favs.delete(id);
+            showToast("Favorilerden çıkarıldı");
+          } else {
+            state.favs.add(id);
+            showToast("Favori takip listesine eklendi");
+          }
+          saveSet("radar_favs_v1", state.favs);
+          renderAll();
+        });
+      });
+    }
+
+    function renderChart(list) {
+      const canvas = document.getElementById("dealsChart");
+      const labels = list.map((d) => d.title.length > 22 ? d.title.slice(0, 22) + "…" : d.title);
+      const currentPrices = list.map((d) => d.price);
+      const refPrices = list.map((d) => d.refPrice);
+
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+      chartInstance = new Chart(canvas, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Fırsat Fiyatı (TL)",
+              data: currentPrices,
+              backgroundColor: "#66ff00",
+              borderRadius: 6
+            },
+            {
+              label: "Referans / 6 Ay Önce (TL)",
+              data: refPrices,
+              backgroundColor: "#f6ff00",
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: "#e5e7eb", font: { size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: "#1b1c1f",
+              borderColor: "#66ff00",
+              borderWidth: 1,
+              titleColor: "#eaff00",
+              bodyColor: "#ffffff"
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: "#b0b5be", font: { size: 10 } },
+              grid: { color: "rgba(255,255,255,0.06)" }
+            },
+            y: {
+              ticks: {
+                color: "#b0b5be",
+                font: { size: 10 },
+                callback: (v) => v.toLocaleString("tr-TR") + " TL"
+              },
+              grid: { color: "rgba(255,255,255,0.06)" }
+            }
+          }
+        }
+      });
+    }
+
+    function renderNews(list) {
+      const grid = document.getElementById("newsGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="panel-card col-span-full p-8 text-center text-sm text-[#b0b5be]">Bu aramayla eşleşen haber bulunamadı.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((n) => {
+        const isRead = state.reads.has(n.id);
+        return `
+          <article class="panel-card flex flex-col justify-between p-4 ${isRead ? "opacity-70" : ""}">
+            <div>
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="badge-yellow rounded-md px-2 py-0.5 text-[10px] font-bold">${n.category}</span>
+                <span class="text-[11px] text-[#9ca3af]">${n.date}</span>
+              </div>
+              <h3 class="text-sm font-bold leading-snug text-white">${n.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[#cfd4dc]">${n.summary}</p>
+            </div>
+            <div class="mt-4 flex items-center justify-between gap-2">
+              <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="btn-neon rounded-lg px-3 py-1.5 text-xs">Detay için tıkla</a>
+              <button type="button" data-read-id="${n.id}" class="rounded-lg border border-[#3a3e46] bg-[#2e3137] px-3 py-1.5 text-xs font-semibold transition ${isRead ? "text-[#eaff00] border-[#eaff00]" : "text-[#b0b5be] hover:text-white"}">
+                ${isRead ? "✓ Okundu" : "Okundu işaretle"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-read-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-read-id");
+          if (state.reads.has(id)) state.reads.delete(id);
+          else state.reads.add(id);
+          saveSet("radar_reads_v1", state.reads);
+          renderAll();
+        });
+      });
+    }
+
+    function switchTab(tabName) {
+      state.tab = tabName;
+      document.getElementById("viewDeals").classList.toggle("hidden", tabName !== "deals");
+      document.getElementById("viewNews").classList.toggle("hidden", tabName !== "news");
+      document.getElementById("viewSchedule").classList.toggle("hidden", tabName !== "schedule");
+
+      const map = { deals: "tabDeals", news: "tabNews", schedule: "tabSchedule" };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        el.className = `tab-btn rounded-lg border px-3.5 py-1.5 text-sm transition ${k === tabName ? "chip-active" : "chip-idle"}`;
+      });
+      if (tabName === "deals") renderChart(getFilteredDeals());
+    }
+
+    function renderSpotlightNews() {
+      const q = state.search.trim().toLowerCase();
+      const filterMatch = (n) => !q || (n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q) || n.category.toLowerCase().includes(q));
+
+      const bjkEl = document.getElementById("bjkRows");
+      const bjkItems = NEWS.filter((n) => n.category === "Beşiktaş JK" && filterMatch(n));
+      if (bjkEl) {
+        bjkEl.innerHTML = bjkItems.length
+          ? bjkItems.map((n) => `
+              <div class="flex flex-col gap-2 px-4 py-3 transition hover:bg-[#2a2d33] sm:flex-row sm:items-center sm:justify-between">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="shrink-0 rounded bg-[#1b1c1f] px-2 py-0.5 text-[10px] font-bold text-[#eaff00]">${n.date}</span>
+                    <span class="text-sm font-bold text-white">${n.title}</span>
+                  </div>
+                  <p class="mt-1 text-xs leading-relaxed text-[#cfd4dc]">${n.summary}</p>
+                </div>
+                <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="btn-neon shrink-0 self-start rounded-lg px-3 py-1.5 text-xs sm:self-center">Detay için tıkla</a>
+              </div>
+            `).join("")
+          : `<div class="px-4 py-3 text-xs text-[#9ca3af]">Eşleşen Beşiktaş haberi yok.</div>`;
+      }
+
+      const renderCompactRows = (elId, cat, emptyMsg) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const items = NEWS.filter((n) => n.category === cat && filterMatch(n));
+        el.innerHTML = items.length
+          ? items.map((n) => `
+              <div class="flex flex-col gap-1.5 px-4 py-3 transition hover:bg-[#2a2d33]">
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-xs font-bold leading-snug text-white">${n.title}</span>
+                  <span class="shrink-0 text-[10px] text-[#9ca3af]">${n.date}</span>
+                </div>
+                <p class="text-xs leading-relaxed text-[#cfd4dc]">${n.summary}</p>
+                <div class="pt-0.5">
+                  <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#eaff00] underline decoration-[#66ff00] underline-offset-4 hover:text-white">Detay için tıkla →</a>
+                </div>
+              </div>
+            `).join("")
+          : `<div class="px-4 py-3 text-xs text-[#9ca3af]">${emptyMsg}</div>`;
+      };
+
+      renderCompactRows("seoGeoRows", "Google SEO & GEO", "Eşleşen SEO/GEO haberi yok.");
+      renderCompactRows("gundemRows", "Türkiye Gündemi", "Eşleşen gündem haberi yok.");
+      renderCompactRows("sportRows", "Genel Spor", "Eşleşen genel spor haberi yok.");
+    }
+
+    function renderAll() {
+      const deals = getFilteredDeals();
+      const news = getFilteredNews();
+      document.getElementById("countDeals").textContent = deals.length;
+      document.getElementById("countNews").textContent = NEWS.length;
+      document.getElementById("statDealsCount").textContent = deals.length;
+      document.getElementById("statNewsCount").textContent = NEWS.length;
+      document.getElementById("statFavCount").textContent = state.favs.size;
+      document.getElementById("statReadCount").textContent = state.reads.size;
+      document.getElementById("budgetValue").textContent = state.maxBudget.toLocaleString("tr-TR") + " TL";
+      renderChips();
+      renderDeals(deals);
+      renderNews(news);
+      renderSpotlightNews();
+      if (state.tab === "deals") renderChart(deals);
+    }
+
+    document.getElementById("tabDeals").addEventListener("click", () => switchTab("deals"));
+    document.getElementById("tabNews").addEventListener("click", () => switchTab("news"));
+    document.getElementById("tabSchedule").addEventListener("click", () => switchTab("schedule"));
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderAll();
+    });
+    document.getElementById("onlyNewToggle").addEventListener("change", (e) => {
+      state.onlyNew = e.target.checked;
+      renderAll();
+    });
+    document.getElementById("onlyFavToggle").addEventListener("change", (e) => {
+      state.onlyFav = e.target.checked;
+      renderAll();
+    });
+    document.getElementById("dealSort").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderAll();
+    });
+    document.getElementById("budgetSlider").addEventListener("input", (e) => {
+      state.maxBudget = Number(e.target.value);
+      renderAll();
+    });
+    document.getElementById("btnShowFavs").addEventListener("click", () => {
+      state.onlyFav = !state.onlyFav;
+      document.getElementById("onlyFavToggle").checked = state.onlyFav;
+      switchTab("deals");
+      renderAll();
+    });
+    document.getElementById("btnClearRead").addEventListener("click", () => {
+      state.reads.clear();
+      saveSet("radar_reads_v1", state.reads);
+      showToast("Okundu işaretleri sıfırlandı");
+      renderAll();
+    });
+
+    document.querySelectorAll("[data-quick-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.getAttribute("data-quick-tab");
+        const c = btn.getAttribute("data-quick-cat");
+        if (t === "deals") state.dealCat = c;
+        else state.newsCat = c;
+        switchTab(t);
+        renderAll();
+      });
+    });
+
+    const modalEl = document.getElementById("importModal");
+    const openImport = () => { modalEl.classList.remove("hidden"); modalEl.classList.add("flex"); };
+    const closeImport = () => { modalEl.classList.add("hidden"); modalEl.classList.remove("flex"); };
+    document.getElementById("btnOpenImport").addEventListener("click", openImport);
+    document.getElementById("btnCloseImport").addEventListener("click", closeImport);
+    modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeImport(); });
+
+    function applyPayload(obj) {
+      if (!obj || (!Array.isArray(obj.deals) && !Array.isArray(obj.news))) {
+        showToast("Geçersiz JSON: deals veya news dizisi gerekli");
+        return;
+      }
+      if (Array.isArray(obj.deals)) { DEALS.length = 0; DEALS.push(...obj.deals); }
+      if (Array.isArray(obj.news)) { NEWS.length = 0; NEWS.push(...obj.news); }
+      if (obj.updatedAt) {
+        const sub = document.querySelector("header p");
+        if (sub) sub.textContent = obj.updatedAt + " · Yenileme: 11:00 / 16:00 / 20:00 civarı";
+      }
+      try {
+        localStorage.setItem("radar_data_v1", JSON.stringify({
+          updatedAt: obj.updatedAt || "",
+          deals: DEALS,
+          news: NEWS
+        }));
+      } catch (e) {}
+      renderAll();
+      closeImport();
+      showToast("Yeni veri sabit arayüze yüklendi");
+    }
+
+    document.getElementById("btnApplyJson").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonInput").value);
+        applyPayload(parsed);
+      } catch (e) {
+        showToast("JSON biçimi hatalı");
+      }
+    });
+
+    document.getElementById("jsonFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyPayload(JSON.parse(String(reader.result || "")));
+        } catch (err) {
+          showToast("Dosya JSON olarak okunamadı");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btnResetData").addEventListener("click", () => {
+      DEALS.length = 0; DEALS.push(...DEFAULT_DEALS);
+      NEWS.length = 0; NEWS.push(...DEFAULT_NEWS);
+      try { localStorage.removeItem("radar_data_v1"); } catch (e) {}
+      const sub = document.querySelector("header p");
+      if (sub) sub.textContent = "1 Ocak 2027 Cuma · Yenileme: 11:00 / 16:00 / 20:00 civarı";
+      renderAll();
+      closeImport();
+      showToast("Varsayılan veriye dönüldü");
+    });
+
+
+    fetch("./data.json?t=" + Date.now(), { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((obj) => {
+        if (!obj) return;
+        if (Array.isArray(obj.deals) && obj.deals.length) { DEALS.length = 0; DEALS.push(...obj.deals); }
+        if (Array.isArray(obj.news) && obj.news.length) { NEWS.length = 0; NEWS.push(...obj.news); }
+        if (obj.updatedAt) {
+          const sub = document.querySelector("header p");
+          if (sub) sub.textContent = obj.updatedAt + " · Otomatik yenileme: 11:00 / 16:00 / 20:00";
+        }
+        renderAll();
+      })
+      .catch(() => {});
+
+    switchTab("news");
+    renderAll();
+  </script>
+</body>
+</html>
