@@ -45,6 +45,7 @@ SADECE gecerli JSON dondur, baska hicbir metin veya markdown blogu yazma:
       "refPrice": 1600.00,
       "discountPct": 22.8,
       "isNew": true,
+      "inStock": true,
       "note": "Kisa 6 aylik fiyat istikrari ve kaynak notu",
       "imageUrl": "https://... (varsa gercek urun gorseli URL'si, yoksa bos string)",
       "url": "https://... (Turkiye magazasi dogrudan urun linki)",
@@ -163,6 +164,8 @@ def prepare_deals(new_items, prev_items):
         if item.get("category") not in ALLOWED_DEAL_CATS:
             item["category"] = "Aksiyon & Teknoloji"
         item["addedAt"] = now_utc_iso
+        if "inStock" not in item:
+            item["inStock"] = True
         item["archived"] = False
         if not isinstance(item.get("imageUrl"), str):
             item["imageUrl"] = ""
@@ -191,6 +194,7 @@ def prepare_deals(new_items, prev_items):
             item["imageUrl"] = ""
         merged.append(item)
 
+    merged.sort(key=lambda x: (0 if x.get("inStock", True) is not False else 1, 0 if x.get("isNew") else 1, -(parse_iso(x.get("addedAt")).timestamp() if parse_iso(x.get("addedAt")) else 0)))
     return merged
 
 
@@ -269,3 +273,57 @@ with open("data.json", "w", encoding="utf-8") as f:
 active_cnt = sum(1 for d in final_deals if not d.get("archived"))
 archived_cnt = sum(1 for d in final_deals if d.get("archived"))
 print(f"data.json guncellendi ({now_tr}) | aktif={active_cnt} eskiler={archived_cnt} outlet={len(final_outlet)} ram={len(final_ram)} news={len(final_news)}")
+
+
+def send_ntfy_if_changed(prev_deals, prev_outlet, prev_ram, prev_news,
+                         final_deals, final_outlet, final_ram, final_news):
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if not topic:
+        return
+
+    def ids(items):
+        return {str(x.get("id") or x.get("url") or x.get("title") or "").strip().lower() for x in (items or [])}
+
+    new_deals = [d for d in final_deals if not d.get("archived") and str(d.get("id") or d.get("url") or d.get("title") or "").strip().lower() not in ids(prev_deals)]
+    new_outlet = [d for d in final_outlet if str(d.get("id") or d.get("url") or d.get("title") or "").strip().lower() not in ids(prev_outlet)]
+    new_ram = [d for d in final_ram if str(d.get("id") or d.get("url") or d.get("title") or "").strip().lower() not in ids(prev_ram)]
+    new_news = [n for n in final_news if str(n.get("id") or n.get("url") or n.get("title") or "").strip().lower() not in ids(prev_news)]
+
+    prev_stock = {str(d.get("id") or "").strip(): d.get("inStock", True) for d in (prev_deals or [])}
+    sold_out_now = [d for d in final_deals if d.get("inStock", True) is False and prev_stock.get(str(d.get("id") or "").strip(), True) is not False]
+
+    parts = []
+    if new_deals:
+        parts.append(f"{len(new_deals)} yeni firsat")
+    if new_outlet:
+        parts.append(f"{len(new_outlet)} yeni outlet")
+    if new_ram:
+        parts.append(f"{len(new_ram)} yeni RAM ilani")
+    if new_news:
+        parts.append(f"{len(new_news)} yeni haber")
+    if sold_out_now:
+        parts.append(f"{len(sold_out_now)} urun STOK BITTI")
+
+    if not parts:
+        print("Degisiklik yok, bildirim gonderilmedi.")
+        return
+
+    title = "MyPersonelWeb Guncellendi"
+    body = " • ".join(parts) + "\nhttps://kutalb.github.io/gunluk-ozet/"
+    try:
+        req = urllib.request.Request(
+            f"https://ntfy.sh/{topic}",
+            data=body.encode("utf-8"),
+            headers={"Title": title, "Tags": "bell"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=15):
+            print("ntfy bildirimi gonderildi:", body.replace("\n", " | "))
+    except Exception as e:
+        print("ntfy bildirim hatasi:", e)
+
+
+send_ntfy_if_changed(
+    prev_deals, prev_outlet, prev_ram, prev_news,
+    final_deals, final_outlet, final_ram, final_news,
+)
