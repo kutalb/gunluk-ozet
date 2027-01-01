@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Günlük Özet &amp; Fırsat Radarı — 1 Ocak 2027</title>
+  <title>MyPersonelWeb</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -109,9 +109,231 @@
       background: linear-gradient(90deg, #66ff00, #f6ff00, #66ff00);
       border-radius: 9999px;
     }
+
+    body.privacy-locked > header,
+    body.privacy-locked > main,
+    body.privacy-locked > .neon-bar,
+    body.privacy-locked > #megaDropBanner,
+    body.privacy-locked > #importModal,
+    body.privacy-locked > #toast {
+      filter: blur(22px);
+      pointer-events: none;
+      user-select: none;
+      transition: filter 0.25s ease;
+    }
+    #privacyOverlay {
+      display: none;
+      overflow: hidden;
+      background: #0d0e11;
+    }
+    body.privacy-locked #privacyOverlay {
+      display: block;
+    }
+    .lava-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(58px);
+      opacity: 0.9;
+      will-change: transform;
+    }
+    .lava-1 {
+      width: 56vw; height: 56vw; max-width: 680px; max-height: 680px;
+      background: #66ff00;
+      top: -12%; left: -10%;
+      animation: lavaFloat1 13s ease-in-out infinite alternate;
+    }
+    .lava-2 {
+      width: 50vw; height: 50vw; max-width: 600px; max-height: 600px;
+      background: #3ee600;
+      bottom: -14%; right: -10%;
+      opacity: 0.88;
+      animation: lavaFloat2 16s ease-in-out infinite alternate;
+    }
+    .lava-3 {
+      width: 44vw; height: 44vw; max-width: 520px; max-height: 520px;
+      background: #24c400;
+      top: 24%; left: 28%;
+      opacity: 0.82;
+      animation: lavaFloat3 18s ease-in-out infinite alternate;
+    }
+    .lava-4 {
+      width: 38vw; height: 38vw; max-width: 450px; max-height: 450px;
+      background: #66ff00;
+      bottom: 8%; left: 4%;
+      opacity: 0.78;
+      animation: lavaFloat2 21s ease-in-out infinite alternate-reverse;
+    }
+    .lava-5 {
+      width: 32vw; height: 32vw; max-width: 380px; max-height: 380px;
+      background: #c8ff00;
+      top: 6%; right: 10%;
+      opacity: 0.42;
+      animation: lavaFloat1 19s ease-in-out infinite alternate-reverse;
+    }
+    .lava-6 {
+      width: 34vw; height: 34vw; max-width: 400px; max-height: 400px;
+      background: #48f500;
+      bottom: 28%; right: 20%;
+      opacity: 0.78;
+      animation: lavaFloat3 15s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes lavaFloat1 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(26vw, 22vh) scale(1.18); }
+      100% { transform: translate(12vw, 44vh) scale(0.92); }
+    }
+    @keyframes lavaFloat2 {
+      0% { transform: translate(0, 0) scale(1.05); }
+      50% { transform: translate(-24vw, -18vh) scale(0.88); }
+      100% { transform: translate(-10vw, -36vh) scale(1.2); }
+    }
+    @keyframes lavaFloat3 {
+      0% { transform: translate(-12vw, 10vh) scale(0.9); }
+      50% { transform: translate(14vw, -16vh) scale(1.25); }
+      100% { transform: translate(-6vw, -22vh) scale(1); }
+    }
+    .header-clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: #14161a;
+      border: 1px solid rgba(102, 255, 0, 0.42);
+      box-shadow: 0 0 14px rgba(102, 255, 0, 0.14);
+      font-family: "Oxanium", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-clock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #66ff00;
+      box-shadow: 0 0 8px #66ff00;
+      flex-shrink: 0;
+    }
+    .header-clock-time {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.05em;
+      color: #66ff00;
+      text-shadow: 0 0 8px rgba(102, 255, 0, 0.25);
+    }
+    .header-clock-date {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #b0b5be;
+      border-left: 1px solid #262a33;
+      padding-left: 8px;
+      line-height: 1.1;
+    }
+    .tab-icon { color: #66ff00; flex-shrink: 0; }
+    .chip-active .tab-icon { color: #14161a; }
+    .privacy-center-clock {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 28px 44px;
+      border-radius: 32px;
+      background: rgba(13, 14, 17, 0.52);
+      border: 1px solid rgba(102, 255, 0, 0.45);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 0 60px rgba(102, 255, 0, 0.16), inset 0 0 24px rgba(102, 255, 0, 0.06);
+      font-family: "Oxanium", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .privacy-center-time {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: clamp(3.2rem, 11vw, 6.2rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: #66ff00;
+      text-shadow: 0 0 28px rgba(102, 255, 0, 0.45);
+    }
+    .privacy-center-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #66ff00;
+      box-shadow: 0 0 18px #66ff00;
+      flex-shrink: 0;
+    }
+    .privacy-center-date {
+      font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #cfd4dc;
+    }
+    .sold-out-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 8px 14px;
+      border: 2px dashed rgba(255, 255, 255, 0.55);
+      border-radius: 10px;
+      background: rgba(13, 14, 17, 0.92);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .sold-out-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13, 14, 17, 0.38);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .sold-out-ribbon {
+      width: 100%;
+      text-align: center;
+      padding: 7px 0;
+      border-top: 2px solid rgba(255, 255, 255, 0.65);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.65);
+      background: rgba(13, 14, 17, 0.88);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      backdrop-filter: blur(2px);
+    }
   </style>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700&display=swap" rel="stylesheet" />
 </head>
 <body class="min-h-screen pb-14">
+  <!-- Aşırı Düşüş (%30+) Üst Bildirim Şeridi -->
+  <div id="megaDropBanner" class="hidden w-full bg-gradient-to-r from-[#66ff00] via-[#b8ff00] to-[#eaff00] px-4 py-2 text-[#16171a]">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex min-w-0 items-center gap-2 font-bold">
+        <span class="shrink-0">🔥</span>
+        <span id="megaDropText" class="truncate"></span>
+      </div>
+      <div class="flex shrink-0 items-center gap-2">
+        <a id="megaDropLink" href="#" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#14161a] px-3 py-1 text-xs font-bold text-[#eaff00] transition hover:bg-black">
+          Detay için tıkla →
+        </a>
+        <button id="megaDropClose" type="button" aria-label="Bildirimi kapat" class="rounded-full px-1.5 py-0.5 text-sm font-black text-[#14161a]/80 hover:text-black">×</button>
+      </div>
+    </div>
+  </div>
+
+
   <div class="neon-bar"></div>
 
   <!-- Header -->
@@ -126,45 +348,66 @@
           </div>
           <div>
             <h1 class="text-lg font-extrabold tracking-tight text-white sm:text-xl">
-              Günlük Özet <span class="text-[#eaff00]">&amp;</span> <span class="text-[#66ff00]">Fırsat Radarı</span>
+              MyPersonel<span class="text-[#66ff00]">Web</span>
             </h1>
-            <p class="text-xs text-[#b0b5be]">1 Ocak 2027 Cuma · Yenileme: 11:00 / 16:00 / 20:00 civarı</p>
           </div>
         </div>
 
-        <div class="relative w-full md:w-72">
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Ürün, marka veya haber ara..."
-            class="w-full rounded-xl border border-[#262a33] bg-[#14161a] px-4 py-2 pl-9 text-sm text-white placeholder-[#8e94a0] outline-none transition focus:border-[#eaff00]"
-          />
-          <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#66ff00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-          </svg>
+        <div class="flex flex-wrap items-center justify-between gap-2.5 md:justify-end">
+          <div class="relative w-full sm:w-64 md:w-64">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Ürün, marka veya haber ara..."
+              class="w-full rounded-xl border border-[#262a33] bg-[#14161a] px-4 py-2 pl-9 text-sm text-white placeholder-[#8e94a0] outline-none transition focus:border-[#eaff00]"
+            />
+            <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#66ff00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <div id="headerClock" class="header-clock-pill" aria-label="Güncel saat">
+            <span class="header-clock-dot"></span>
+            <span id="headerClockTime" class="header-clock-time">--:--</span>
+            <span id="headerClockDate" class="header-clock-date"></span>
+          </div>
         </div>
       </div>
 
       <!-- Tabs -->
       <nav class="mt-3 flex flex-wrap gap-2" aria-label="Ana sekmeler">
-        <button id="tabNews" type="button" class="tab-btn chip-active rounded-lg border px-3.5 py-1.5 text-sm transition">
-          ⚡ Gündem &amp; Spor (<span id="countNews">0</span>)
+        <button id="tabNews" type="button" class="tab-btn chip-active inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
+          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span>Gündem &amp; Spor (<span id="countNews">0</span>)</span>
         </button>
-        <button id="tabDeals" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
-          🔥 Fırsatlar (<span id="countDeals">0</span>)
+        <button id="tabDeals" type="button" class="tab-btn chip-idle inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
+          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <span>Fırsatlar (<span id="countDeals">0</span>)</span>
         </button>
-        <button id="tabOutlet" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
-          🏷️ Outlet (<span id="countOutlet">0</span>)
+        <button id="tabOutlet" type="button" class="tab-btn chip-idle inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
+          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>
+          <span>Outlet (<span id="countOutlet">0</span>)</span>
         </button>
-        <button id="tabRam" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
-          💾 RAM Takip (<span id="countRam">0</span>)
+        <button id="tabRam" type="button" class="tab-btn chip-idle inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
+          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 17v2M12 17v2M17 17v2M7 11v2M12 11v2M17 11v2"/></svg>
+          <span>RAM Takip (<span id="countRam">0</span>)</span>
         </button>
-        <button id="tabSchedule" type="button" class="tab-btn chip-idle rounded-lg border px-3.5 py-1.5 text-sm transition">
-          ⚙️ Program &amp; Kaynaklar
+        <button id="tabSchedule" type="button" class="tab-btn chip-idle inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
+          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Program &amp; Kaynaklar</span>
         </button>
-        <button id="btnOpenImport" type="button" class="btn-neon ml-auto rounded-lg px-3.5 py-1.5 text-sm">
-          + Veri Güncelle (JSON)
-        </button>
+        <div class="ml-auto flex items-center gap-2">
+          <a href="lava.html" target="_blank" rel="noopener noreferrer" title="Lava ekran koruyucusunu aç" class="inline-flex items-center gap-1 rounded-lg border border-[#262a33] bg-[#1c1f25] px-2.5 py-1.5 text-sm font-bold text-[#66ff00] transition hover:border-[#66ff00]">
+            <svg class="h-3.5 w-3.5 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.2-2.5 2.8-2.5 4 0s2.8 2.5 4 0"/></svg>
+            <span>Lava</span>
+          </a>
+          <button id="btnPrivacyLock" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-sm font-bold text-[#66ff00] transition hover:border-[#66ff00]">
+            <svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Kilitle</span>
+          </button>
+          <button id="btnOpenImport" type="button" class="btn-neon rounded-lg px-3.5 py-1.5 text-sm">
+            + Veri Güncelle (JSON)
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -201,34 +444,33 @@
 
     <!-- VIEW 1: DEALS -->
     <section id="viewDeals" class="hidden space-y-6">
-      <!-- Controls -->
-      <div class="panel-card p-4">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div id="dealCategoryChips" class="flex flex-wrap gap-2"></div>
-          <div class="flex flex-wrap items-center gap-3">
-            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-[#eaff00]">
-              <input id="onlyNewToggle" type="checkbox" class="h-4 w-4 accent-[#eaff00]" />
-              Sadece [YENİ]
-            </label>
-            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-white">
-              <input id="onlyFavToggle" type="checkbox" class="h-4 w-4 accent-[#66ff00]" />
-              Favoriler
-            </label>
-            <button id="btnShareFavs" type="button" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-[#66ff00] transition hover:border-[#66ff00]">
-              ↗ Favorileri Paylaş
-            </button>
-            <select id="dealSort" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-xs font-semibold text-white outline-none focus:border-[#eaff00]">
-              <option value="discount_desc">İndirim % (Yüksek → Düşük)</option>
-              <option value="price_asc">Fiyat (Düşük → Yüksek)</option>
-              <option value="price_desc">Fiyat (Yüksek → Düşük)</option>
-            </select>
-          </div>
-        </div>
-        <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <label for="budgetSlider" class="text-xs font-semibold text-[#b0b5be]">
-            Maksimum Bütçe: <span id="budgetValue" class="font-bold text-[#eaff00]">50.000 TL</span>
+      <!-- Controls (Ultra Kompakt) -->
+      <div class="panel-card px-3 py-2.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div id="dealCategoryChips" class="flex flex-wrap items-center gap-1"></div>
+          <span class="mx-1 hidden h-4 w-px bg-[#262a33] sm:inline-block"></span>
+          <label class="flex cursor-pointer items-center gap-1.5 rounded-md border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-[11px] font-semibold text-[#eaff00]">
+            <input id="onlyNewToggle" type="checkbox" class="h-3.5 w-3.5 accent-[#eaff00]" />
+            [YENİ]
           </label>
-          <input id="budgetSlider" type="range" min="1000" max="50000" step="500" value="50000" class="w-full sm:w-80" />
+          <label class="flex cursor-pointer items-center gap-1.5 rounded-md border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-[11px] font-semibold text-white">
+            <input id="onlyFavToggle" type="checkbox" class="h-3.5 w-3.5 accent-[#66ff00]" />
+            Favoriler
+          </label>
+          <button id="btnShareFavs" type="button" class="rounded-md border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-[11px] font-semibold text-[#66ff00] transition hover:border-[#66ff00]">
+            ↗ Paylaş
+          </button>
+          <select id="dealSort" class="rounded-md border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-[11px] font-semibold text-white outline-none focus:border-[#eaff00]">
+            <option value="discount_desc">İndirim %</option>
+            <option value="price_asc">Fiyat ↑</option>
+            <option value="price_desc">Fiyat ↓</option>
+          </select>
+          <div class="ml-auto flex items-center gap-2">
+            <label for="budgetSlider" class="whitespace-nowrap text-[11px] font-semibold text-[#b0b5be]">
+              Bütçe: <span id="budgetValue" class="font-bold text-[#eaff00]">50.000 TL</span>
+            </label>
+            <input id="budgetSlider" type="range" min="1000" max="50000" step="500" value="50000" class="w-28 sm:w-36" />
+          </div>
         </div>
       </div>
 
@@ -295,7 +537,7 @@
     </section>
 
     <!-- VIEW 2: NEWS (Fırsatlar sayfasından tamamen ayrı) -->
-    <section id="viewNews" class="space-y-5">
+    <section id="viewNews" class="space-y-3">
       <div class="panel-card p-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div id="newsCategoryChips" class="flex flex-wrap gap-2"></div>
@@ -306,17 +548,17 @@
       </div>
 
       <!-- ÜSTTE: Gündem + Google SEO & GEO -->
-      <div id="spotTopWrap" class="grid gap-4 md:grid-cols-2">
-        <div class="panel-card overflow-hidden">
-          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
-            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><span>📰</span>Türkiye Gündemi</h2>
+      <div id="spotTopWrap" class="grid gap-3 md:grid-cols-2">
+        <div id="gundemPanel" class="panel-card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-3 py-1.5">
+            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg><span>Türkiye Gündemi</span></h2>
             <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">Üstte</span>
           </div>
           <div id="gundemRows" class="divide-y divide-[#262a33]"></div>
         </div>
-        <div class="panel-card overflow-hidden">
-          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
-            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><span>🎯</span>Google SEO &amp; GEO</h2>
+        <div id="seoGeoPanel" class="panel-card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-3 py-1.5">
+            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Google SEO &amp; GEO</span></h2>
             <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Üstte</span>
           </div>
           <div id="seoGeoRows" class="divide-y divide-[#262a33]"></div>
@@ -324,17 +566,17 @@
       </div>
 
       <!-- ORTA: Teknoloji & AI / Sosyal Medya ayrı paneller (Tümü görünümünde) -->
-      <div id="spotMidWrap" class="grid gap-4 lg:grid-cols-2">
-        <div class="panel-card overflow-hidden">
-          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
-            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><span>🤖</span>Teknoloji &amp; AI</h2>
+      <div id="spotMidWrap" class="grid gap-3 lg:grid-cols-2">
+        <div id="techAiPanel" class="panel-card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-3 py-1.5">
+            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17h6"/></svg><span>Teknoloji &amp; AI</span></h2>
             <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Ayrı Bölüm</span>
           </div>
           <div id="techAiRows" class="divide-y divide-[#262a33]"></div>
         </div>
-        <div class="panel-card overflow-hidden">
-          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
-            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><span>📱</span>Sosyal Medya</h2>
+        <div id="socialMediaPanel" class="panel-card overflow-hidden">
+          <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-3 py-1.5">
+            <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><span>Sosyal Medya</span></h2>
             <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">Ayrı Bölüm</span>
           </div>
           <div id="socialMediaRows" class="divide-y divide-[#262a33]"></div>
@@ -346,8 +588,8 @@
 
       <!-- DİJİTAL MEDYA (WEB / YZ / YAYIN KURALLARI) -->
       <div id="spotDigitalMediaWrap" class="panel-card overflow-hidden">
-        <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
-          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><span>🌐</span>Dijital Medya <span class="text-xs font-medium text-[#b0b5be]">· Web, YZ &amp; Yayın Kuralları</span></h2>
+        <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-3 py-1.5">
+          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#66ff00]"><svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Dijital Medya</span> <span class="text-xs font-medium text-[#b0b5be]">· Web, YZ &amp; Yayın Kuralları</span></h2>
           <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Ayrı Kanal</span>
         </div>
         <div id="digitalMediaRows" class="divide-y divide-[#262a33]"></div>
@@ -355,9 +597,9 @@
 
       <!-- ALTTA: Beşiktaş JK (Satır Satır) & Spor -->
       <div id="spotBjkWrap" class="panel-card overflow-hidden">
-        <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
-          <h2 class="text-sm font-extrabold tracking-wide text-white">
-            🦅 Beşiktaş JK <span class="text-[#eaff00]">· Son Gelişmeler</span>
+        <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-3 py-1.5">
+          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-white">
+            <svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>Beşiktaş JK <span class="text-[#eaff00]">· Son Gelişmeler</span></span>
           </h2>
           <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">Satır Satır</span>
         </div>
@@ -365,8 +607,8 @@
       </div>
 
       <div id="spotSportWrap" class="panel-card overflow-hidden">
-        <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-4 py-2.5">
-          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><span>⚽</span>Spor</h2>
+        <div class="flex items-center justify-between border-b border-[#262a33] bg-[#1c1f25] px-3 py-1.5">
+          <h2 class="flex items-center gap-2 text-sm font-extrabold tracking-wide text-[#eaff00]"><svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg><span>Spor</span></h2>
           <span class="badge-green rounded-md px-2 py-0.5 text-[10px] font-bold">Altta</span>
         </div>
         <div id="sportRows" class="divide-y divide-[#262a33]"></div>
@@ -470,6 +712,28 @@
 
   <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-[#eaff00]/60 bg-[#14161a] px-4 py-2.5 text-sm font-semibold text-[#eaff00] shadow-xl"></div>
 
+  <!-- Lava Lamp Privacy Lock Overlay -->
+  <div id="privacyOverlay" class="fixed inset-0 z-[100]">
+    <div class="lava-blob lava-1"></div>
+    <div class="lava-blob lava-2"></div>
+    <div class="lava-blob lava-3"></div>
+    <div class="lava-blob lava-4"></div>
+    <div class="lava-blob lava-5"></div>
+    <div class="lava-blob lava-6"></div>
+    <div class="pointer-events-none fixed inset-0 backdrop-blur-[32px] bg-[#0d0e11]/20"></div>
+    <div class="pointer-events-none fixed inset-0 z-[105] flex items-center justify-center p-6">
+      <div id="privacyCenterClock" class="privacy-center-clock" aria-label="Kilit ekranı saati">
+        <div class="privacy-center-time">
+          <span class="privacy-center-dot"></span>
+          <span id="privacyCenterClockTime">--:--</span>
+        </div>
+        <div id="privacyCenterClockDate" class="privacy-center-date"></div>
+      </div>
+    </div>
+    <button id="btnPrivacyUnlock" type="button" aria-label="Kilidi aç" title="Kilidi aç" class="fixed right-4 top-4 z-[110] flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#66ff00]/40 bg-[#0d0e11]/45 text-[#66ff00] backdrop-blur-md transition hover:border-[#66ff00] hover:bg-[#0d0e11]/75">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.75-1.35"/></svg>
+    </button>
+  </div>
   <script>
     const DEALS = [
       {
@@ -719,13 +983,13 @@
 
     
     function newsCatIcon(cat) {
-      if (cat === "Beşiktaş JK") return "🦅";
-      if (cat === "Spor") return "⚽";
-      if (cat === "Teknoloji & AI") return "🤖";
-      if (cat === "Sosyal Medya") return "📱";
-      if (cat === "Dijital Medya") return "🌐";
-      if (cat === "Google SEO & GEO") return "🎯";
-      return "📰";
+      if (cat === "Beşiktaş JK") return '<svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+      if (cat === "Spor") return '<svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>';
+      if (cat === "Teknoloji & AI") return '<svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17h6"/></svg>';
+      if (cat === "Sosyal Medya") return '<svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>';
+      if (cat === "Dijital Medya") return '<svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
+      if (cat === "Google SEO & GEO") return '<svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
+      return '<svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>';
     }
 
     function renderNewsThumb(n, cls) {
@@ -748,27 +1012,16 @@
     }
 
     function renderDealMedia(d) {
-      const icon = catVisualIcon(d.category);
       const storeLabel = (d.store || "Türkiye Mağazası").replace(/"/g, "&quot;");
       if (d.imageUrl && /^https?:\/\//i.test(d.imageUrl)) {
         return `
           <div class="relative mb-3 h-36 w-full overflow-hidden rounded-lg border border-[#262a33] bg-[#0d0e11]">
-            <img src="${d.imageUrl}" alt="${(d.title || "").replace(/"/g, "&quot;")}" loading="lazy" class="h-full w-full object-cover" onerror="this.style.display='none';this.nextElementSibling.classList.remove('hidden');" />
-            <div class="hidden flex h-full w-full flex-col items-center justify-center gap-1 bg-gradient-to-br from-[#23262b] to-[#191a1d] text-center">
-              <span class="text-3xl">${icon}</span>
-              <span class="text-[11px] font-bold text-[#66ff00]">${storeLabel}</span>
-            </div>
+            <img src="${d.imageUrl}" alt="${(d.title || "").replace(/"/g, "&quot;")}" loading="lazy" class="h-full w-full object-cover" onerror="this.parentElement.remove();" />
             <span class="absolute bottom-2 left-2 rounded-md border border-[#262a33] bg-[#0d0e11]/90 px-2 py-0.5 text-[10px] font-bold text-[#66ff00]">🏪 ${storeLabel}</span>
           </div>
         `;
       }
-      return `
-        <div class="relative mb-3 flex h-32 w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border border-[#262a33] bg-gradient-to-br from-[#23262b] to-[#191a1d]">
-          <span class="text-3xl">${icon}</span>
-          <span class="text-[11px] font-semibold text-[#b0b5be]">${d.category || "Fırsat"}</span>
-          <span class="absolute bottom-2 left-2 rounded-md border border-[#262a33] bg-[#0d0e11]/90 px-2 py-0.5 text-[10px] font-bold text-[#66ff00]">🏪 ${storeLabel}</span>
-        </div>
-      `;
+      return "";
     }
     const DEFAULT_DEALS = DEALS.slice();
     const DEFAULT_NEWS = NEWS.slice();
@@ -781,8 +1034,7 @@
         if (Array.isArray(parsed.outlet)) { OUTLET.length = 0; OUTLET.push(...parsed.outlet); }
         if (Array.isArray(parsed.ramAlerts)) { RAM_ALERTS.length = 0; RAM_ALERTS.push(...parsed.ramAlerts); }
         if (parsed.updatedAt) {
-          const sub = document.querySelector("header p");
-          if (sub) sub.textContent = parsed.updatedAt + " · Yenileme: 11:00 / 16:00 / 20:00 civarı";
+          
         }
       }
     } catch (e) {}
@@ -850,6 +1102,31 @@
       return Array.from(byId.values());
     }
 
+    function isOutOfStock(d) {
+      if (!d) return false;
+      if (d.inStock === false) return true;
+      const st = String(d.stockStatus || "").toLowerCase();
+      if (st === "bitti" || st === "out_of_stock" || st === "yok") return true;
+      const txt = `${d.title || ""} ${d.note || ""}`.toLowerCase();
+      return /stokta\s*yok|t[uü]kendi|temin\s*edilemiyor|stok\s*bitti/.test(txt);
+    }
+
+    function compareDealsPriority(a, b) {
+      const aOut = isOutOfStock(a) ? 1 : 0;
+      const bOut = isOutOfStock(b) ? 1 : 0;
+      if (aOut !== bOut) return aOut - bOut;
+      const aNew = a.isNew ? 1 : 0;
+      const bNew = b.isNew ? 1 : 0;
+      if (aNew !== bNew) return bNew - aNew;
+      const aTs = a.addedAt ? Date.parse(a.addedAt) || 0 : 0;
+      const bTs = b.addedAt ? Date.parse(b.addedAt) || 0 : 0;
+      if (aNew && bNew && aTs !== bTs) return bTs - aTs;
+      if (state.sort === "discount_desc") return (b.discountPct || 0) - (a.discountPct || 0);
+      if (state.sort === "price_asc") return (a.price || 0) - (b.price || 0);
+      if (state.sort === "price_desc") return (b.price || 0) - (a.price || 0);
+      return 0;
+    }
+
     function applyDealFilters(rawList) {
       const q = state.search.trim().toLowerCase();
       let list = rawList.filter((d) => {
@@ -860,9 +1137,7 @@
         if (q && !(d.title.toLowerCase().includes(q) || (d.store || "").toLowerCase().includes(q) || (d.note || "").toLowerCase().includes(q))) return false;
         return true;
       });
-      if (state.sort === "discount_desc") list.sort((a, b) => b.discountPct - a.discountPct);
-      else if (state.sort === "price_asc") list.sort((a, b) => a.price - b.price);
-      else if (state.sort === "price_desc") list.sort((a, b) => b.price - a.price);
+      list.sort(compareDealsPriority);
       return list;
     }
 
@@ -910,7 +1185,7 @@
     function renderChips() {
       const dWrap = document.getElementById("dealCategoryChips");
       dWrap.innerHTML = DEAL_CATEGORIES.map((c) => `
-        <button type="button" data-deal-cat="${c}" class="rounded-lg border px-3 py-1.5 text-xs transition ${state.dealCat === c ? "chip-active" : "chip-idle"}">${c}</button>
+        <button type="button" data-deal-cat="${c}" class="rounded-md border px-2 py-1 text-[11px] transition ${state.dealCat === c ? "chip-active" : "chip-idle"}">${c}</button>
       `).join("");
       dWrap.querySelectorAll("button").forEach((b) => {
         b.addEventListener("click", () => {
@@ -960,14 +1235,44 @@
 
     function buildDealCardHtml(d, isArchivedCard) {
       const isFav = state.favs.has(d.id);
+      const soldOut = isOutOfStock(d);
+      const isMegaDrop = !isArchivedCard && !soldOut && Number(d.discountPct || 0) >= 30;
       const pctWidth = Math.min(100, Math.max(8, Math.round((d.discountPct || 0) * 2)));
+      if (isMegaDrop) {
+        return `
+          <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#eaff00] bg-gradient-to-br from-[#66ff00] via-[#b8ff00] to-[#eaff00] p-4 text-[#14161a] shadow-[0_0_20px_rgba(102,255,0,0.22)]">
+            <div>
+              ${renderDealMedia(d)}
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="rounded-md bg-[#14161a] px-2 py-0.5 text-[10px] font-black text-[#eaff00]">🔥 %${Number(d.discountPct).toFixed(1)} İNDİRİM · MEGA</span>
+                <button type="button" data-fav-id="${d.id}" aria-label="Favoriye ekle" class="rounded-md bg-[#14161a]/90 px-2 py-1 text-[11px] font-bold text-[#eaff00] transition hover:bg-black">
+                  ${isFav ? "★ Favoride" : "☆ Favori"}
+                </button>
+              </div>
+              <h3 class="text-sm font-black leading-snug text-[#14161a]">${d.title}</h3>
+              <p class="mt-1 text-xs font-bold text-[#14161a]/80">Mağaza: ${d.store || "Belirtilmedi"}</p>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="text-2xl font-black text-[#14161a]">${formatTL(d.price)}</span>
+                <span class="text-xs font-semibold text-[#14161a]/65 line-through">${formatTL(d.refPrice)}</span>
+              </div>
+              <p class="mt-2 text-xs font-medium leading-relaxed text-[#14161a]/85">${d.note || ""}</p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="flex-1 rounded-lg bg-[#14161a] px-3 py-2 text-center text-xs font-black text-[#eaff00] transition hover:bg-black">Detay için tıkla</a>
+              ${d.checkUrl ? `<a href="${d.checkUrl}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#14161a]/40 bg-[#14161a]/10 px-3 py-2 text-xs font-bold text-[#14161a] transition hover:bg-[#14161a]/20">Kıyasla</a>` : ""}
+              <button type="button" data-share-id="${d.id}" class="rounded-lg border border-[#14161a]/40 bg-[#14161a]/10 px-3 py-2 text-xs font-bold text-[#14161a] transition hover:bg-[#14161a]/20">↗ Paylaş</button>
+            </div>
+          </article>
+        `;
+      }
       return `
-        <article class="panel-card flex flex-col justify-between p-4 ${isArchivedCard ? "opacity-85 border-dashed" : ""}">
+        <article class="panel-card relative flex flex-col justify-between overflow-hidden p-4 ${soldOut ? "opacity-75 border-dashed border-white/30" : (isArchivedCard ? "opacity-85 border-dashed" : "")}">
+          ${soldOut ? `<div class="sold-out-overlay"><div class="sold-out-ribbon">STOK BİTTİ</div></div>` : ""}
           <div>
             ${renderDealMedia(d)}
             <div class="mb-2 flex items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
-                ${isArchivedCard ? `<span class="rounded-md border border-[#eaff00]/60 bg-[#0d0e11] px-2 py-0.5 text-[10px] font-bold text-[#eaff00]">ESKİ (24–48s)</span>` : (d.isNew ? `<span class="badge-new rounded-md px-2 py-0.5 text-[10px]">YENİ</span>` : "")}
+                ${soldOut ? `<span class="rounded-md border border-white/50 bg-[#0d0e11] px-2 py-0.5 text-[10px] font-black tracking-wider text-white">BİTTİ</span>` : (isArchivedCard ? `<span class="rounded-md border border-[#eaff00]/60 bg-[#0d0e11] px-2 py-0.5 text-[10px] font-bold text-[#eaff00]">ESKİ (24–48s)</span>` : (d.isNew ? `<span class="badge-new rounded-md px-2 py-0.5 text-[10px]">YENİ</span>` : ""))}
                 <span class="badge-orange rounded-md px-2 py-0.5 text-[10px] font-bold">${d.category}</span>
               </div>
               <button type="button" data-fav-id="${d.id}" aria-label="Favoriye ekle" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-xs font-bold transition ${isFav ? "text-[#eaff00] border-[#eaff00]" : "text-[#9ca3af] hover:text-white"}">
@@ -976,6 +1281,10 @@
             </div>
             <h3 class="text-sm font-bold leading-snug text-white">${d.title}</h3>
             <p class="mt-1 text-xs font-bold text-[#66ff00]">Mağaza: ${d.store || "Belirtilmedi"}</p>
+            ${soldOut ? `
+            <div class="mt-3">
+              <div class="sold-out-stamp">STOK BİTTİ</div>
+            </div>` : `
             <div class="mt-3 flex items-baseline gap-2">
               <span class="text-xl font-black text-[#eaff00]">${formatTL(d.price)}</span>
               <span class="text-xs text-[#8e94a0] line-through">${formatTL(d.refPrice)}</span>
@@ -986,11 +1295,11 @@
             </div>
             <div class="progress-track mt-1">
               <div class="progress-fill" style="width:${pctWidth}%"></div>
-            </div>
+            </div>`}
             <p class="mt-3 text-xs leading-relaxed text-[#cfd4dc]">${d.note || ""}</p>
           </div>
           <div class="mt-4 flex flex-wrap gap-2">
-            <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="btn-neon flex-1 rounded-lg px-3 py-2 text-center text-xs">Detay için tıkla</a>
+            <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="${soldOut ? "rounded-lg border border-white/30 bg-[#1c1f25] px-3 py-2 text-center text-xs font-bold text-[#cfd4dc] hover:border-white" : "btn-neon rounded-lg px-3 py-2 text-center text-xs"} flex-1">${soldOut ? "Stok Bitti · Kontrol Et" : "Detay için tıkla"}</a>
             ${d.checkUrl ? `<a href="${d.checkUrl}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2 text-xs font-semibold text-[#eaff00] transition hover:border-[#eaff00]">Kıyasla</a>` : ""}
             <button type="button" data-share-id="${d.id}" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2 text-xs font-semibold text-[#66ff00] transition hover:border-[#66ff00]">↗ Paylaş</button>
           </div>
@@ -1117,7 +1426,7 @@
     function renderNews(list) {
       const grid = document.getElementById("newsGrid");
       if (list.length === 0) {
-        grid.innerHTML = `<div class="panel-card col-span-full p-8 text-center text-sm text-[#b0b5be]">Bu aramayla eşleşen haber bulunamadı.</div>`;
+        grid.innerHTML = `<div class="panel-card col-span-full p-8 text-center text-sm text-[#b0b5be]">Bu kategoride henüz haber bulunamadı.</div>`;
         return;
       }
       grid.innerHTML = list.map((n) => {
@@ -1167,7 +1476,7 @@
       const map = { deals: "tabDeals", outlet: "tabOutlet", ram: "tabRam", news: "tabNews", schedule: "tabSchedule" };
       Object.entries(map).forEach(([k, id]) => {
         const el = document.getElementById(id);
-        el.className = `tab-btn rounded-lg border px-3.5 py-1.5 text-sm transition ${k === tabName ? "chip-active" : "chip-idle"}`;
+        el.className = `tab-btn inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition ${k === tabName ? "chip-active" : "chip-idle"}`;
       });
       if (tabName === "deals") renderChart(getFilteredDeals());
     }
@@ -1186,55 +1495,68 @@
       const UNIQUE_NEWS = dedupeNews(NEWS);
 
 
+      const bjkWrap = document.getElementById("spotBjkWrap");
       const bjkEl = document.getElementById("bjkRows");
       const bjkItems = UNIQUE_NEWS.filter((n) => n.category === "Beşiktaş JK" && filterMatch(n));
+      if (bjkWrap) bjkWrap.classList.toggle("hidden", bjkItems.length === 0);
       if (bjkEl) {
-        bjkEl.innerHTML = bjkItems.length
-          ? bjkItems.map((n) => `
-              <div class="flex flex-col gap-3 px-4 py-3 transition hover:bg-[#181b20] sm:flex-row sm:items-center sm:justify-between">
-                ${renderNewsThumb(n, "h-14 w-20")}
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="shrink-0 rounded bg-[#0d0e11] px-2 py-0.5 text-[10px] font-bold text-[#eaff00]">${n.date}</span>
-                    <span class="text-sm font-bold text-white">${n.title}</span>
-                  </div>
-                  <p class="mt-1 text-xs leading-relaxed text-[#cfd4dc]">${n.summary}</p>
-                </div>
-                <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="btn-neon shrink-0 self-start rounded-lg px-3 py-1.5 text-xs sm:self-center">Detay için tıkla</a>
+        bjkEl.innerHTML = bjkItems.map((n) => `
+          <div class="flex flex-col gap-2 px-3 py-2 transition hover:bg-[#181b20] sm:flex-row sm:items-center sm:justify-between">
+            ${renderNewsThumb(n, "h-10 w-12")}
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="shrink-0 rounded bg-[#0d0e11] px-2 py-0.5 text-[10px] font-bold text-[#eaff00]">${n.date}</span>
+                <span class="text-sm font-bold text-white">${n.title}</span>
               </div>
-            `).join("")
-          : `<div class="px-4 py-3 text-xs text-[#9ca3af]">Eşleşen Beşiktaş haberi yok.</div>`;
+              <p class="mt-1 text-xs leading-relaxed text-[#cfd4dc]">${n.summary}</p>
+            </div>
+            <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="btn-neon shrink-0 self-start rounded-lg px-3 py-1.5 text-xs sm:self-center">Detay için tıkla</a>
+          </div>
+        `).join("");
       }
 
-      const renderCompactRows = (elId, cat, emptyMsg) => {
+      const renderCompactRows = (elId, panelId, cat) => {
         const el = document.getElementById(elId);
-        if (!el) return;
+        const panel = document.getElementById(panelId);
+        if (!el) return 0;
         const items = UNIQUE_NEWS.filter((n) => n.category === cat && filterMatch(n));
-        el.innerHTML = items.length
-          ? items.map((n) => `
-              <div class="flex items-start gap-3 px-4 py-3 transition hover:bg-[#181b20]">
-                ${renderNewsThumb(n, "mt-0.5 h-12 w-16")}
-                <div class="min-w-0 flex-1 space-y-1">
-                  <div class="flex items-start justify-between gap-2">
-                    <span class="text-xs font-bold leading-snug text-white">${n.title}</span>
-                    <span class="shrink-0 text-[10px] text-[#9ca3af]">${n.date}</span>
-                  </div>
-                  <p class="text-xs leading-relaxed text-[#cfd4dc]">${n.summary}</p>
-                  <div class="pt-0.5">
-                    <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#eaff00] underline decoration-[#66ff00] underline-offset-4 hover:text-white">Detay için tıkla →</a>
-                  </div>
-                </div>
+        if (panel) panel.classList.toggle("hidden", items.length === 0);
+        el.innerHTML = items.map((n) => `
+          <div class="flex items-start gap-2 px-2.5 py-1.5 transition hover:bg-[#181b20]">
+            ${renderNewsThumb(n, "mt-0.5 h-9 w-12")}
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-baseline justify-between gap-2">
+                <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="truncate text-[12px] font-bold leading-tight text-white hover:text-[#eaff00]">${n.title}</a>
+                <span class="shrink-0 text-[10px] text-[#9ca3af]">${n.date}</span>
               </div>
-            `).join("")
-          : `<div class="px-4 py-3 text-xs text-[#9ca3af]">${emptyMsg}</div>`;
+              <p class="line-clamp-2 text-[11px] leading-snug text-[#b0b5be]">${n.summary}</p>
+              <a href="${n.url}" target="_blank" rel="noopener noreferrer" class="inline-block text-[10px] font-bold text-[#eaff00] underline decoration-[#66ff00]/80 underline-offset-2 hover:text-white">Detay için tıkla →</a>
+            </div>
+          </div>
+        `).join("");
+        return items.length;
       };
 
-      renderCompactRows("seoGeoRows", "Google SEO & GEO", "Eşleşen SEO/GEO haberi yok.");
-      renderCompactRows("gundemRows", "Türkiye Gündemi", "Eşleşen gündem haberi yok.");
-      renderCompactRows("sportRows", "Spor", "Eşleşen genel spor haberi yok.");
-      renderCompactRows("techAiRows", "Teknoloji & AI", "Eşleşen teknoloji/AI haberi yok.");
-      renderCompactRows("socialMediaRows", "Sosyal Medya", "Eşleşen sosyal medya haberi yok.");
-      renderCompactRows("digitalMediaRows", "Dijital Medya", "Eşleşen dijital medya / web kuralı haberi yok.");
+      const gundemCount = renderCompactRows("gundemRows", "gundemPanel", "Türkiye Gündemi");
+      const seoGeoCount = renderCompactRows("seoGeoRows", "seoGeoPanel", "Google SEO & GEO");
+      const topWrap = document.getElementById("spotTopWrap");
+      if (topWrap) {
+        topWrap.classList.toggle("hidden", gundemCount === 0 && seoGeoCount === 0);
+        topWrap.classList.toggle("md:grid-cols-2", gundemCount > 0 && seoGeoCount > 0);
+        topWrap.classList.toggle("md:grid-cols-1", (gundemCount > 0) !== (seoGeoCount > 0));
+      }
+
+      const techAiCount = renderCompactRows("techAiRows", "techAiPanel", "Teknoloji & AI");
+      const socialCount = renderCompactRows("socialMediaRows", "socialMediaPanel", "Sosyal Medya");
+      const midWrap = document.getElementById("spotMidWrap");
+      if (midWrap) {
+        midWrap.classList.toggle("hidden", techAiCount === 0 && socialCount === 0);
+        midWrap.classList.toggle("lg:grid-cols-2", techAiCount > 0 && socialCount > 0);
+        midWrap.classList.toggle("lg:grid-cols-1", (techAiCount > 0) !== (socialCount > 0));
+      }
+
+      renderCompactRows("digitalMediaRows", "spotDigitalMediaWrap", "Dijital Medya");
+      renderCompactRows("sportRows", "spotSportWrap", "Spor");
     }
 
 
@@ -1267,36 +1589,43 @@
           state.outletStore = b.getAttribute("data-outlet-store");
           renderOutlet();
       renderRamAlerts();
+      renderMegaDropBanner();
         });
       });
 
-      const list = freshOutlet.filter((item) => matchOutletStore(item.store, state.outletStore));
+      const list = freshOutlet.filter((item) => matchOutletStore(item.store, state.outletStore)).sort(compareDealsPriority);
       if (!list.length) {
         grid.innerHTML = `<div class="panel-card col-span-full p-8 text-center text-sm text-[#b0b5be]">Bu mağazada henüz yeni Outlet ürünü bulunamadı. Bir sonraki otomatik taramada stokta olan doğrudan ürünler burada listelenecek.</div>`;
         return;
       }
       grid.innerHTML = list.map((d) => {
         const isFav = state.favs.has(d.id);
+        const soldOut = isOutOfStock(d);
         return `
-          <article class="panel-card flex flex-col justify-between p-4">
+          <article class="panel-card relative flex flex-col justify-between overflow-hidden p-4 ${soldOut ? "opacity-75 border-dashed border-white/30" : ""}">
+            ${soldOut ? `<div class="sold-out-overlay"><div class="sold-out-ribbon">STOK BİTTİ</div></div>` : ""}
             <div>
               ${renderDealMedia(d)}
               <div class="mb-2 flex items-center justify-between gap-2">
-                <span class="badge-new rounded-md px-2 py-0.5 text-[10px]">${d.isNew ? "YENİ OUTLET" : "OUTLET"}</span>
+                ${soldOut ? `<span class="rounded-md border border-white/50 bg-[#0d0e11] px-2 py-0.5 text-[10px] font-black tracking-wider text-white">BİTTİ</span>` : `<span class="badge-new rounded-md px-2 py-0.5 text-[10px]">${d.isNew ? "YENİ OUTLET" : "OUTLET"}</span>`}
                 <button type="button" data-fav-id="${d.id}" aria-label="Favoriye ekle" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-xs font-bold transition ${isFav ? "text-[#eaff00] border-[#eaff00]" : "text-[#9ca3af] hover:text-white"}">
                   ${isFav ? "★ Favoride" : "☆ Favori"}
                 </button>
               </div>
               <h3 class="text-sm font-bold leading-snug text-white">${d.title}</h3>
               <p class="mt-1 text-xs font-bold text-[#66ff00]">Mağaza: ${d.store || "Outlet"}</p>
+              ${soldOut ? `
+              <div class="mt-3">
+                <div class="sold-out-stamp">STOK BİTTİ</div>
+              </div>` : `
               <div class="mt-3 flex items-baseline gap-2">
                 <span class="text-xl font-black text-[#eaff00]">${formatTL(d.price)}</span>
                 ${d.refPrice ? `<span class="text-xs text-[#8e94a0] line-through">${formatTL(d.refPrice)}</span>` : ""}
-              </div>
+              </div>`}
               ${d.note ? `<p class="mt-2 text-xs leading-relaxed text-[#cfd4dc]">${d.note}</p>` : ""}
             </div>
             <div class="mt-4 flex flex-wrap gap-2">
-              <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="btn-neon flex-1 rounded-lg px-3 py-2 text-center text-xs">Ürüne Git</a>
+              <a href="${d.url}" target="_blank" rel="noopener noreferrer" class="${soldOut ? "rounded-lg border border-white/30 bg-[#1c1f25] px-3 py-2 text-center text-xs font-bold text-[#cfd4dc] hover:border-white" : "btn-neon rounded-lg px-3 py-2 text-center text-xs"} flex-1">${soldOut ? "Stok Bitti · Kontrol Et" : "Ürüne Git"}</a>
               <button type="button" data-share-id="${d.id}" class="rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-2 text-xs font-semibold text-[#66ff00] transition hover:border-[#66ff00]">↗ Paylaş</button>
             </div>
           </article>
@@ -1364,6 +1693,38 @@
         `;
       }).join("");
       bindDealCardEvents(grid);
+    }
+
+
+    let megaDropDismissed = false;
+    const megaCloseBtn = document.getElementById("megaDropClose");
+    if (megaCloseBtn) {
+      megaCloseBtn.addEventListener("click", () => {
+        megaDropDismissed = true;
+        const b = document.getElementById("megaDropBanner");
+        if (b) b.classList.add("hidden");
+      });
+    }
+
+    function renderMegaDropBanner() {
+      const banner = document.getElementById("megaDropBanner");
+      const textEl = document.getElementById("megaDropText");
+      const linkEl = document.getElementById("megaDropLink");
+      if (!banner || !textEl || !linkEl) return;
+      if (megaDropDismissed) {
+        banner.classList.add("hidden");
+        return;
+      }
+      const candidates = DEALS.concat(OUTLET).filter((d) => !d.archived && getItemAgeHours(d) < 24 && Number(d.discountPct || 0) >= 30);
+      candidates.sort((a, b) => Number(b.discountPct || 0) - Number(a.discountPct || 0));
+      const top = candidates[0];
+      if (!top) {
+        banner.classList.add("hidden");
+        return;
+      }
+      textEl.textContent = `%${Number(top.discountPct).toFixed(1)} AŞIRI DÜŞÜŞ: ${top.title} — ${formatTL(top.price)} (${top.store || "Mağaza"})`;
+      linkEl.href = top.url || "#";
+      banner.classList.remove("hidden");
     }
 
     function renderAll() {
@@ -1458,8 +1819,7 @@
       if (Array.isArray(obj.outlet)) { OUTLET.length = 0; OUTLET.push(...obj.outlet); }
       if (Array.isArray(obj.ramAlerts)) { RAM_ALERTS.length = 0; RAM_ALERTS.push(...obj.ramAlerts); }
       if (obj.updatedAt) {
-        const sub = document.querySelector("header p");
-        if (sub) sub.textContent = obj.updatedAt + " · Yenileme: 11:00 / 16:00 / 20:00 civarı";
+        
       }
       try {
         localStorage.setItem("radar_data_v1", JSON.stringify({
@@ -1500,8 +1860,7 @@
       DEALS.length = 0; DEALS.push(...DEFAULT_DEALS);
       NEWS.length = 0; NEWS.push(...DEFAULT_NEWS);
       try { localStorage.removeItem("radar_data_v1"); } catch (e) {}
-      const sub = document.querySelector("header p");
-      if (sub) sub.textContent = "1 Ocak 2027 Cuma · Yenileme: 11:00 / 16:00 / 20:00 civarı";
+      
       renderAll();
       closeImport();
       showToast("Varsayılan veriye dönüldü");
@@ -1519,8 +1878,7 @@
         if (Array.isArray(obj.outlet)) { OUTLET.length = 0; OUTLET.push(...obj.outlet.filter((d) => getItemAgeHours(d) < 48 || state.favs.has(d.id))); }
         if (Array.isArray(obj.ramAlerts)) { RAM_ALERTS.length = 0; RAM_ALERTS.push(...obj.ramAlerts.filter((d) => getItemAgeHours(d) < 48 || state.favs.has(d.id))); }
         if (obj.updatedAt) {
-          const sub = document.querySelector("header p");
-          if (sub) sub.textContent = obj.updatedAt + " · Otomatik yenileme: 11:00 / 16:00 / 20:00";
+          
         }
         renderAll();
       })
@@ -1539,8 +1897,55 @@
       });
     }
 
+
+    const setPrivacyLocked = (locked) => {
+      document.body.classList.toggle("privacy-locked", locked);
+    };
+    const btnLock = document.getElementById("btnPrivacyLock");
+    const btnUnlock = document.getElementById("btnPrivacyUnlock");
+    if (btnLock) btnLock.addEventListener("click", () => setPrivacyLocked(true));
+    if (btnUnlock) btnUnlock.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setPrivacyLocked(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target && e.target.closest && e.target.closest("#btnPrivacyUnlock")) {
+        setPrivacyLocked(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.body.classList.contains("privacy-locked")) {
+        setPrivacyLocked(false);
+      }
+    });
+
+
+    const clockMonths = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+    const clockDays = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const clockMonthsFull = ["OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"];
+    const clockDaysFull = ["PAZAR","PAZARTESİ","SALI","ÇARŞAMBA","PERŞEMBE","CUMA","CUMARTESİ"];
+    function updateHeaderClock() {
+      const now = new Date();
+      const hm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      const shortDate = `${now.getDate()} ${clockMonths[now.getMonth()]} ${clockDays[now.getDay()]}`;
+      const fullDate = `${now.getDate()} ${clockMonthsFull[now.getMonth()]} ${now.getFullYear()} · ${clockDaysFull[now.getDay()]}`;
+      const tEl = document.getElementById("headerClockTime");
+      const dEl = document.getElementById("headerClockDate");
+      if (tEl) tEl.textContent = hm;
+      if (dEl) dEl.textContent = shortDate;
+      const ctEl = document.getElementById("privacyCenterClockTime");
+      const cdEl = document.getElementById("privacyCenterClockDate");
+      if (ctEl) ctEl.textContent = hm;
+      if (cdEl) cdEl.textContent = fullDate;
+    }
+    updateHeaderClock();
+    setInterval(updateHeaderClock, 10000);
+
     switchTab("news");
     renderAll();
   </script>
+
+
 </body>
 </html>

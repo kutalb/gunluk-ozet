@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyPersonelWeb — Lava Ekran Koruyucu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d0e11;
+      font-family: "Oxanium", system-ui, sans-serif;
+      cursor: none;
+      user-select: none;
+    }
+    body.show-cursor { cursor: default; }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: #0d0e11;
+    }
+    .lava-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(58px);
+      opacity: 0.9;
+      will-change: transform;
+    }
+    .lava-1 {
+      width: 56vw; height: 56vw; max-width: 720px; max-height: 720px;
+      background: #66ff00;
+      top: -12%; left: -10%;
+      animation: lavaFloat1 13s ease-in-out infinite alternate;
+    }
+    .lava-2 {
+      width: 50vw; height: 50vw; max-width: 640px; max-height: 640px;
+      background: #3ee600;
+      bottom: -14%; right: -10%;
+      opacity: 0.88;
+      animation: lavaFloat2 16s ease-in-out infinite alternate;
+    }
+    .lava-3 {
+      width: 44vw; height: 44vw; max-width: 560px; max-height: 560px;
+      background: #24c400;
+      top: 24%; left: 28%;
+      opacity: 0.82;
+      animation: lavaFloat3 18s ease-in-out infinite alternate;
+    }
+    .lava-4 {
+      width: 38vw; height: 38vw; max-width: 480px; max-height: 480px;
+      background: #66ff00;
+      bottom: 8%; left: 4%;
+      opacity: 0.78;
+      animation: lavaFloat2 21s ease-in-out infinite alternate-reverse;
+    }
+    .lava-5 {
+      width: 32vw; height: 32vw; max-width: 400px; max-height: 400px;
+      background: #c8ff00;
+      top: 6%; right: 10%;
+      opacity: 0.42;
+      animation: lavaFloat1 19s ease-in-out infinite alternate-reverse;
+    }
+    .lava-6 {
+      width: 34vw; height: 34vw; max-width: 430px; max-height: 430px;
+      background: #48f500;
+      bottom: 28%; right: 20%;
+      opacity: 0.78;
+      animation: lavaFloat3 15s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes lavaFloat1 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(26vw, 22vh) scale(1.18); }
+      100% { transform: translate(12vw, 44vh) scale(0.92); }
+    }
+    @keyframes lavaFloat2 {
+      0% { transform: translate(0, 0) scale(1.05); }
+      50% { transform: translate(-24vw, -18vh) scale(0.88); }
+      100% { transform: translate(-10vw, -36vh) scale(1.2); }
+    }
+    @keyframes lavaFloat3 {
+      0% { transform: translate(-12vw, 10vh) scale(0.9); }
+      50% { transform: translate(14vw, -16vh) scale(1.25); }
+      100% { transform: translate(-6vw, -22vh) scale(1); }
+    }
+
+    .glass {
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      background: rgba(13, 14, 17, 0.2);
+      pointer-events: none;
+    }
+    .clock-wrap {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: none;
+    }
+    .clock-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 30px 48px;
+      border-radius: 34px;
+      background: rgba(13, 14, 17, 0.52);
+      border: 1px solid rgba(102, 255, 0, 0.45);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 0 60px rgba(102, 255, 0, 0.16), inset 0 0 24px rgba(102, 255, 0, 0.06);
+      font-variant-numeric: tabular-nums;
+    }
+    .clock-time-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: clamp(3.4rem, 12vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: #66ff00;
+      text-shadow: 0 0 30px rgba(102, 255, 0, 0.45);
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #66ff00;
+      box-shadow: 0 0 18px #66ff00;
+      flex-shrink: 0;
+    }
+    .clock-date {
+      font-size: clamp(0.95rem, 2.2vw, 1.3rem);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #cfd4dc;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="lava-blob lava-1"></div>
+    <div class="lava-blob lava-2"></div>
+    <div class="lava-blob lava-3"></div>
+    <div class="lava-blob lava-4"></div>
+    <div class="lava-blob lava-5"></div>
+    <div class="lava-blob lava-6"></div>
+  </div>
+  <div class="glass"></div>
+  <div class="clock-wrap">
+    <div class="clock-card" aria-label="Güncel saat">
+      <div class="clock-time-row">
+        <span class="dot"></span>
+        <span id="time">--:--</span>
+      </div>
+      <div id="date" class="clock-date"></div>
+    </div>
+  </div>
+
+  <script>
+    const monthsFull = ["OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"];
+    const daysFull = ["PAZAR","PAZARTESİ","SALI","ÇARŞAMBA","PERŞEMBE","CUMA","CUMARTESİ"];
+    const pad2 = (n) => String(n).padStart(2, "0");
+    function tick() {
+      const now = new Date();
+      document.getElementById("time").textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      document.getElementById("date").textContent = `${now.getDate()} ${monthsFull[now.getMonth()]} ${now.getFullYear()} · ${daysFull[now.getDay()]}`;
+    }
+    tick();
+    setInterval(tick, 10000);
+
+    let cursorTimer;
+    document.addEventListener("mousemove", () => {
+      document.body.classList.add("show-cursor");
+      clearTimeout(cursorTimer);
+      cursorTimer = setTimeout(() => document.body.classList.remove("show-cursor"), 2000);
+    });
+  </script>
+</body>
+</html>
