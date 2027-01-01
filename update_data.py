@@ -185,9 +185,10 @@ def prepare_deals(new_items, prev_items):
         if not dt or dt < cutoff_48h:
             continue
         seen.add(key)
+        item["inStock"] = False
+        item["stockStatus"] = "bitti"
+        item["isNew"] = False
         item["archived"] = dt < cutoff_24h
-        if item["archived"]:
-            item["isNew"] = False
         if item.get("category") not in ALLOWED_DEAL_CATS:
             item["category"] = "Aksiyon & Teknoloji"
         if not isinstance(item.get("imageUrl"), str):
@@ -236,6 +237,7 @@ def prepare_news(new_items, prev_items):
             item["imageUrl"] = ""
         merged.append(item)
 
+    merged.sort(key=lambda x: -(parse_iso(x.get("addedAt")).timestamp() if parse_iso(x.get("addedAt")) else 0))
     return merged
 
 
