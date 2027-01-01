@@ -1,0 +1,49 @@
+{
+  "updatedAt": "1 Ocak 2027 Cuma",
+  "deals": [
+    {
+      "id": "wraith-prism",
+      "title": "AMD Wraith Prism RGB İşlemci Soğutucu (AM5/AM4)",
+      "category": "PC & Gaming",
+      "store": "GameGaraj Yıl Sonu",
+      "price": 698.85,
+      "refPrice": 1215.82,
+      "discountPct": 42.5,
+      "isNew": true,
+      "note": "3 Ocak'a kadar kampanyada; Akakçe'deki en düşük piyasa fiyatının (1.215,82 TL) ~%42,5 altında.",
+      "url": "https://www.gamegaraj.com/kampanyalar/yil-sonu-firsatlari/?campaignCategoryId=76",
+      "checkUrl": "https://www.akakce.com/islemci-sogutucu/en-ucuz-amd-wraith-prism-rgb-712-000075-am4-fiyati,1375772097.html"
+    },
+    {
+      "id": "shelly-plug",
+      "title": "Shelly Plug M Gen 3 Enerji Ölçümlü Matter 2'li Akıllı Priz",
+      "category": "Akıllı Ev & LED",
+      "store": "Akakçe En Ucuz",
+      "price": 1269.0,
+      "refPrice": 1694.0,
+      "discountPct": 25.1,
+      "isNew": true,
+      "note": "Son 6 ayda %25,09, son 1 haftada %9,29 düşüşle 1.694 TL bandından geriledi.",
+      "url": "https://www.akakce.com/akilli-priz/en-ucuz-shelly-plug-m-gen-3-2-li-fiyati,1658935332.html",
+      "checkUrl": "https://www.akakce.com/akilli-priz/en-ucuz-shelly-plug-m-gen-3-2-li-fiyati,1658935332.html"
+    }
+  ],
+  "news": [
+    {
+      "id": "bjk-2026",
+      "category": "Beşiktaş JK",
+      "date": "31 Aralık 2026",
+      "title": "Beşiktaş'ın 2026 bilançosu ve 2027 Avrupa hedefi",
+      "summary": "51 resmi maçta 32G / 8B / 11M (106 gol / 53 yenen). 28 futbolcuyla yollar ayrıldı.",
+      "url": "https://www.haberturk.com/spor/besiktas-2027-ye-umutlu-giriyor-3939162"
+    },
+    {
+      "id": "seo-gsc",
+      "category": "Google SEO & GEO",
+      "date": "Aralık 2026",
+      "title": "Search Console Generative AI raporları & GA4 bağlantısı",
+      "summary": "AI Overviews / AI Mode için tıklama ve CTR metrikleri eklendi; GA4 entegrasyonu devrede.",
+      "url": "https://roirevolution.com/blog/december-2026-seo-geo-news-recap/"
+    }
+  ]
+}
