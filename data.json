@@ -1,5 +1,5 @@
 {
-  "updatedAt": "02.01.2027 · 12:27",
+  "updatedAt": "02.01.2027 · 14:21",
   "deals": [
     {
       "id": "ttec-recharger-pro-m",
@@ -86,7 +86,18 @@
   "ramAlerts": [],
   "news": [
     {
-      "id": "rss-9911011566",
+      "id": "rss-6032130181",
+      "category": "Teknoloji & AI",
+      "title": "River-1-Base yayınlandı, 2,66 trilyon parametreli açık model",
+      "summary": "Pasquale Pillitteri kaynağından güncel haber.",
+      "source": "Pasquale Pillitteri",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOR3R3WHgyWDhfT2xkNDhfNHBmVjBGV3BvYXdyRjIzVDVNMFhydU5xNUJwMTlIUGVONVlwZXVWWHlXc3FaUXcxYXRCUERtOXRhZjF3RlJxNk95Nklrc0lDX0piM3NDc3RmRk5zaVZYWnF1RkJoSjEzV1BwekxDSjNyRkNDa01wNlJBTlJsVGllSk53VzQx?oc=5",
+      "imageUrl": "",
+      "addedAt": "2027-01-02T08:30:45Z",
+      "isNew": true
+    },
+    {
+      "id": "rss-8947095247",
       "category": "Teknoloji & AI",
       "title": "OpenAI altı cismin bir saniyede sonsuza kaçabileceğini açıkladı",
       "summary": "Pasquale Pillitteri kaynağından güncel haber.",
@@ -97,7 +108,7 @@
       "isNew": true
     },
     {
-      "id": "rss-7912774664",
+      "id": "rss-3506658690",
       "category": "Beşiktaş JK",
       "title": "İddia: AFC Ajax, Ernest Poku'yu kiralamak istiyor; Beşiktaş JK yeni transfer için yer açabilir",
       "summary": "(iddia) 懂球帝 kaynağından güncel haber.",
@@ -108,7 +119,7 @@
       "isNew": true
     },
     {
-      "id": "rss-8598755925",
+      "id": "rss-1237345310",
       "category": "Türkiye Gündemi",
       "title": "İthal ürünlerde denetim kapsamı genişletildi: Resmi Gazete’de yayımlandı",
       "summary": "Adliye Haber kaynağından güncel haber.",
@@ -119,7 +130,7 @@
       "isNew": true
     },
     {
-      "id": "rss-8685481789",
+      "id": "rss-1270656483",
       "category": "Türkiye Gündemi",
       "title": "2027 Yılı Merkezi Yönetim Bütçe Kanunu Resmi Gazete'de",
       "summary": "Bloomberght kaynağından güncel haber.",
@@ -130,7 +141,7 @@
       "isNew": true
     },
     {
-      "id": "rss-3390523701",
+      "id": "rss-6014604973",
       "category": "Beşiktaş JK",
       "title": "Romano: Vlahović ile Man Utd arasında somut gelişme yok, kalması bekleniyor",
       "summary": "懂球帝 kaynağından güncel haber.",
@@ -141,18 +152,29 @@
       "isNew": true
     },
     {
-      "id": "rss-955543104",
+      "id": "rss-9063791503",
       "category": "Türkiye Gündemi",
       "title": "2 Ocak 2027 Resmî Gazete kararları yayımlandı! İşte detaylar",
       "summary": "Aydın Ses Gazetesi kaynağından güncel haber.",
       "source": "Aydın Ses Gazetesi",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSWhxNnF2YXlWMzFRMTZSY3dWTVczZURabmdDVUllejJmNXhZb0dTVGxuZ2RDRzMtV1BPRy01MnVSamdsSlpleVpQQTRxaGtqMmZDMWFTVkkyNnFxLUJCZ1owSU5kdFRqRzBESkxqb09ZOWlZU2huN1lEellMbnNUMV9aN0pjYjk2dVJaUkRSOA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMlFGV2NPOHpQYXdfTzJnZ2FMZFlKRDgwaXF6dWhXWXhkb0FLbjlUTjM2V2xuYWswQkpUY2huV3ZnZnkwN3I4QURoNTU0bVowb3k3c1lBY0pvam02WHFiYkdYeWJFWV9iVE5tV1pBQWVqajZVOFhaTHV1NXpHMzdtckRScThPczZNQW50bGhPbzNrUzM5?oc=5",
       "imageUrl": "",
       "addedAt": "2027-01-02T04:55:00Z",
-      "isNew": true
+      "isNew": false
     },
     {
-      "id": "rss-9228273858",
+      "id": "rss-3685023009",
+      "category": "Spor",
+      "title": "Giresun Sporunda 1 Ay Böyle Geçti",
+      "summary": "Yeşilgiresun Gazetesi kaynağından güncel haber.",
+      "source": "Yeşilgiresun Gazetesi",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbkNrRnp0NzF5bi1adWdTM1Z6bzZ0Ti1xejBjdVNXbHZKN08tN1ZRdnROdE1PaS1MUDU4bGhjY1BsRl9WZlFQWmlaM0gwN2RvQ2c2VzExU3NDUzRyR204a1Fjd25kcHR3WGZIb2w3SWxLMy10R2Zsa1NMQWJnQ1Q4eVhPSXlGRUHSAYwBQVVfeXFMT2phejJqVkU2ZUdZSzRLallWcjhoS0NJYldlYUlQd24yMlplQjVsTno1UHJ4X05ia0FrZld2MUxwSWR3aXNaeWtLTFlnV01kd1BKTjhKN2dlMW8wNDZZSXdHMVhWWFh0a1Z3dFRadTRrYmdDODRHcnI5bTBLUEtiY2pzT21HTk1aNk1XR3Y?oc=5",
+      "imageUrl": "",
+      "addedAt": "2027-01-02T04:30:00Z",
+      "isNew": false
+    },
+    {
+      "id": "rss-8042332262",
       "category": "Spor",
       "title": "Sporda 2026 böyle geçti",
       "summary": "Diyarbakır Söz kaynağından güncel haber.",
@@ -160,10 +182,21 @@
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBfOFJSNU1hM3hVckl1MHZka25YQWRtOTZlXzBLTldaTi0tekhtRlZOQU05ZGN4SXMxdXNybWtTdGJEWWFPVGt5ZFpyMklXVFlmczNRYmExT2FzTW1rdVYxdWNxOUFWaFpnRENKc2tqSlg5RW_SAXNBVV95cUxQXzhSUjVNYTN4VXJJdTB2ZGtuWEFkbTk2ZV8wS05XWk4tLXpIbUZWTkFNOWRjeElzMXVzcm1rU3RiRFlhT1RreWRacjJJV1RZZnMzUWJhMU9hc01ta3VWMXVjcTlBVmhaZ0RDSnNrakpYOUVv?oc=5",
       "imageUrl": "",
       "addedAt": "2027-01-02T04:16:06Z",
-      "isNew": true
+      "isNew": false
     },
     {
-      "id": "rss-5177034580",
+      "id": "rss-4659637225",
+      "category": "Beşiktaş JK",
+      "title": "Geceye damga vuran transfer gelişmesi: Beşiktaş'ın ardından Fenerbahçe de devreye girdi",
+      "summary": "(iddia) Gündem Beşiktaş kaynağından güncel haber.",
+      "source": "Gündem Beşiktaş",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQa2p6bFZteFgzeUp0X0FFT1IwOEVqdDNWY0I5SU9rZWl6TnF1bGZvMWdzVWtLMnRIaU55ZTlPSHk0QzdINW9PbWxTaC1ZQk53djI5M2JIZW5PM1pUNzV0V1duQkdNNU9vaHhrWmFCZjVEeDZZOFA1SGlMUlBnU3RSVmxRZlF1dnpLZ2NSeVV4NFcxalhlZ0Vhd3d0WlB4TUlIZTBYcDMzTXZXWDB1VThkbHpMbjgwN1BDVWc?oc=5",
+      "imageUrl": "",
+      "addedAt": "2027-01-02T01:31:36Z",
+      "isNew": false
+    },
+    {
+      "id": "rss-9291739712",
       "category": "Beşiktaş JK",
       "title": "Ara Transfer Dönemi Başladı: Beşiktaş'ın Transfer İçin 5 Şubat'a Kadar Vakti Var",
       "summary": "(iddia) Gündem Beşiktaş kaynağından güncel haber.",
@@ -174,7 +207,7 @@
       "isNew": false
     },
     {
-      "id": "rss-8955608048",
+      "id": "rss-7980940397",
       "category": "Spor",
       "title": "Fenerbahçe 2026'da 56 maçta 31 galibiyet aldı, Aziz Yıldırım 17 bin 245 oyla başkan seçildi",
       "summary": "懂球帝 kaynağından güncel haber.",
@@ -185,7 +218,7 @@
       "isNew": false
     },
     {
-      "id": "rss-927221322",
+      "id": "rss-2737609754",
       "category": "Türkiye Gündemi",
       "title": "Resmi Gazete'de bugün (02.01.2027)",
       "summary": "Bloomberght kaynağından güncel haber.",
@@ -196,58 +229,14 @@
       "isNew": false
     },
     {
-      "id": "rss-602750159",
-      "category": "Spor",
-      "title": "Fenerbahçe, Panathinaikos'u 76-72 mağlup ederek EuroLeague'de üst üste yedinci galibiyetini kazandı",
-      "summary": "懂球帝 kaynağından güncel haber.",
-      "source": "懂球帝",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE0xV2dhc3liMTBweUxZMFpTLURrRW5yY0tQWGNUMTUtVGlIYjBid0QtWGM2RmpKTzBsX3VPQ3RGaDlMTEh1MjdHaDF0WUFrREE?oc=5",
-      "imageUrl": "",
-      "addedAt": "2027-01-01T18:59:34Z",
-      "isNew": false
-    },
-    {
-      "id": "rss-6705312664",
-      "category": "Google SEO & GEO",
+      "id": "rss-5256876363",
+      "category": "Teknoloji & AI",
       "title": "Sıfırdan SEO, Google'da bulunmak için eksiksiz rehber",
       "summary": "Pasquale Pillitteri kaynağından güncel haber.",
       "source": "Pasquale Pillitteri",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZWhhZlNnb0JaNXloaGU0R2NmMkcteFlmLXMwRm84cnFpWk42UzZsWTRSOTZLbXdYeFpzNmhHdmRDcmozUjBVajdGQWdzb0R4VjAyN0RIdllPQUkwTzdwenplMFN0TDJRVkJoanFNZkpobDJwRW5fckV3dXZrX2xrMHB0aTlBV0FDeDlGNFZ4Q2o0S0VTb3QyZ1ZnbGM?oc=5",
       "imageUrl": "",
       "addedAt": "2027-01-01T17:08:32Z",
-      "isNew": false
-    },
-    {
-      "id": "rss-7041693166",
-      "category": "Teknoloji & AI",
-      "title": "Yapay zekâ ajanları loglarda ve Google Analytics'te nasıl tanınır",
-      "summary": "Pasquale Pillitteri kaynağından güncel haber.",
-      "source": "Pasquale Pillitteri",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVC1UTGlGckp4ZjhFT0R2UTlOWDZMek5ja21tV0Z4bzFkZFVUVGFQdFdiNHZpMGtBQkU4LWJBdlRGMlN2M0pMd2RBVDIyaDJ5TkgzVjN1UVRWZm5uekRSdHJ5NUNkaW1kVmZxdnJDc1JfUEdXd0xDX0hyNE9aQVZaLXh3UjdLVmQzQ21DY3JQUQ?oc=5",
-      "imageUrl": "",
-      "addedAt": "2027-01-01T11:06:35Z",
-      "isNew": false
-    },
-    {
-      "id": "rss-5487526782",
-      "category": "Teknoloji & AI",
-      "title": "Gemini 3.8 Flash API fiyatları 1 Ocak 2027'de iki katına çıktı",
-      "summary": "Pasquale Pillitteri kaynağından güncel haber.",
-      "source": "Pasquale Pillitteri",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQSURhRFBIR0kzbUhQV3NvN3o1SVlHYm16VGtSV2JVQzZUT0pOV0ZiRFBRTVNxXzVHUVY4aE5VdGdfeThFcXpIYnVXNThPYVFBRDVCb0VWWnFOcXNqSVJYMW41NnFFbTBwbU5pQmdtUUJnRVZuMHE1Z25WUHJKSUlIbEN0Sm1DTThrX3FzNXVrSFc?oc=5",
-      "imageUrl": "",
-      "addedAt": "2027-01-01T10:53:38Z",
-      "isNew": false
-    },
-    {
-      "id": "rss-5857321642",
-      "category": "Beşiktaş JK",
-      "title": "Beşiktaş'ta transfer hareketliliği! 6 kulüp Olaitan'ın peşinde",
-      "summary": "(iddia) Gündem Beşiktaş kaynağından güncel haber.",
-      "source": "Gündem Beşiktaş",
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaWVfMWJ1N1FkRHc4RlhBNFZ2M18tVU9sbFZka0hLVG9mRG44U0hfMEswTWYtZ0RnQjFhOEdReDJlQVNXRDNlQjJsbDE4X0ZJeHRPWFhDTjBmdXp6RGIwMnNzT3lIWGdLQ1Q5YWxDZ1FLaktCZUhES2VDNVVzQmg4bWw3UEE5V3A2XzRlX1BCYmZ4bkFDQ1RuRg?oc=5",
-      "imageUrl": "",
-      "addedAt": "2027-01-01T09:58:30Z",
       "isNew": false
     }
   ]
