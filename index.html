@@ -121,6 +121,81 @@
       user-select: none;
       transition: filter 0.25s ease;
     }
+    :root {
+      --lava-1: #66ff00;
+      --lava-2: #3ee600;
+      --lava-3: #24c400;
+      --lava-4: #66ff00;
+      --lava-5: #c8ff00;
+      --lava-6: #48f500;
+      --lava-accent: #c2ff00;
+      --lava-accent-rgb: 194, 255, 0;
+      --lava-glass-blur: 32px;
+      --lava-blob-blur: 58px;
+      --lava-speed-mult: 1;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .lava-color-ctrl {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 110;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lava-color-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9999px;
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.42);
+      background: rgba(13, 14, 17, 0.52);
+      color: var(--lava-accent);
+      font-family: "Oxanium", system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lava-color-btn:hover {
+      border-color: var(--lava-accent);
+      background: rgba(13, 14, 17, 0.85);
+    }
+    .lava-color-dot-preview {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: var(--lava-1);
+      box-shadow: 0 0 8px var(--lava-1);
+      flex-shrink: 0;
+    }
+    .lava-color-palette {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 9999px;
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.35);
+      background: rgba(13, 14, 17, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .lava-color-palette.open { display: inline-flex; }
+    .lava-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .lava-swatch:hover { transform: scale(1.18); }
+    .lava-swatch.active { border-color: #ffffff; transform: scale(1.14); }
     #privacyOverlay {
       display: none;
       overflow: hidden;
@@ -134,50 +209,56 @@
     .lava-blob {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(58px);
+      filter: blur(var(--lava-blob-blur));
       opacity: 0.9;
       will-change: transform;
     }
     .lava-1 {
       width: 56vw; height: 56vw; max-width: 680px; max-height: 680px;
-      background: #66ff00;
+      background: var(--lava-1);
       top: -12%; left: -10%;
-      animation: lavaFloat1 13s ease-in-out infinite alternate;
+      transition: background 0.45s ease;
+      animation: lavaFloat1 calc(13s * var(--lava-speed-mult)) ease-in-out infinite alternate;
     }
     .lava-2 {
       width: 50vw; height: 50vw; max-width: 600px; max-height: 600px;
-      background: #3ee600;
+      background: var(--lava-2);
       bottom: -14%; right: -10%;
+      transition: background 0.45s ease;
       opacity: 0.88;
-      animation: lavaFloat2 16s ease-in-out infinite alternate;
+      animation: lavaFloat2 calc(16s * var(--lava-speed-mult)) ease-in-out infinite alternate;
     }
     .lava-3 {
       width: 44vw; height: 44vw; max-width: 520px; max-height: 520px;
-      background: #24c400;
+      background: var(--lava-3);
       top: 24%; left: 28%;
+      transition: background 0.45s ease;
       opacity: 0.82;
-      animation: lavaFloat3 18s ease-in-out infinite alternate;
+      animation: lavaFloat3 calc(18s * var(--lava-speed-mult)) ease-in-out infinite alternate;
     }
     .lava-4 {
       width: 38vw; height: 38vw; max-width: 450px; max-height: 450px;
-      background: #66ff00;
+      background: var(--lava-4);
       bottom: 8%; left: 4%;
+      transition: background 0.45s ease;
       opacity: 0.78;
-      animation: lavaFloat2 21s ease-in-out infinite alternate-reverse;
+      animation: lavaFloat2 calc(21s * var(--lava-speed-mult)) ease-in-out infinite alternate-reverse;
     }
     .lava-5 {
       width: 32vw; height: 32vw; max-width: 380px; max-height: 380px;
-      background: #c8ff00;
+      background: var(--lava-5);
       top: 6%; right: 10%;
+      transition: background 0.45s ease;
       opacity: 0.42;
-      animation: lavaFloat1 19s ease-in-out infinite alternate-reverse;
+      animation: lavaFloat1 calc(19s * var(--lava-speed-mult)) ease-in-out infinite alternate-reverse;
     }
     .lava-6 {
       width: 34vw; height: 34vw; max-width: 400px; max-height: 400px;
-      background: #48f500;
+      background: var(--lava-6);
       bottom: 28%; right: 20%;
+      transition: background 0.45s ease;
       opacity: 0.78;
-      animation: lavaFloat3 15s ease-in-out infinite alternate-reverse;
+      animation: lavaFloat3 calc(15s * var(--lava-speed-mult)) ease-in-out infinite alternate-reverse;
     }
     @keyframes lavaFloat1 {
       0% { transform: translate(0, 0) scale(1); }
@@ -242,10 +323,11 @@
       padding: 28px 44px;
       border-radius: 32px;
       background: rgba(13, 14, 17, 0.52);
-      border: 1px solid rgba(194, 255, 0, 0.45);
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.45);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 0 60px rgba(194, 255, 0, 0.16), inset 0 0 24px rgba(194, 255, 0, 0.06);
+      box-shadow: 0 0 60px rgba(var(--lava-accent-rgb), 0.16), inset 0 0 24px rgba(var(--lava-accent-rgb), 0.06);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
       font-family: "Oxanium", system-ui, sans-serif;
       font-variant-numeric: tabular-nums;
     }
@@ -257,15 +339,17 @@
       font-weight: 700;
       line-height: 1;
       letter-spacing: 0.06em;
-      color: #c2ff00;
-      text-shadow: 0 0 28px rgba(194, 255, 0, 0.45);
+      color: var(--lava-accent);
+      text-shadow: 0 0 28px rgba(var(--lava-accent-rgb), 0.45);
+      transition: color 0.35s ease, text-shadow 0.35s ease;
     }
     .privacy-center-dot {
       width: 14px;
       height: 14px;
       border-radius: 9999px;
-      background: #c2ff00;
-      box-shadow: 0 0 18px #c2ff00;
+      background: var(--lava-accent);
+      box-shadow: 0 0 18px var(--lava-accent);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
       flex-shrink: 0;
     }
     .privacy-center-date {
@@ -350,7 +434,7 @@
       border-color: #0d0e11 !important;
     }
     body.inverted-theme #privacyOverlay {
-      background: #66ff00 !important;
+      background: var(--lava-1) !important;
     }
     body.inverted-theme #privacyOverlay .lava-1 { background: #0d0e11 !important; }
     body.inverted-theme #privacyOverlay .lava-2 { background: #14161a !important; }
@@ -359,7 +443,7 @@
     body.inverted-theme #privacyOverlay .lava-5 { background: #1e222a !important; opacity: 0.65 !important; }
     body.inverted-theme #privacyOverlay .lava-6 { background: #0a0b0d !important; }
     body.inverted-theme .privacy-center-clock {
-      background: rgba(194, 255, 0, 0.62) !important;
+      background: rgba(var(--lava-accent-rgb), 0.62) !important;
       border-color: rgba(13, 14, 17, 0.55) !important;
       box-shadow: 0 0 60px rgba(13, 14, 17, 0.28) !important;
     }
@@ -374,10 +458,11 @@
     body.inverted-theme .privacy-center-date {
       color: #1c1f25 !important;
     }
-    body.inverted-theme #btnPrivacyUnlock {
-      background: rgba(13, 14, 17, 0.55) !important;
-      border-color: rgba(13, 14, 17, 0.7) !important;
-      color: #c2ff00 !important;
+    body.inverted-theme #btnPrivacyUnlock,
+    body.inverted-theme .lava-color-btn {
+      background: rgba(13, 14, 17, 0.58) !important;
+      border-color: rgba(13, 14, 17, 0.72) !important;
+      color: var(--lava-accent) !important;
     }
     .theme-toggle-bar {
       display: flex;
@@ -448,70 +533,119 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2.5 md:justify-end">
-          <div class="relative w-full sm:w-64 md:w-64">
+        <div class="flex flex-wrap items-center justify-between gap-2 md:flex-nowrap md:justify-end">
+          <div class="relative w-full sm:w-56 md:w-60">
             <input
               id="searchInput"
               type="text"
               placeholder="Ürün, marka veya haber ara..."
-              class="w-full rounded-xl border border-[#262a33] bg-[#14161a] px-4 py-2 pl-9 text-sm text-white placeholder-[#8e94a0] outline-none transition focus:border-[#eaff00]"
+              class="w-full rounded-xl border border-[#262a33] bg-[#14161a] px-4 py-1.5 pl-9 text-sm text-white placeholder-[#8e94a0] outline-none transition focus:border-[#eaff00]"
             />
-            <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#66ff00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-3 top-2 h-4 w-4 text-[#66ff00]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
             </svg>
           </div>
-          <div id="headerClock" class="header-clock-pill" aria-label="Güncel saat">
-            <span class="header-clock-dot"></span>
-            <span id="headerClockTime" class="header-clock-time">--:--</span>
-            <span id="headerClockDate" class="header-clock-date"></span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="lava.html" target="_blank" rel="noopener noreferrer" title="Lively Wallpaper / ekran koruyucu için lava.html sayfasını aç" class="inline-flex items-center gap-1 rounded-lg border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-xs font-bold text-[#c2ff00] transition hover:border-[#c2ff00]">
+              <svg class="h-3.5 w-3.5 shrink-0 text-[#c2ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.2-2.5 2.8-2.5 4 0s2.8 2.5 4 0"/></svg>
+              <span>Lava</span>
+            </a>
+            <button id="btnPrivacyLock" type="button" title="Kilit ekranını aç" class="inline-flex items-center gap-1 rounded-lg border border-[#262a33] bg-[#1c1f25] px-2 py-1 text-xs font-bold text-[#66ff00] transition hover:border-[#66ff00]">
+              <svg class="h-3.5 w-3.5 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <span>Kilitle</span>
+            </button>
+            <div id="headerClock" class="header-clock-pill" aria-label="Güncel saat">
+              <span class="header-clock-dot"></span>
+              <span id="headerClockTime" class="header-clock-time">--:--</span>
+              <span id="headerClockDate" class="header-clock-date"></span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Tabs -->
-      <nav class="mt-3 flex flex-wrap gap-2" aria-label="Ana sekmeler">
-        <button id="tabNews" type="button" class="tab-btn chip-active inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
-          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <!-- Tabs (Single Row) -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar" aria-label="Ana sekmeler">
+        <button id="tabNews" type="button" class="tab-btn chip-active inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs sm:text-sm transition">
+          <svg class="tab-icon h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           <span>Gündem &amp; Spor (<span id="countNews">0</span>)</span>
         </button>
-        <button id="tabDeals" type="button" class="tab-btn chip-idle inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
-          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <button id="tabDeals" type="button" class="tab-btn chip-idle inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs sm:text-sm transition">
+          <svg class="tab-icon h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
           <span>Fırsatlar (<span id="countDeals">0</span>)</span>
         </button>
-        <button id="tabSoldOut" type="button" class="tab-btn chip-idle inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
-          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+        <button id="tabSoldOut" type="button" class="tab-btn chip-idle inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs sm:text-sm transition">
+          <svg class="tab-icon h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
           <span>Bitti (<span id="countSoldOut">0</span>)</span>
         </button>
-        <button id="tabOutlet" type="button" class="tab-btn chip-idle inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
-          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>
+        <button id="tabOutlet" type="button" class="tab-btn chip-idle inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs sm:text-sm transition">
+          <svg class="tab-icon h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>
           <span>Outlet (<span id="countOutlet">0</span>)</span>
         </button>
-        <button id="tabRam" type="button" class="tab-btn chip-idle inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
-          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 17v2M12 17v2M17 17v2M7 11v2M12 11v2M17 11v2"/></svg>
+        <button id="tabRam" type="button" class="tab-btn chip-idle inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs sm:text-sm transition">
+          <svg class="tab-icon h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 17v2M12 17v2M17 17v2M7 11v2M12 11v2M17 11v2"/></svg>
           <span>RAM Takip (<span id="countRam">0</span>)</span>
         </button>
-        <button id="tabSchedule" type="button" class="tab-btn chip-idle inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-sm transition">
-          <svg class="tab-icon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <button id="tabSchedule" type="button" class="tab-btn chip-idle inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1 text-xs sm:text-sm transition">
+          <svg class="tab-icon h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Program &amp; Kaynaklar</span>
         </button>
-        <div class="ml-auto flex items-center gap-2">
-          <a href="lava.html" target="_blank" rel="noopener noreferrer" title="Lively Wallpaper / ekran koruyucu için lava.html sayfasını aç" class="inline-flex items-center gap-1 rounded-lg border border-[#262a33] bg-[#1c1f25] px-2.5 py-1.5 text-sm font-bold text-[#c2ff00] transition hover:border-[#c2ff00]">
-            <svg class="h-3.5 w-3.5 shrink-0 text-[#c2ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.2-2.5 2.8-2.5 4 0s2.8 2.5 4 0"/></svg>
-            <span>Lava</span>
-          </a>
-          <button id="btnPrivacyLock" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-[#262a33] bg-[#1c1f25] px-3 py-1.5 text-sm font-bold text-[#66ff00] transition hover:border-[#66ff00]">
-            <svg class="h-4 w-4 shrink-0 text-[#66ff00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            <span>Kilitle</span>
-          </button>
-          <button id="btnOpenImport" type="button" class="btn-neon rounded-lg px-3.5 py-1.5 text-sm">
-            + Veri Güncelle (JSON)
-          </button>
-        </div>
       </nav>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+  <main class="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+    <!-- İstanbul Motosiklet Hava Durumu Bandı (Open-Meteo, Ücretsiz) -->
+    <div id="motoWeatherBar" class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#eaff00] px-3.5 py-2 text-xs text-[#16171a] shadow-[0_0_12px_rgba(102,255,0,0.18)]" style="background: linear-gradient(135deg, #66ff00, #b8ff00);">
+      <div class="flex flex-wrap items-center gap-3 font-semibold text-[#16171a]">
+        <span class="inline-flex items-center gap-1.5 font-extrabold text-[#14161a]">
+          <svg class="h-4 w-4 shrink-0 text-[#14161a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+          İstanbul
+        </span>
+        <span id="mwTemp" class="font-extrabold text-[#14161a]">--°C</span>
+        <span class="opacity-40">•</span>
+        <span class="inline-flex items-center gap-1 font-bold text-[#14161a]">
+          <svg class="h-3.5 w-3.5 text-[#14161a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+          <span id="mwWind">-- km/s</span>
+        </span>
+        <span class="opacity-40">•</span>
+        <span class="inline-flex items-center gap-1 font-bold text-[#14161a]">
+          <svg class="h-3.5 w-3.5 text-[#14161a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <span id="mwRain">Yağış %--</span>
+        </span>
+      </div>
+      <span id="mwBadge" class="inline-flex items-center gap-1.5 rounded-full border border-[#14161a] bg-[#14161a] px-2.5 py-0.5 text-[11px] font-bold text-[#c2ff00]">Yükleniyor...</span>
+    </div>
+    <!-- Spotify Mini Kontrol Bandı (lava.html ile ortak PKCE oturumu) -->
+    <div id="idxSpotifyBar" class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#262a33] bg-[#14161a] px-3 py-1.5 text-xs">
+      <div class="flex min-w-0 flex-1 items-center gap-2.5">
+        <img id="idxSpCover" alt="" src="" class="hidden h-7 w-7 shrink-0 rounded-md border border-[#262a33] object-cover" />
+        <span id="idxSpDotIcon" class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#1c1f25] text-[#66ff00]">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.5-1.1a.75.75 0 0 1-.33-1.46c4.5-1 8.4-.6 11.58 1.3a.75.75 0 0 1 .25 1zm1.45-3.2a.94.94 0 0 1-1.3.31c-3.2-1.97-8.1-2.54-11.9-1.39a.94.94 0 1 1-.54-1.8c4.34-1.32 9.73-.68 13.43 1.6.44.27.58.84.31 1.28zm.13-3.32C14.34 7.6 7.99 7.38 4.3 8.5a1.12 1.12 0 1 1-.65-2.15c4.23-1.28 11.25-1.03 15.67 1.6a1.12 1.12 0 0 1-1.14 1.93z"/></svg>
+        </span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2">
+            <span id="idxSpTitle" class="truncate font-bold text-white">Spotify bağlı değil</span>
+            <span id="idxSpArtist" class="hidden truncate text-[11px] text-[#c2ff00] sm:inline"></span>
+          </div>
+          <div id="idxSpProgressWrap" class="mt-0.5 hidden h-[2px] w-full max-w-xs overflow-hidden rounded-full bg-[#262a33]">
+            <div id="idxSpProgressBar" class="h-full w-0 bg-[#66ff00] transition-all duration-300"></div>
+          </div>
+        </div>
+      </div>
+      <div id="idxSpControls" class="hidden shrink-0 items-center gap-1">
+        <button id="idxSpPrev" type="button" title="Önceki" class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#262a33] bg-[#1c1f25] text-[#c2ff00] transition hover:border-[#c2ff00]">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button id="idxSpPlay" type="button" title="Oynat / Duraklat" class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#66ff00] text-[#14161a] transition hover:brightness-110">
+          <svg id="idxSpPlayIcon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="idxSpNext" type="button" title="Sonraki" class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#262a33] bg-[#1c1f25] text-[#c2ff00] transition hover:border-[#c2ff00]">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-1.5 6L6 18V6z"/></svg>
+        </button>
+      </div>
+      <a id="idxSpConnectLink" href="lava.html" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-full border border-[#66ff00]/40 bg-[#1c1f25] px-2.5 py-1 text-[11px] font-bold text-[#66ff00] transition hover:border-[#66ff00]">Bağlan</a>
+      <button id="idxSpLogout" type="button" class="hidden shrink-0 rounded-full border border-[#262a33] px-2 py-0.5 text-[10px] font-bold text-[#8e94a0] transition hover:border-[#c2ff00] hover:text-white">Çıkış</button>
+    </div>
     <!-- Hero Summary Strip (Kompakt) -->
     <section class="panel-card glow-ring mb-4 overflow-hidden p-3">
       <div class="grid gap-2.5 sm:grid-cols-3">
@@ -843,7 +977,7 @@
     <div class="lava-blob lava-4"></div>
     <div class="lava-blob lava-5"></div>
     <div class="lava-blob lava-6"></div>
-    <div class="pointer-events-none fixed inset-0 backdrop-blur-[32px] bg-[#0d0e11]/20"></div>
+    <div class="pointer-events-none fixed inset-0 bg-[#0d0e11]/20" style="backdrop-filter: blur(var(--lava-glass-blur)); -webkit-backdrop-filter: blur(var(--lava-glass-blur));"></div>
     <div class="pointer-events-none fixed inset-0 z-[105] flex items-center justify-center p-6">
       <div id="privacyCenterClock" class="privacy-center-clock" aria-label="Kilit ekranı saati">
         <div class="privacy-center-time">
@@ -853,10 +987,24 @@
         <div id="privacyCenterClockDate" class="privacy-center-date"></div>
       </div>
     </div>
-    <button id="btnLockInvert" type="button" aria-label="Lava renklerini ters çevir" class="fixed bottom-4 right-4 z-[110] inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#c2ff00]/45 bg-[#0d0e11]/55 px-3 py-1.5 text-[11px] font-bold text-[#c2ff00] backdrop-blur-md transition hover:border-[#c2ff00] hover:bg-[#0d0e11]/85">
+    <div class="lava-color-ctrl" aria-label="Lava renk seçenekleri">
+      <button id="lockColorToggleBtn" class="lava-color-btn" type="button" aria-label="Lava rengini değiştir" title="Lava rengini değiştir">
+        <span class="lava-color-dot-preview"></span>
+        <span id="lockColorLabel">Renk</span>
+      </button>
+      <div id="lockColorPalette" class="lava-color-palette" role="group" aria-label="Renk paleti">
+        <button type="button" class="lava-swatch" data-lava-theme="green" style="background:#66ff00;" title="Yeşil (Varsayılan)" aria-label="Yeşil"></button>
+        <button type="button" class="lava-swatch" data-lava-theme="orange" style="background:#ff6a00;" title="Fosforlu Turuncu" aria-label="Fosforlu Turuncu"></button>
+        <button type="button" class="lava-swatch" data-lava-theme="blue" style="background:#00e5ff;" title="Neon Mavi" aria-label="Neon Mavi"></button>
+        <button type="button" class="lava-swatch" data-lava-theme="purple" style="background:#b026ff;" title="Neon Mor" aria-label="Neon Mor"></button>
+        <button type="button" class="lava-swatch" data-lava-theme="pink" style="background:#ff1493;" title="Neon Pembe" aria-label="Neon Pembe"></button>
+        <button type="button" class="lava-swatch" data-lava-theme="burgundy" style="background:#800020;" title="Koyu Bordo" aria-label="Koyu Bordo"></button>
+      </div>
+    </div>
+    <button id="btnLockInvert" type="button" aria-label="Lava renklerini ters çevir" style="border-color: rgba(var(--lava-accent-rgb), 0.42); color: var(--lava-accent);" class="fixed bottom-4 right-4 z-[110] inline-flex cursor-pointer items-center gap-1.5 rounded-full border bg-[#0d0e11]/55 px-3 py-1.5 text-[11px] font-bold backdrop-blur-md transition hover:bg-[#0d0e11]/85">
       ◐ <span id="btnLockInvertLabel">Zıt Renkler</span>
     </button>
-    <button id="btnPrivacyUnlock" type="button" aria-label="Kilidi aç" title="Kilidi aç" class="fixed right-4 top-4 z-[110] flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#c2ff00]/35 bg-[#0d0e11]/40 text-[#c2ff00]/80 backdrop-blur-md transition hover:border-[#c2ff00] hover:bg-[#0d0e11]/75 hover:text-[#c2ff00]">
+    <button id="btnPrivacyUnlock" type="button" aria-label="Kilidi aç" title="Kilidi aç" style="border-color: rgba(var(--lava-accent-rgb), 0.38); color: var(--lava-accent);" class="fixed right-4 top-4 z-[110] flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border bg-[#0d0e11]/40 backdrop-blur-md transition hover:bg-[#0d0e11]/75">
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.75-1.35"/></svg>
     </button>
   </div>
@@ -2000,7 +2148,8 @@
     const modalEl = document.getElementById("importModal");
     const openImport = () => { modalEl.classList.remove("hidden"); modalEl.classList.add("flex"); };
     const closeImport = () => { modalEl.classList.add("hidden"); modalEl.classList.remove("flex"); };
-    document.getElementById("btnOpenImport").addEventListener("click", openImport);
+    const btnOpenImportEl = document.getElementById("btnOpenImport");
+    if (btnOpenImportEl) btnOpenImportEl.addEventListener("click", openImport);
     document.getElementById("btnCloseImport").addEventListener("click", closeImport);
     modalEl.addEventListener("click", (e) => { if (e.target === modalEl) closeImport(); });
 
@@ -2178,6 +2327,286 @@
         setPrivacyLocked(true);
       }
     });
+
+
+    const LAVA_THEMES = {
+      green: {
+        name: "Yeşil",
+        colors: ["#66ff00", "#3ee600", "#24c400", "#66ff00", "#c8ff00", "#48f500"],
+        accent: "#c2ff00",
+        rgb: "194, 255, 0"
+      },
+      orange: {
+        name: "Turuncu",
+        colors: ["#ff5e00", "#ff7a00", "#ff3d00", "#ff6a00", "#ff9e00", "#e64a00"],
+        accent: "#ff7a00",
+        rgb: "255, 122, 0"
+      },
+      blue: {
+        name: "Neon Mavi",
+        colors: ["#00e5ff", "#00b8ff", "#0090ff", "#00d4ff", "#40f3ff", "#006eff"],
+        accent: "#00e5ff",
+        rgb: "0, 229, 255"
+      },
+      purple: {
+        name: "Neon Mor",
+        colors: ["#b026ff", "#8a00ff", "#c74dff", "#7209b7", "#d946ef", "#6a00f4"],
+        accent: "#c74dff",
+        rgb: "199, 77, 255"
+      },
+      pink: {
+        name: "Neon Pembe",
+        colors: ["#ff1493", "#ff007f", "#ff4da6", "#e60073", "#ff66b2", "#d9046c"],
+        accent: "#ff4da6",
+        rgb: "255, 77, 166"
+      },
+      burgundy: {
+        name: "Bordo",
+        colors: ["#800020", "#99002b", "#5c0018", "#a30029", "#b81d3d", "#66001a"],
+        accent: "#d4425c",
+        rgb: "212, 66, 92"
+      }
+    };
+    const LAVA_THEME_KEY = "mypersonelweb_lava_theme_v1";
+    function applyLavaTheme(key) {
+      const validKey = LAVA_THEMES[key] ? key : "green";
+      const theme = LAVA_THEMES[validKey];
+      const root = document.documentElement.style;
+      theme.colors.forEach((c, i) => root.setProperty(`--lava-${i + 1}`, c));
+      root.setProperty("--lava-accent", theme.accent);
+      root.setProperty("--lava-accent-rgb", theme.rgb);
+      const lbl = document.getElementById("lockColorLabel");
+      if (lbl) lbl.textContent = theme.name;
+      document.querySelectorAll("[data-lava-theme]").forEach((el) => {
+        el.classList.toggle("active", el.getAttribute("data-lava-theme") === validKey);
+      });
+      try { localStorage.setItem(LAVA_THEME_KEY, validKey); } catch (e) {}
+    }
+    try {
+      applyLavaTheme(localStorage.getItem(LAVA_THEME_KEY) || "green");
+    } catch (e) { applyLavaTheme("green"); }
+    document.addEventListener("click", (e) => {
+      if (!e.target || !e.target.closest) return;
+      const paletteEl = document.getElementById("lockColorPalette");
+      if (e.target.closest("#lockColorToggleBtn")) {
+        e.stopPropagation();
+        if (paletteEl) paletteEl.classList.toggle("open");
+        return;
+      }
+      const sw = e.target.closest("[data-lava-theme]");
+      if (sw) {
+        e.stopPropagation();
+        applyLavaTheme(sw.getAttribute("data-lava-theme"));
+        return;
+      }
+      if (paletteEl && !e.target.closest(".lava-color-ctrl")) {
+        paletteEl.classList.remove("open");
+      }
+    });
+
+
+    // Sync Lava speed/blur/clock settings from localStorage (shared with lava.html)
+    (function syncLavaSettingsFromStorage() {
+      const SPEED_MULT = { slow: 1.85, normal: 1, fast: 0.58 };
+      try {
+        const s = JSON.parse(localStorage.getItem("mypersonelweb_lava_settings_v1") || "{}");
+        const mult = SPEED_MULT[s.speed] || 1;
+        const blur = Number.isFinite(Number(s.blur)) ? Math.min(60, Math.max(12, Number(s.blur))) : 32;
+        document.documentElement.style.setProperty("--lava-speed-mult", String(mult));
+        document.documentElement.style.setProperty("--lava-glass-blur", `${blur}px`);
+        document.documentElement.style.setProperty("--lava-blob-blur", `${Math.round(blur * 1.8)}px`);
+        const clk = document.getElementById("privacyCenterClock");
+        if (clk && s.showClock === false) clk.style.display = "none";
+      } catch (e) {}
+    })();
+
+    // İstanbul Hava Durumu & Motosiklet Sürüş Rozeti (Open-Meteo, Ücretsiz)
+    async function loadMotoWeather() {
+      const tempEl = document.getElementById("mwTemp");
+      const windEl = document.getElementById("mwWind");
+      const rainEl = document.getElementById("mwRain");
+      const badgeEl = document.getElementById("mwBadge");
+      if (!tempEl || !badgeEl) return;
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=41.0082&longitude=28.9784&current=temperature_2m,precipitation,wind_speed_10m&hourly=precipitation_probability&forecast_days=1&timezone=Europe%2FIstanbul";
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("weather");
+        const data = await res.json();
+        const cur = data.current || {};
+        const temp = Math.round(cur.temperature_2m ?? 0);
+        const wind = Math.round(cur.wind_speed_10m ?? 0);
+        const precip = Number(cur.precipitation ?? 0);
+        const hourIdx = new Date().getHours();
+        const rainProb = (data.hourly && Array.isArray(data.hourly.precipitation_probability))
+          ? (data.hourly.precipitation_probability[hourIdx] ?? 0)
+          : 0;
+        tempEl.textContent = `${temp}°C`;
+        windEl.textContent = `${wind} km/s`;
+        rainEl.textContent = precip > 0 ? `Yağış %${rainProb} (${precip.toFixed(1)} mm)` : `Yağış %${rainProb}`;
+        let label = "Sürüşe Uygun";
+        let cls = "border-[#14161a] bg-[#14161a] text-[#66ff00]";
+        if (temp <= 4) {
+          label = "Buzlanma Dikkat";
+          cls = "border-[#14161a] bg-[#14161a] text-[#ff9e40]";
+        } else if (rainProb >= 50 || precip > 0.2) {
+          label = "Yağış Riski";
+          cls = "border-[#14161a] bg-[#14161a] text-[#f6ff00]";
+        } else if (wind >= 30) {
+          label = "Rüzgârlı";
+          cls = "border-[#14161a] bg-[#14161a] text-[#eaff00]";
+        }
+        badgeEl.className = `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${cls}`;
+        badgeEl.textContent = label;
+      } catch (e) {
+        badgeEl.textContent = "Çevrimdışı";
+      }
+    }
+    loadMotoWeather();
+    setInterval(loadMotoWeather, 15 * 60 * 1000);
+
+
+    // Spotify Mini Bar (shares PKCE tokens with lava.html on same origin)
+    (function initIndexSpotify() {
+      const SP_CLIENT_KEY = "mypersonelweb_sp_client_id";
+      const SP_TOKENS_KEY = "mypersonelweb_sp_tokens_v1";
+      const titleEl = document.getElementById("idxSpTitle");
+      const artistEl = document.getElementById("idxSpArtist");
+      const coverEl = document.getElementById("idxSpCover");
+      const dotIconEl = document.getElementById("idxSpDotIcon");
+      const progWrap = document.getElementById("idxSpProgressWrap");
+      const progBar = document.getElementById("idxSpProgressBar");
+      const controlsEl = document.getElementById("idxSpControls");
+      const connectLink = document.getElementById("idxSpConnectLink");
+      const logoutBtn = document.getElementById("idxSpLogout");
+      const playIcon = document.getElementById("idxSpPlayIcon");
+      if (!titleEl) return;
+
+      let playing = false;
+      const loadTok = () => { try { return JSON.parse(localStorage.getItem(SP_TOKENS_KEY) || "null"); } catch (e) { return null; } };
+      const saveTok = (t) => { try { localStorage.setItem(SP_TOKENS_KEY, JSON.stringify(t)); } catch (e) {} };
+      const clearTok = () => { try { localStorage.removeItem(SP_TOKENS_KEY); } catch (e) {} };
+
+      const setConnected = (ok) => {
+        controlsEl.classList.toggle("hidden", !ok);
+        controlsEl.classList.toggle("inline-flex", ok);
+        logoutBtn.classList.toggle("hidden", !ok);
+        progWrap.classList.toggle("hidden", !ok);
+        connectLink.classList.toggle("hidden", ok);
+        if (!ok) {
+          titleEl.textContent = "Spotify bağlı değil";
+          artistEl.textContent = "";
+          artistEl.classList.add("hidden");
+          coverEl.classList.add("hidden");
+          dotIconEl.classList.remove("hidden");
+        }
+      };
+
+      async function getToken() {
+        const tok = loadTok();
+        if (!tok || !tok.access_token) return null;
+        if (tok.expires_at && Date.now() < tok.expires_at - 60000) return tok.access_token;
+        const clientId = (localStorage.getItem(SP_CLIENT_KEY) || "").trim();
+        if (!clientId || !tok.refresh_token) return null;
+        try {
+          const res = await fetch("https://accounts.spotify.com/api/token", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({
+              client_id: clientId,
+              grant_type: "refresh_token",
+              refresh_token: tok.refresh_token
+            })
+          });
+          if (!res.ok) return null;
+          const data = await res.json();
+          const upd = {
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || tok.refresh_token,
+            expires_at: Date.now() + (data.expires_in * 1000)
+          };
+          saveTok(upd);
+          return upd.access_token;
+        } catch (e) { return null; }
+      }
+
+      async function refreshNowPlaying() {
+        if (document.hidden) return;
+        const token = await getToken();
+        if (!token) { setConnected(false); return; }
+        setConnected(true);
+        try {
+          const res = await fetch("https://api.spotify.com/v1/me/player", {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (res.status === 204) {
+            playing = false;
+            titleEl.textContent = "Şu an çalan şarkı yok";
+            artistEl.textContent = "";
+            artistEl.classList.add("hidden");
+            coverEl.classList.add("hidden");
+            dotIconEl.classList.remove("hidden");
+            progBar.style.width = "0%";
+            playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+            return;
+          }
+          if (res.status === 401) { clearTok(); setConnected(false); return; }
+          if (!res.ok) return;
+          const data = await res.json();
+          const item = data.item;
+          if (!item) return;
+          playing = Boolean(data.is_playing);
+          titleEl.textContent = item.name || "Bilinmeyen";
+          const artists = Array.isArray(item.artists) ? item.artists.map((a) => a.name).join(", ") : "";
+          artistEl.textContent = artists ? `· ${artists}` : "";
+          artistEl.classList.toggle("hidden", !artists);
+          const img = item.album && Array.isArray(item.album.images) && item.album.images[0] ? item.album.images[0].url : "";
+          if (img) {
+            coverEl.src = img;
+            coverEl.classList.remove("hidden");
+            dotIconEl.classList.add("hidden");
+          } else {
+            coverEl.classList.add("hidden");
+            dotIconEl.classList.remove("hidden");
+          }
+          const pct = item.duration_ms ? Math.min(100, Math.round(((data.progress_ms || 0) / item.duration_ms) * 100)) : 0;
+          progBar.style.width = `${pct}%`;
+          playIcon.innerHTML = playing
+            ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+            : '<path d="M8 5v14l11-7z"/>';
+        } catch (e) {}
+      }
+
+      async function cmd(method, endpoint) {
+        const token = await getToken();
+        if (!token) return;
+        try {
+          const res = await fetch(`https://api.spotify.com/v1/me/player/${endpoint}`, {
+            method,
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (res.status === 403 || res.status === 404) {
+            showToast("Aktif Spotify cihazı veya Premium gerekli");
+          }
+          setTimeout(refreshNowPlaying, 350);
+        } catch (e) {}
+      }
+
+      document.getElementById("idxSpPrev").addEventListener("click", () => cmd("POST", "previous"));
+      document.getElementById("idxSpNext").addEventListener("click", () => cmd("POST", "next"));
+      document.getElementById("idxSpPlay").addEventListener("click", () => cmd("PUT", playing ? "pause" : "play"));
+      logoutBtn.addEventListener("click", () => {
+        clearTok();
+        setConnected(false);
+        showToast("Spotify bağlantısı kesildi");
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === SP_TOKENS_KEY) refreshNowPlaying();
+      });
+
+      refreshNowPlaying();
+      setInterval(refreshNowPlaying, 5000);
+    })();
 
     switchTab("news");
     renderAll();

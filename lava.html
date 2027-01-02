@@ -8,6 +8,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --lava-1: #66ff00;
+      --lava-2: #3ee600;
+      --lava-3: #24c400;
+      --lava-4: #66ff00;
+      --lava-5: #c8ff00;
+      --lava-6: #48f500;
+      --lava-accent: #c2ff00;
+      --lava-accent-rgb: 194, 255, 0;
+      --lava-glass-blur: 32px;
+      --lava-blob-blur: 58px;
+      --lava-speed-mult: 1;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
@@ -25,54 +39,56 @@
       inset: 0;
       overflow: hidden;
       background: #0d0e11;
+      transition: background 0.35s ease;
     }
     .lava-blob {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(58px);
+      filter: blur(var(--lava-blob-blur));
       opacity: 0.9;
       will-change: transform;
+      transition: background 0.45s ease, filter 0.25s ease;
     }
     .lava-1 {
       width: 56vw; height: 56vw; max-width: 720px; max-height: 720px;
-      background: #66ff00;
+      background: var(--lava-1);
       top: -12%; left: -10%;
-      animation: lavaFloat1 13s ease-in-out infinite alternate;
+      animation: lavaFloat1 calc(13s * var(--lava-speed-mult)) ease-in-out infinite alternate;
     }
     .lava-2 {
       width: 50vw; height: 50vw; max-width: 640px; max-height: 640px;
-      background: #3ee600;
+      background: var(--lava-2);
       bottom: -14%; right: -10%;
       opacity: 0.88;
-      animation: lavaFloat2 16s ease-in-out infinite alternate;
+      animation: lavaFloat2 calc(16s * var(--lava-speed-mult)) ease-in-out infinite alternate;
     }
     .lava-3 {
       width: 44vw; height: 44vw; max-width: 560px; max-height: 560px;
-      background: #24c400;
+      background: var(--lava-3);
       top: 24%; left: 28%;
       opacity: 0.82;
-      animation: lavaFloat3 18s ease-in-out infinite alternate;
+      animation: lavaFloat3 calc(18s * var(--lava-speed-mult)) ease-in-out infinite alternate;
     }
     .lava-4 {
       width: 38vw; height: 38vw; max-width: 480px; max-height: 480px;
-      background: #66ff00;
+      background: var(--lava-4);
       bottom: 8%; left: 4%;
       opacity: 0.78;
-      animation: lavaFloat2 21s ease-in-out infinite alternate-reverse;
+      animation: lavaFloat2 calc(21s * var(--lava-speed-mult)) ease-in-out infinite alternate-reverse;
     }
     .lava-5 {
       width: 32vw; height: 32vw; max-width: 400px; max-height: 400px;
-      background: #c8ff00;
+      background: var(--lava-5);
       top: 6%; right: 10%;
-      opacity: 0.42;
-      animation: lavaFloat1 19s ease-in-out infinite alternate-reverse;
+      opacity: 0.46;
+      animation: lavaFloat1 calc(19s * var(--lava-speed-mult)) ease-in-out infinite alternate-reverse;
     }
     .lava-6 {
       width: 34vw; height: 34vw; max-width: 430px; max-height: 430px;
-      background: #48f500;
+      background: var(--lava-6);
       bottom: 28%; right: 20%;
       opacity: 0.78;
-      animation: lavaFloat3 15s ease-in-out infinite alternate-reverse;
+      animation: lavaFloat3 calc(15s * var(--lava-speed-mult)) ease-in-out infinite alternate-reverse;
     }
     @keyframes lavaFloat1 {
       0% { transform: translate(0, 0) scale(1); }
@@ -93,19 +109,30 @@
     .glass {
       position: fixed;
       inset: 0;
-      backdrop-filter: blur(32px);
-      -webkit-backdrop-filter: blur(32px);
+      backdrop-filter: blur(var(--lava-glass-blur));
+      -webkit-backdrop-filter: blur(var(--lava-glass-blur));
       background: rgba(13, 14, 17, 0.2);
       pointer-events: none;
+      transition: backdrop-filter 0.25s ease;
     }
-    .clock-wrap {
+
+    .center-stack {
       position: fixed;
       inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 18px;
       padding: 24px;
       pointer-events: none;
+    }
+
+    .clock-wrap {
+      transition: opacity 0.3s ease;
+    }
+    .clock-wrap.hidden {
+      display: none;
     }
     .clock-card {
       display: inline-flex;
@@ -115,11 +142,12 @@
       padding: 30px 48px;
       border-radius: 34px;
       background: rgba(13, 14, 17, 0.52);
-      border: 1px solid rgba(194, 255, 0, 0.45);
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.45);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 0 60px rgba(194, 255, 0, 0.16), inset 0 0 24px rgba(194, 255, 0, 0.06);
+      box-shadow: 0 0 60px rgba(var(--lava-accent-rgb), 0.16), inset 0 0 24px rgba(var(--lava-accent-rgb), 0.06);
       font-variant-numeric: tabular-nums;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .clock-time-row {
       display: flex;
@@ -129,16 +157,18 @@
       font-weight: 700;
       line-height: 1;
       letter-spacing: 0.06em;
-      color: #c2ff00;
-      text-shadow: 0 0 30px rgba(194, 255, 0, 0.45);
+      color: var(--lava-accent);
+      text-shadow: 0 0 30px rgba(var(--lava-accent-rgb), 0.45);
+      transition: color 0.35s ease, text-shadow 0.35s ease;
     }
     .dot {
       width: 14px;
       height: 14px;
       border-radius: 9999px;
-      background: #c2ff00;
-      box-shadow: 0 0 18px #c2ff00;
+      background: var(--lava-accent);
+      box-shadow: 0 0 18px var(--lava-accent);
       flex-shrink: 0;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
     }
     .clock-date {
       font-size: clamp(0.95rem, 2.2vw, 1.3rem);
@@ -147,6 +177,128 @@
       text-transform: uppercase;
       color: #cfd4dc;
     }
+    .clock-weather {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: clamp(0.75rem, 1.6vw, 0.9rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: rgba(var(--lava-accent-rgb), 0.92);
+      padding-top: 4px;
+      border-top: 1px solid rgba(var(--lava-accent-rgb), 0.22);
+    }
+    .clock-weather.ready { display: inline-flex; }
+
+    /* Spotify Now Playing Glass Card */
+    .spotify-card {
+      pointer-events: auto;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      width: min(92vw, 420px);
+      padding: 12px 16px;
+      border-radius: 22px;
+      background: rgba(13, 14, 17, 0.58);
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.4);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 0 38px rgba(var(--lava-accent-rgb), 0.12);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .spotify-card.visible { display: flex; }
+    .sp-cover {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: rgba(var(--lava-accent-rgb), 0.12);
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.3);
+      flex-shrink: 0;
+    }
+    .sp-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sp-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-artist {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(var(--lava-accent-rgb), 0.88);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sp-progress-wrap {
+      width: 100%;
+      height: 3px;
+      margin-top: 3px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .sp-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--lava-accent);
+      transition: width 0.4s linear;
+    }
+    .sp-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .sp-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.35);
+      background: rgba(13, 14, 17, 0.55);
+      color: var(--lava-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sp-btn:hover {
+      border-color: var(--lava-accent);
+      background: rgba(var(--lava-accent-rgb), 0.18);
+    }
+    .sp-btn-main {
+      width: 34px;
+      height: 34px;
+      background: var(--lava-accent);
+      color: #0d0e11;
+      border-color: var(--lava-accent);
+    }
+    .sp-btn-main:hover {
+      filter: brightness(1.08);
+      background: var(--lava-accent);
+    }
+
+    /* Idle-dim controls */
+    .ui-fade {
+      opacity: 0.32;
+      transition: opacity 0.25s ease;
+    }
+    body.show-cursor .ui-fade,
+    .ui-fade:hover,
+    .ui-fade.active-open {
+      opacity: 1;
+    }
+
     .bulb-btn {
       position: fixed;
       top: 16px;
@@ -155,63 +307,220 @@
       width: 36px;
       height: 36px;
       border-radius: 9999px;
-      border: 1px solid rgba(194, 255, 0, 0.35);
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.38);
       background: rgba(13, 14, 17, 0.42);
-      color: rgba(194, 255, 0, 0.78);
+      color: var(--lava-accent);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
     .bulb-btn:hover {
-      border-color: #c2ff00;
+      border-color: var(--lava-accent);
       background: rgba(13, 14, 17, 0.78);
-      color: #c2ff00;
     }
-    body.inverted .stage { background: #66ff00; }
+
+    .bottom-left-ctrl {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ctrl-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9999px;
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.38);
+      background: rgba(13, 14, 17, 0.5);
+      color: var(--lava-accent);
+      font-family: "Oxanium", system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--lava-accent);
+      background: rgba(13, 14, 17, 0.85);
+    }
+    .color-dot-preview {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: var(--lava-1);
+      box-shadow: 0 0 8px var(--lava-1);
+      flex-shrink: 0;
+    }
+    .color-palette {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 9999px;
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.32);
+      background: rgba(13, 14, 17, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .color-palette.open { display: inline-flex; }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .swatch:hover { transform: scale(1.18); }
+    .swatch.active { border-color: #ffffff; transform: scale(1.14); }
+
+    .settings-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      width: 268px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.38);
+      background: rgba(13, 14, 17, 0.86);
+      color: #e4e7ec;
+      font-size: 11px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .settings-panel.open { display: flex; }
+    .settings-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .settings-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #b0b5be;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .settings-label span.val { color: var(--lava-accent); }
+    .speed-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .speed-btn {
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.25);
+      background: rgba(28, 31, 37, 0.75);
+      color: #cfd4dc;
+      font-family: "Oxanium", system-ui, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: var(--lava-accent);
+      color: #0d0e11;
+      border-color: var(--lava-accent);
+    }
+    .blur-slider {
+      width: 100%;
+      accent-color: var(--lava-accent);
+      cursor: pointer;
+    }
+    .toggle-clock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sp-input {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid rgba(var(--lava-accent-rgb), 0.28);
+      background: rgba(20, 22, 26, 0.9);
+      color: #ffffff;
+      padding: 6px 8px;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      outline: none;
+    }
+    .sp-input:focus { border-color: var(--lava-accent); }
+    .sp-hint {
+      font-family: system-ui, sans-serif;
+      font-size: 10px;
+      line-height: 1.35;
+      color: #9aa1ad;
+      word-break: break-all;
+    }
+    .sp-status-text {
+      font-family: system-ui, sans-serif;
+      font-size: 10px;
+      color: var(--lava-accent);
+      min-height: 14px;
+    }
+
+    body.inverted .stage { background: var(--lava-1); }
     body.inverted .lava-1 { background: #0d0e11; }
     body.inverted .lava-2 { background: #14161a; }
     body.inverted .lava-3 { background: #050608; }
     body.inverted .lava-4 { background: #161920; }
     body.inverted .lava-5 { background: #1e222a; opacity: 0.65; }
     body.inverted .lava-6 { background: #0a0b0d; }
-    body.inverted .glass { background: rgba(194, 255, 0, 0.14); }
-    body.inverted .clock-card {
-      background: rgba(194, 255, 0, 0.62);
+    body.inverted .glass { background: rgba(var(--lava-accent-rgb), 0.14); }
+    body.inverted .clock-card,
+    body.inverted .spotify-card {
+      background: rgba(var(--lava-accent-rgb), 0.65);
       border-color: rgba(13, 14, 17, 0.55);
-      box-shadow: 0 0 60px rgba(13, 14, 17, 0.25);
+      box-shadow: 0 0 50px rgba(13, 14, 17, 0.25);
     }
-    body.inverted .clock-time-row { color: #0d0e11; text-shadow: none; }
+    body.inverted .clock-time-row,
+    body.inverted .sp-title { color: #0d0e11; text-shadow: none; }
     body.inverted .dot { background: #0d0e11; box-shadow: 0 0 12px rgba(13,14,17,0.45); }
-    body.inverted .clock-date { color: #1c1f25; }
-    body.inverted .bulb-btn {
-      background: rgba(13, 14, 17, 0.52);
-      border-color: rgba(13, 14, 17, 0.7);
-      color: #c2ff00;
+    body.inverted .clock-date,
+    body.inverted .clock-weather,
+    body.inverted .sp-artist { color: #1c1f25; border-top-color: rgba(13, 14, 17, 0.2); }
+    body.inverted .sp-progress-wrap { background: rgba(13, 14, 17, 0.2); }
+    body.inverted .sp-progress-bar { background: #0d0e11; }
+    body.inverted .sp-btn {
+      background: rgba(13, 14, 17, 0.72);
+      border-color: #0d0e11;
+      color: var(--lava-accent);
+    }
+    body.inverted .sp-btn-main {
+      background: #0d0e11;
+      color: var(--lava-accent);
+    }
+    body.inverted .bulb-btn,
+    body.inverted .pill-btn {
+      background: rgba(13, 14, 17, 0.58);
+      border-color: rgba(13, 14, 17, 0.72);
+      color: var(--lava-accent);
     }
     .inv-btn {
       position: fixed;
       bottom: 16px;
       right: 16px;
       z-index: 20;
-      padding: 6px 12px;
-      border-radius: 9999px;
-      border: 1px solid rgba(194, 255, 0, 0.35);
-      background: rgba(13, 14, 17, 0.45);
-      color: rgba(194, 255, 0, 0.85);
-      font-family: "Oxanium", system-ui, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      backdrop-filter: blur(10px);
-      cursor: pointer;
-    }
-    body.inverted .inv-btn {
-      background: rgba(13, 14, 17, 0.6);
-      border-color: rgba(13, 14, 17, 0.75);
-      color: #c2ff00;
     }
   </style>
 </head>
@@ -225,21 +534,249 @@
     <div class="lava-blob lava-6"></div>
   </div>
   <div class="glass"></div>
-  <div class="clock-wrap">
-    <div class="clock-card" aria-label="Güncel saat">
-      <div class="clock-time-row">
-        <span class="dot"></span>
-        <span id="time">--:--</span>
+
+  <div class="center-stack">
+    <div id="clockWrap" class="clock-wrap">
+      <div class="clock-card" aria-label="Güncel saat">
+        <div class="clock-time-row">
+          <span class="dot"></span>
+          <span id="time">--:--</span>
+        </div>
+        <div id="date" class="clock-date"></div>
+        <div id="lavaWeather" class="clock-weather"></div>
       </div>
-      <div id="date" class="clock-date"></div>
+    </div>
+
+    <!-- Spotify Now Playing (PKCE OAuth) -->
+    <div id="spotifyCard" class="spotify-card" aria-label="Spotify şu an çalıyor">
+      <img id="spCover" class="sp-cover" alt="" src="" />
+      <div class="sp-meta">
+        <div id="spTitle" class="sp-title">Bağlı — çalan şarkı bekleniyor</div>
+        <div id="spArtist" class="sp-artist">Spotify</div>
+        <div class="sp-progress-wrap">
+          <div id="spProgressBar" class="sp-progress-bar"></div>
+        </div>
+      </div>
+      <div class="sp-controls">
+        <button id="spPrevBtn" class="sp-btn" type="button" title="Önceki" aria-label="Önceki">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button id="spPlayBtn" class="sp-btn sp-btn-main" type="button" title="Oynat / Duraklat" aria-label="Oynat veya Duraklat">
+          <svg id="spPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="spNextBtn" class="sp-btn" type="button" title="Sonraki" aria-label="Sonraki">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zm-1.5 6L6 18V6z"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 
-  <button id="closeBulb" class="bulb-btn" type="button" aria-label="Kapat" title="Lava ekranını kapat">
+  <button id="closeBulb" class="bulb-btn ui-fade" type="button" aria-label="Kapat" title="Lava ekranını kapat">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.75-1.35"/></svg>
   </button>
-  <button id="toggleInv" class="inv-btn" type="button">◐ Zıt Renkler</button>
+
+  <div id="bottomLeftCtrl" class="bottom-left-ctrl ui-fade" aria-label="Lava ayarları ve renk seçenekleri">
+    <!-- Görünüm Ayarları -->
+    <div id="settingsPanel" class="settings-panel" role="dialog" aria-label="Lava görünüm ayarları">
+      <div class="settings-row">
+        <div class="settings-label"><span>Akış Hızı</span><span id="speedValLabel" class="val">Normal</span></div>
+        <div class="speed-group">
+          <button type="button" class="speed-btn" data-speed="slow">Yavaş</button>
+          <button type="button" class="speed-btn" data-speed="normal">Normal</button>
+          <button type="button" class="speed-btn" data-speed="fast">Canlı</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><span>Bulanıklık</span><span id="blurValLabel" class="val">32px</span></div>
+        <input id="blurSlider" class="blur-slider" type="range" min="12" max="60" step="2" value="32" />
+      </div>
+      <div class="toggle-clock-row">
+        <span style="color:#cfd4dc;font-weight:700;">Saati Göster</span>
+        <button id="toggleClockBtn" type="button" class="speed-btn active" style="padding:4px 10px;">Açık</button>
+      </div>
+    </div>
+
+    <!-- Spotify Giriş & Client ID Paneli -->
+    <div id="spotifyPanel" class="settings-panel" role="dialog" aria-label="Spotify bağlantısı">
+      <div class="settings-label">
+        <span>Spotify Bağlantısı</span>
+        <span id="spConnBadge" class="val">Kapalı</span>
+      </div>
+      <div class="settings-row">
+        <input id="spClientIdInput" class="sp-input" type="text" placeholder="Spotify Client ID yapıştır..." autocomplete="off" />
+        <div id="spRedirectHint" class="sp-hint"></div>
+      </div>
+      <div class="ctrl-row" style="width:100%;justify-content:space-between;">
+        <button id="spConnectBtn" type="button" class="speed-btn active" style="flex:1;padding:6px 10px;">Spotify ile Giriş Yap</button>
+        <button id="spLogoutBtn" type="button" class="speed-btn" style="display:none;padding:6px 10px;">Çıkış</button>
+      </div>
+      <div id="spStatusText" class="sp-status-text"></div>
+    </div>
+
+    <div class="ctrl-row">
+      <button id="colorToggleBtn" class="pill-btn" type="button" aria-label="Lava rengini değiştir" title="Lava rengini değiştir">
+        <span class="color-dot-preview"></span>
+        <span id="colorLabel">Yeşil</span>
+      </button>
+      <div id="colorPalette" class="color-palette" role="group" aria-label="Renk paleti">
+        <button type="button" class="swatch" data-theme="green" style="background:#66ff00;" title="Yeşil (Varsayılan)" aria-label="Yeşil"></button>
+        <button type="button" class="swatch" data-theme="orange" style="background:#ff6a00;" title="Fosforlu Turuncu" aria-label="Fosforlu Turuncu"></button>
+        <button type="button" class="swatch" data-theme="blue" style="background:#00e5ff;" title="Neon Mavi" aria-label="Neon Mavi"></button>
+        <button type="button" class="swatch" data-theme="purple" style="background:#b026ff;" title="Neon Mor" aria-label="Neon Mor"></button>
+        <button type="button" class="swatch" data-theme="pink" style="background:#ff1493;" title="Neon Pembe" aria-label="Neon Pembe"></button>
+        <button type="button" class="swatch" data-theme="burgundy" style="background:#800020;" title="Koyu Bordo" aria-label="Koyu Bordo"></button>
+      </div>
+      <button id="settingsToggleBtn" class="pill-btn" type="button" aria-label="Lava ayarları" title="Hız, bulanıklık ve saat ayarları">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Ayarlar</span>
+      </button>
+      <button id="spotifyToggleBtn" class="pill-btn" type="button" aria-label="Spotify ayarları" title="Spotify ile giriş yap / çalan şarkı">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.5-1.1a.75.75 0 0 1-.33-1.46c4.5-1 8.4-.6 11.58 1.3a.75.75 0 0 1 .25 1zm1.45-3.2a.94.94 0 0 1-1.3.31c-3.2-1.97-8.1-2.54-11.9-1.39a.94.94 0 1 1-.54-1.8c4.34-1.32 9.73-.68 13.43 1.6.44.27.58.84.31 1.28zm.13-3.32C14.34 7.6 7.99 7.38 4.3 8.5a1.12 1.12 0 1 1-.65-2.15c4.23-1.28 11.25-1.03 15.67 1.6a1.12 1.12 0 0 1-1.14 1.93z"/></svg>
+        <span>Spotify</span>
+      </button>
+    </div>
+  </div>
+
+  <button id="toggleInv" class="pill-btn inv-btn ui-fade" type="button">◐ Zıt Renkler</button>
+
   <script>
+    const LAVA_THEMES = {
+      green: { name: "Yeşil", colors: ["#66ff00", "#3ee600", "#24c400", "#66ff00", "#c8ff00", "#48f500"], accent: "#c2ff00", rgb: "194, 255, 0" },
+      orange: { name: "Turuncu", colors: ["#ff5e00", "#ff7a00", "#ff3d00", "#ff6a00", "#ff9e00", "#e64a00"], accent: "#ff7a00", rgb: "255, 122, 0" },
+      blue: { name: "Neon Mavi", colors: ["#00e5ff", "#00b8ff", "#0090ff", "#00d4ff", "#40f3ff", "#006eff"], accent: "#00e5ff", rgb: "0, 229, 255" },
+      purple: { name: "Neon Mor", colors: ["#b026ff", "#8a00ff", "#c74dff", "#7209b7", "#d946ef", "#6a00f4"], accent: "#c74dff", rgb: "199, 77, 255" },
+      pink: { name: "Neon Pembe", colors: ["#ff1493", "#ff007f", "#ff4da6", "#e60073", "#ff66b2", "#d9046c"], accent: "#ff4da6", rgb: "255, 77, 166" },
+      burgundy: { name: "Bordo", colors: ["#800020", "#99002b", "#5c0018", "#a30029", "#b81d3d", "#66001a"], accent: "#d4425c", rgb: "212, 66, 92" }
+    };
+
+    const THEME_KEY = "mypersonelweb_lava_theme_v1";
+    const INV_KEY = "mypersonelweb_invert_v1";
+    const SETTINGS_KEY = "mypersonelweb_lava_settings_v1";
+
+    const SPEED_MAP = {
+      slow: { mult: 1.85, label: "Yavaş" },
+      normal: { mult: 1, label: "Normal" },
+      fast: { mult: 0.58, label: "Canlı" }
+    };
+
+    const lavaSettings = (() => {
+      try {
+        const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+        return {
+          speed: SPEED_MAP[s.speed] ? s.speed : "normal",
+          blur: Number.isFinite(Number(s.blur)) ? Math.min(60, Math.max(12, Number(s.blur))) : 32,
+          showClock: s.showClock !== false
+        };
+      } catch (e) {
+        return { speed: "normal", blur: 32, showClock: true };
+      }
+    })();
+
+    function applyLavaSettings() {
+      const root = document.documentElement.style;
+      const sp = SPEED_MAP[lavaSettings.speed] || SPEED_MAP.normal;
+      root.setProperty("--lava-speed-mult", String(sp.mult));
+      root.setProperty("--lava-glass-blur", `${lavaSettings.blur}px`);
+      root.setProperty("--lava-blob-blur", `${Math.round(lavaSettings.blur * 1.8)}px`);
+      document.getElementById("speedValLabel").textContent = sp.label;
+      document.getElementById("blurValLabel").textContent = `${lavaSettings.blur}px`;
+      document.getElementById("blurSlider").value = String(lavaSettings.blur);
+      document.querySelectorAll("[data-speed]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-speed") === lavaSettings.speed);
+      });
+      document.getElementById("clockWrap").classList.toggle("hidden", !lavaSettings.showClock);
+      const clockBtn = document.getElementById("toggleClockBtn");
+      clockBtn.textContent = lavaSettings.showClock ? "Açık" : "Gizli";
+      clockBtn.classList.toggle("active", lavaSettings.showClock);
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(lavaSettings)); } catch (e) {}
+    }
+
+    function applyLavaTheme(key) {
+      const validKey = LAVA_THEMES[key] ? key : "green";
+      const theme = LAVA_THEMES[validKey];
+      const root = document.documentElement.style;
+      theme.colors.forEach((c, i) => root.setProperty(`--lava-${i + 1}`, c));
+      root.setProperty("--lava-accent", theme.accent);
+      root.setProperty("--lava-accent-rgb", theme.rgb);
+      document.getElementById("colorLabel").textContent = theme.name;
+      document.querySelectorAll(".swatch").forEach((el) => {
+        el.classList.toggle("active", el.getAttribute("data-theme") === validKey);
+      });
+      try { localStorage.setItem(THEME_KEY, validKey); } catch (e) {}
+    }
+
+    applyLavaTheme((() => {
+      try { return localStorage.getItem(THEME_KEY) || "green"; } catch (e) { return "green"; }
+    })());
+    applyLavaSettings();
+
+    const paletteEl = document.getElementById("colorPalette");
+    const settingsPanelEl = document.getElementById("settingsPanel");
+    const spotifyPanelEl = document.getElementById("spotifyPanel");
+    const bottomCtrlEl = document.getElementById("bottomLeftCtrl");
+
+    function updateCtrlActiveState() {
+      bottomCtrlEl.classList.toggle(
+        "active-open",
+        paletteEl.classList.contains("open") ||
+        settingsPanelEl.classList.contains("open") ||
+        spotifyPanelEl.classList.contains("open")
+      );
+    }
+
+    document.getElementById("colorToggleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      settingsPanelEl.classList.remove("open");
+      spotifyPanelEl.classList.remove("open");
+      paletteEl.classList.toggle("open");
+      updateCtrlActiveState();
+    });
+    document.getElementById("settingsToggleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      paletteEl.classList.remove("open");
+      spotifyPanelEl.classList.remove("open");
+      settingsPanelEl.classList.toggle("open");
+      updateCtrlActiveState();
+    });
+    document.getElementById("spotifyToggleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      paletteEl.classList.remove("open");
+      settingsPanelEl.classList.remove("open");
+      spotifyPanelEl.classList.toggle("open");
+      updateCtrlActiveState();
+    });
+    document.querySelectorAll(".swatch").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        applyLavaTheme(btn.getAttribute("data-theme"));
+      });
+    });
+    document.querySelectorAll("[data-speed]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        lavaSettings.speed = btn.getAttribute("data-speed");
+        applyLavaSettings();
+      });
+    });
+    document.getElementById("blurSlider").addEventListener("input", (e) => {
+      lavaSettings.blur = Number(e.target.value);
+      applyLavaSettings();
+    });
+    document.getElementById("toggleClockBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      lavaSettings.showClock = !lavaSettings.showClock;
+      applyLavaSettings();
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#bottomLeftCtrl")) {
+        paletteEl.classList.remove("open");
+        settingsPanelEl.classList.remove("open");
+        spotifyPanelEl.classList.remove("open");
+        updateCtrlActiveState();
+      }
+    });
+
+    // ---- Clock & Istanbul Weather ----
     const monthsFull = ["OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"];
     const daysFull = ["PAZAR","PAZARTESİ","SALI","ÇARŞAMBA","PERŞEMBE","CUMA","CUMARTESİ"];
     const pad2 = (n) => String(n).padStart(2, "0");
@@ -251,11 +788,270 @@
     tick();
     setInterval(tick, 10000);
 
+    async function loadIstanbulWeather() {
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=41.0082&longitude=28.9784&current=temperature_2m,precipitation,wind_speed_10m&hourly=precipitation_probability&forecast_days=1&timezone=Europe%2FIstanbul";
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        const cur = data.current || {};
+        const temp = Math.round(cur.temperature_2m ?? 0);
+        const wind = Math.round(cur.wind_speed_10m ?? 0);
+        const hourIdx = new Date().getHours();
+        const rainProb = (data.hourly && Array.isArray(data.hourly.precipitation_probability))
+          ? (data.hourly.precipitation_probability[hourIdx] ?? 0)
+          : 0;
+        const el = document.getElementById("lavaWeather");
+        el.textContent = `İSTANBUL · ${temp}°C · ${wind} KM/S RÜZGÂR · %${rainProb} YAĞIŞ`;
+        el.classList.add("ready");
+      } catch (e) {}
+    }
+    loadIstanbulWeather();
+    setInterval(loadIstanbulWeather, 15 * 60 * 1000);
+
+    // ---- Spotify OAuth PKCE (Serverless, GitHub Pages Compatible) ----
+    const SP_CLIENT_KEY = "mypersonelweb_sp_client_id";
+    const SP_TOKENS_KEY = "mypersonelweb_sp_tokens_v1";
+    const SP_VERIFIER_KEY = "mypersonelweb_sp_verifier";
+    const SP_SCOPES = "user-read-playback-state user-modify-playback-state user-read-currently-playing";
+    const REDIRECT_URI = window.location.origin + window.location.pathname;
+
+    const spClientInput = document.getElementById("spClientIdInput");
+    const spStatusText = document.getElementById("spStatusText");
+    const spConnBadge = document.getElementById("spConnBadge");
+    const spConnectBtn = document.getElementById("spConnectBtn");
+    const spLogoutBtn = document.getElementById("spLogoutBtn");
+    const spCard = document.getElementById("spotifyCard");
+    const spTitle = document.getElementById("spTitle");
+    const spArtist = document.getElementById("spArtist");
+    const spCover = document.getElementById("spCover");
+    const spProgressBar = document.getElementById("spProgressBar");
+    const spPlayIcon = document.getElementById("spPlayIcon");
+    document.getElementById("spRedirectHint").textContent = `Redirect URI: ${REDIRECT_URI}`;
+
+    let spPlaying = false;
+    let spPollTimer = null;
+
+    function spLoadTokens() {
+      try { return JSON.parse(localStorage.getItem(SP_TOKENS_KEY) || "null"); } catch (e) { return null; }
+    }
+    function spSaveTokens(tok) {
+      try { localStorage.setItem(SP_TOKENS_KEY, JSON.stringify(tok)); } catch (e) {}
+    }
+    function spClearTokens() {
+      try { localStorage.removeItem(SP_TOKENS_KEY); } catch (e) {}
+    }
+    function setSpStatus(msg) {
+      spStatusText.textContent = msg || "";
+    }
+    function updateSpUiState(connected) {
+      spConnBadge.textContent = connected ? "Bağlı" : "Kapalı";
+      spConnectBtn.textContent = connected ? "Yeniden Bağlan" : "Spotify ile Giriş Yap";
+      spLogoutBtn.style.display = connected ? "inline-flex" : "none";
+      spCard.classList.toggle("visible", connected);
+    }
+
+    function randomString(len) {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+      const vals = crypto.getRandomValues(new Uint8Array(len));
+      return Array.from(vals, (v) => chars[v % chars.length]).join("");
+    }
+    async function sha256(plain) {
+      const data = new TextEncoder().encode(plain);
+      return crypto.subtle.digest("SHA-256", data);
+    }
+    function base64urlencode(buf) {
+      return btoa(String.fromCharCode(...new Uint8Array(buf)))
+        .replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+    }
+
+    async function startSpotifyLogin() {
+      const clientId = spClientInput.value.trim();
+      if (!clientId) {
+        setSpStatus("Önce Spotify Client ID gir.");
+        return;
+      }
+      try { localStorage.setItem(SP_CLIENT_KEY, clientId); } catch (e) {}
+      const verifier = randomString(64);
+      const challenge = base64urlencode(await sha256(verifier));
+      try { localStorage.setItem(SP_VERIFIER_KEY, verifier); } catch (e) {}
+      const params = new URLSearchParams({
+        client_id: clientId,
+        response_type: "code",
+        redirect_uri: REDIRECT_URI,
+        code_challenge_method: "S256",
+        code_challenge: challenge,
+        scope: SP_SCOPES
+      });
+      window.location.href = `https://accounts.spotify.com/authorize?${params.toString()}`;
+    }
+
+    async function exchangeCode(code) {
+      const clientId = (localStorage.getItem(SP_CLIENT_KEY) || "").trim();
+      const verifier = (localStorage.getItem(SP_VERIFIER_KEY) || "").trim();
+      if (!clientId || !verifier) {
+        setSpStatus("Giriş bilgileri eksik, tekrar dene.");
+        return false;
+      }
+      const res = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          client_id: clientId,
+          grant_type: "authorization_code",
+          code,
+          redirect_uri: REDIRECT_URI,
+          code_verifier: verifier
+        })
+      });
+      if (!res.ok) {
+        setSpStatus("Spotify token alınamadı.");
+        return false;
+      }
+      const data = await res.json();
+      spSaveTokens({
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+        expires_at: Date.now() + (data.expires_in * 1000)
+      });
+      try { localStorage.removeItem(SP_VERIFIER_KEY); } catch (e) {}
+      return true;
+    }
+
+    async function getValidAccessToken() {
+      const tok = spLoadTokens();
+      if (!tok || !tok.access_token) return null;
+      if (tok.expires_at && Date.now() < tok.expires_at - 60000) {
+        return tok.access_token;
+      }
+      const clientId = (localStorage.getItem(SP_CLIENT_KEY) || "").trim();
+      if (!clientId || !tok.refresh_token) return null;
+      const res = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          client_id: clientId,
+          grant_type: "refresh_token",
+          refresh_token: tok.refresh_token
+        })
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const updated = {
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || tok.refresh_token,
+        expires_at: Date.now() + (data.expires_in * 1000)
+      };
+      spSaveTokens(updated);
+      return updated.access_token;
+    }
+
+    async function fetchNowPlaying() {
+      if (document.hidden) return;
+      const token = await getValidAccessToken();
+      if (!token) {
+        updateSpUiState(false);
+        return;
+      }
+      updateSpUiState(true);
+      try {
+        const res = await fetch("https://api.spotify.com/v1/me/player", {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res.status === 204) {
+          spPlaying = false;
+          spTitle.textContent = "Şu an çalan şarkı yok";
+          spArtist.textContent = "Spotify";
+          spProgressBar.style.width = "0%";
+          spCover.style.visibility = "hidden";
+          spPlayIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+          return;
+        }
+        if (res.status === 401) {
+          spClearTokens();
+          updateSpUiState(false);
+          setSpStatus("Oturum doldu, tekrar bağlan.");
+          return;
+        }
+        if (!res.ok) return;
+        const data = await res.json();
+        const item = data.item;
+        if (!item) return;
+        spPlaying = Boolean(data.is_playing);
+        spTitle.textContent = item.name || "Bilinmeyen";
+        spArtist.textContent = Array.isArray(item.artists) ? item.artists.map((a) => a.name).join(", ") : "Spotify";
+        const img = item.album && Array.isArray(item.album.images) && item.album.images[0] ? item.album.images[0].url : "";
+        if (img) {
+          spCover.src = img;
+          spCover.style.visibility = "visible";
+        } else {
+          spCover.style.visibility = "hidden";
+        }
+        const pct = item.duration_ms ? Math.min(100, Math.round(((data.progress_ms || 0) / item.duration_ms) * 100)) : 0;
+        spProgressBar.style.width = `${pct}%`;
+        spPlayIcon.innerHTML = spPlaying
+          ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+      } catch (e) {}
+    }
+
+    async function spCommand(method, endpoint) {
+      const token = await getValidAccessToken();
+      if (!token) return;
+      try {
+        const res = await fetch(`https://api.spotify.com/v1/me/player/${endpoint}`, {
+          method,
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res.status === 403 || res.status === 404) {
+          setSpStatus("Aktif cihaz veya Spotify Premium gerekli.");
+          spotifyPanelEl.classList.add("open");
+          updateCtrlActiveState();
+        }
+        setTimeout(fetchNowPlaying, 350);
+      } catch (e) {}
+    }
+
+    spConnectBtn.addEventListener("click", startSpotifyLogin);
+    spLogoutBtn.addEventListener("click", () => {
+      spClearTokens();
+      if (spPollTimer) clearInterval(spPollTimer);
+      updateSpUiState(false);
+      setSpStatus("Çıkış yapıldı.");
+    });
+    document.getElementById("spPrevBtn").addEventListener("click", () => spCommand("POST", "previous"));
+    document.getElementById("spNextBtn").addEventListener("click", () => spCommand("POST", "next"));
+    document.getElementById("spPlayBtn").addEventListener("click", () => {
+      spCommand("PUT", spPlaying ? "pause" : "play");
+    });
+
+    (async function initSpotify() {
+      try {
+        const savedId = localStorage.getItem(SP_CLIENT_KEY) || "";
+        if (savedId) spClientInput.value = savedId;
+      } catch (e) {}
+      const urlParams = new URLSearchParams(window.location.search);
+      const code = urlParams.get("code");
+      if (code) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+        const ok = await exchangeCode(code);
+        if (ok) setSpStatus("Bağlantı başarılı!");
+      }
+      if (spLoadTokens()) {
+        updateSpUiState(true);
+        fetchNowPlaying();
+        spPollTimer = setInterval(fetchNowPlaying, 5000);
+      } else {
+        updateSpUiState(false);
+      }
+    })();
+
+    // ---- Cursor idle & Invert & Close ----
     let cursorTimer;
     document.addEventListener("mousemove", () => {
       document.body.classList.add("show-cursor");
       clearTimeout(cursorTimer);
-      cursorTimer = setTimeout(() => document.body.classList.remove("show-cursor"), 2000);
+      cursorTimer = setTimeout(() => document.body.classList.remove("show-cursor"), 2200);
     });
 
     document.getElementById("closeBulb").addEventListener("click", () => {
@@ -263,9 +1059,16 @@
       setTimeout(() => { window.location.href = "index.html"; }, 120);
     });
 
+    function applyInvert(inv) {
+      document.body.classList.toggle("inverted", inv);
+      document.getElementById("toggleInv").textContent = inv ? "◐ Normal Mod" : "◐ Zıt Renkler";
+      try { localStorage.setItem(INV_KEY, inv ? "1" : "0"); } catch (e) {}
+    }
+    try {
+      if (localStorage.getItem(INV_KEY) === "1") applyInvert(true);
+    } catch (e) {}
     document.getElementById("toggleInv").addEventListener("click", () => {
-      document.body.classList.toggle("inverted");
-      document.getElementById("toggleInv").textContent = document.body.classList.contains("inverted") ? "◐ Normal Mod" : "◐ Zıt Renkler";
+      applyInvert(!document.body.classList.contains("inverted"));
     });
   </script>
 </body>
