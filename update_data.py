@@ -2,6 +2,7 @@ import datetime
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 
 api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -107,20 +108,41 @@ Kurallar:
 - ramAlerts dizisi icin Dolap (dolap.com) ve Sahibinden (sahibinden.com) sitelerinde G.Skill Trident Z Neo RGB 16GB ve uzeri (16GB, 32GB, 64GB, 2x8, 2x16, 4x8) DDR4-3600 CL16 RAM ilanlarini ara. Saticilar eksik veya yazim hatali baslik koyabilecegi icin su GENIS varyasyonlari da tara: 'gskill', 'g.skill', 'g skill', 'gskill ram', 'gskill ddr4', 'trident', 'trident z', 'tridentz', 'trdentz', 'trident z neo', 'trident z rgb', 'trident 16', 'trident 32', 'neo rgb ram', 'F4-3600', '3600 mhz'. CL, GB, DDR4, RGB veya Neo bilgisi hic yazmasa bile G.Skill / Trident ailesinden olma ihtimali varsa ilani ekle ve note alanina 'Bilgiler eksik - ilanda CL/GB/model kontrol et' yaz. Sadece satildi/yayindan kalkti olanlari alma; aktif ilan yoksa ramAlerts bos dizi [] birak.
 - Uydurma URL, gorsel veya fiyat yazma; sadece gercek arama sonuclarini kullan. En az 6 farkli magazadan firsat urunu ve her haber kategorisinden 1-2 madde ver."""
 
-url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+MODELS = ["gemini-helium", "gemini-3.5-flash-lite", "gemini-3.8-flash"]
 payload = {
     "contents": [{"parts": [{"text": prompt}]}],
     "tools": [{"google_search": {}}],
     "generationConfig": {"temperature": 0.2},
 }
-req = urllib.request.Request(
-    url,
-    data=json.dumps(payload).encode("utf-8"),
-    headers={"Content-Type": "application/json"},
-    method="POST",
-)
-with urllib.request.urlopen(req, timeout=90) as resp:
-    data = json.loads(resp.read().decode("utf-8"))
+data = None
+last_err = None
+for model in MODELS:
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        print(f"Kullanilan model: {model}")
+        break
+    except urllib.error.HTTPError as e:
+        body = ""
+        try:
+            body = e.read().decode("utf-8", errors="replace")[:400]
+        except Exception:
+            pass
+        print(f"Model {model} hata verdi: HTTP {e.code} {body}")
+        last_err = e
+    except Exception as e:
+        print(f"Model {model} baglanti hatasi: {e}")
+        last_err = e
+
+if data is None:
+    raise SystemExit(f"Hicbir Gemini modeli yanit vermedi: {last_err}")
 
 text = data["candidates"][0]["content"]["parts"][0]["text"]
 m = re.search(r"\{.*\}", text, re.S)

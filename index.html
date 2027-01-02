@@ -133,6 +133,7 @@
       --lava-glass-blur: 32px;
       --lava-blob-blur: 58px;
       --lava-speed-mult: 1;
+      --lava-opacity: 0.9;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -210,7 +211,7 @@
       position: absolute;
       border-radius: 9999px;
       filter: blur(var(--lava-blob-blur));
-      opacity: 0.9;
+      opacity: var(--lava-opacity);
       will-change: transform;
     }
     .lava-1 {
@@ -2415,6 +2416,8 @@
         document.documentElement.style.setProperty("--lava-speed-mult", String(mult));
         document.documentElement.style.setProperty("--lava-glass-blur", `${blur}px`);
         document.documentElement.style.setProperty("--lava-blob-blur", `${Math.round(blur * 1.8)}px`);
+        const opacity = Number.isFinite(Number(s.opacity)) ? Math.min(100, Math.max(15, Number(s.opacity))) : 90;
+        document.documentElement.style.setProperty("--lava-opacity", String(opacity / 100));
         const clk = document.getElementById("privacyCenterClock");
         if (clk && s.showClock === false) clk.style.display = "none";
       } catch (e) {}
